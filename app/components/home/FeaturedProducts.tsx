@@ -224,7 +224,11 @@ export function FeaturedProducts({ data }: { data: FeaturedProductsData }) {
   return (
     <>
       {heading && (
-        <h2 className="s-block__title text-center text-lg font-semibold mb-4">{heading}</h2>
+        <div className="s-block__title">
+          <div className="right-side">
+            <h2>{heading}</h2>
+          </div>
+        </div>
       )}
 
       {hasTabs && <TabTriggers tabs={tabs} active={String(activeIndex)} onSelect={setActive} />}

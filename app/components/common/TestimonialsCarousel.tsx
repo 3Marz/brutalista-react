@@ -70,9 +70,13 @@ export function TestimonialsCarousel({
 
   return (
     <div className="s-testimonials">
-      <div className="container s-testimonials__head">
-        <h2 className="s-testimonials__title">{title}</h2>
-        {description && <p className="s-testimonials__desc">{description}</p>}
+      <div className="container">
+        <div className="s-block__title">
+          <div className="right-side">
+            <h2>{title}</h2>
+            {description && <p>{description}</p>}
+          </div>
+        </div>
       </div>
 
       <div

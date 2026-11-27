@@ -50,6 +50,13 @@ describe('MainLinks', () => {
     expect(config.centerInsufficientSlides).toBe(true);
   });
 
+  it('renders the block title with the shared title class', () => {
+    const { container } = render(
+      <MainLinks data={{ links: mockLinks, title: 'Categories' }} />
+    );
+    expect(container.querySelector('.s-block__title h2')?.textContent).toBe('Categories');
+  });
+
   it('renders links with icon', () => {
     const { container } = render(<MainLinks data={{ links: mockLinks }} />);
     const icon = container.querySelector('.slide--cat-entry i');

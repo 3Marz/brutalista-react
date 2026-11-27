@@ -854,18 +854,6 @@
 }
 
 .s-testimonials {
-  &__head {
-    @apply mb-6 lg:mb-10;
-  }
-
-  &__title {
-    @apply text-center text-xl font-bold text-text-color underline underline-offset-8;
-  }
-
-  &__desc {
-    @apply mt-2 text-sm text-my-gray;
-  }
-
   &__scroller {
     @apply flex items-stretch gap-4 lg:gap-6 overflow-x-auto pt-14 pb-3 cursor-grab;
     scroll-snap-type: x proximity;
@@ -953,14 +941,6 @@
 .s-products-carousel {
   @apply mt-4;
 
-  &__head {
-    @apply flex items-center justify-between mb-4;
-  }
-
-  &__title {
-    @apply text-lg font-bold text-text-color;
-  }
-
   /* Mobile shows two cards + a peek of the third; 4–5 across on desktop. */
   &__slide {
     flex: 0 0 calc(43% - 0.5rem);
@@ -982,6 +962,23 @@
 
 .s-block--main-links {
   @extend .s-block--categories;
+
+  .s-block-main-links {
+    @apply relative;
+  }
+
+  /* The slider still owns the arrows, but the title is now the shared
+     `.s-block__title`. Pin the engine's now-empty title row to the same line
+     so it only contributes the arrows. */
+  .s-block-main-links__slider.has-block-title {
+    salla-slider {
+      @apply static;
+    }
+
+    .s-slider-block__title {
+      @apply absolute top-0 end-0 z-[2] m-0 w-auto max-w-none justify-end p-0;
+    }
+  }
 
     /* Three links a row on phones, not the shared slider's two (slider.scss). */
   .slide--one-eighth {

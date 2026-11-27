@@ -49,7 +49,6 @@ export const MainLinks = memo(function MainLinks({ data }: MainLinksProps) {
     show_cats: showCats = false,
     show_controls: showControls = false,
     title,
-    merge_links_with_top_component: mergeWithTop = false,
   } = data;
 
   const items = showCats ? categories : links;
@@ -58,58 +57,68 @@ export const MainLinks = memo(function MainLinks({ data }: MainLinksProps) {
   return (
     <>
       <div className="container">
-        <SallaSlider
-          type="carousel"
-          {...(title || mergeWithTop ? { blockTitle: title } : {})}
-          controlsOuter
-          showControls={showControls}
-          id={`main-links-${position}`}
-          // Links that fit without scrolling sit in the middle, not against the start edge.
-          sliderConfig={{ watchOverflow: true, centerInsufficientSlides: true }}
-        >
-          <div slot="items">
-            {items.map((item, index) => {
-              const itemTitle = showCats
-                ? (item as Category).name
-                : (item as LinkItem).title || (item as LinkItem).link_title;
-              const itemIcon = showCats ? (item as Category).icon : (item as LinkItem).icon;
-              const itemImage = showCats ? (item as Category).image : (item as LinkItem).image;
-              const itemUrl = item.url || '#';
+        <div className="s-block-main-links">
+          {title && (
+            <div className="s-block__title">
+              <div className="right-side">
+                <h2>{title}</h2>
+              </div>
+            </div>
+          )}
+          <div className={`s-block-main-links__slider${title ? ' has-block-title' : ''}`}>
+            <SallaSlider
+              type="carousel"
+              controlsOuter
+              showControls={showControls}
+              id={`main-links-${position}`}
+              // Links that fit without scrolling sit in the middle, not against the start edge.
+              sliderConfig={{ watchOverflow: true, centerInsufficientSlides: true }}
+            >
+              <div slot="items">
+                {items.map((item, index) => {
+                  const itemTitle = showCats
+                    ? (item as Category).name
+                    : (item as LinkItem).title || (item as LinkItem).link_title;
+                  const itemIcon = showCats ? (item as Category).icon : (item as LinkItem).icon;
+                  const itemImage = showCats ? (item as Category).image : (item as LinkItem).image;
+                  const itemUrl = item.url || '#';
 
-              if (!itemTitle && !showCats) return null;
+                  if (!itemTitle && !showCats) return null;
 
-              return (
-                <div
-                  // A static settings list with no id; the url is used where one
-                  // exists: see .react-doctor/false-positives.md.
-                  // react-doctor-disable-next-line react-doctor/no-array-index-as-key
-                  key={itemUrl === '#' ? index : itemUrl}
-                  className="swiper-slide slide--one-eighth"
-                >
-                  <Link to={itemUrl} className="slide--cat-entry">
-                    {/* The item's image when it has one, filling the circle; its icon
-                        otherwise. */}
-                    <span className="slide--cat-entry__media">
-                      {itemImage ? (
-                        <img
-                          src={itemImage}
-                          width="64"
-                          height="64"
-                          alt={itemTitle || ''}
-                          loading="lazy"
-                          decoding="async"
-                        />
-                      ) : itemIcon ? (
-                        <i className={itemIcon} />
-                      ) : null}
-                    </span>
-                    <h2>{itemTitle}</h2>
-                  </Link>
-                </div>
-              );
-            })}
+                  return (
+                    <div
+                      // A static settings list with no id; the url is used where one
+                      // exists: see .react-doctor/false-positives.md.
+                      // react-doctor-disable-next-line react-doctor/no-array-index-as-key
+                      key={itemUrl === '#' ? index : itemUrl}
+                      className="swiper-slide slide--one-eighth"
+                    >
+                      <Link to={itemUrl} className="slide--cat-entry">
+                        {/* The item's image when it has one, filling the circle; its icon
+                            otherwise. */}
+                        <span className="slide--cat-entry__media">
+                          {itemImage ? (
+                            <img
+                              src={itemImage}
+                              width="64"
+                              height="64"
+                              alt={itemTitle || ''}
+                              loading="lazy"
+                              decoding="async"
+                            />
+                          ) : itemIcon ? (
+                            <i className={itemIcon} />
+                          ) : null}
+                        </span>
+                        <h2>{itemTitle}</h2>
+                      </Link>
+                    </div>
+                  );
+                })}
+              </div>
+            </SallaSlider>
           </div>
-        </SallaSlider>
+        </div>
       </div>
     </>
   );

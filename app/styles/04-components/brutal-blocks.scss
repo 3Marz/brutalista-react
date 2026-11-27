@@ -32,6 +32,22 @@ salla-slider.discount-offer-slider {
   }
 }
 
+.brutal-reviews-block {
+  @apply relative;
+
+  /* The title is the shared `.s-block__title` now; keep the engine's header
+     only for its arrows and pin it to that title line. */
+  &.has-block-title {
+    salla-slider.brutal-reviews-slider {
+      @apply static;
+    }
+
+    .s-slider-block__title {
+      @apply absolute top-0 end-0 z-[2] m-0 w-auto max-w-none justify-end p-0;
+    }
+  }
+}
+
 salla-slider.brutal-reviews-slider {
   /* Twig centered the block title over the cards and underlined it; the
      theme's newer slider shell leaves the title inline at the start edge. */

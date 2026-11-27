@@ -119,8 +119,8 @@ describe('ProductsSlider', () => {
     expect(onResolve).not.toHaveBeenCalled();
   });
 
-  it('renders the title and a display-all link', async () => {
-    const { getByText } = renderWithClient(
+  it('renders the shared block title and a display-all link', async () => {
+    const { container, getByText } = renderWithClient(
       <ProductsSlider
         data={{
           products: { source: 'related', source_value: 1 },
@@ -129,7 +129,7 @@ describe('ProductsSlider', () => {
         }}
       />
     );
-    expect(getByText('Similar products')).toBeTruthy();
+    expect(container.querySelector('.s-block__title h2')?.textContent).toBe('Similar products');
     await waitFor(() =>
       expect((getByText('View All').closest('a') as HTMLAnchorElement).getAttribute('href')).toBe(
         '/c/all'

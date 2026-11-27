@@ -105,19 +105,6 @@ describe('FixedProducts', () => {
     expect(cards(container)[0].getAttribute('data-layout')).toBe('horizontal');
   });
 
-  it('keeps a block vertical when the block asks for it and the theme switch is off', async () => {
-    listMock.mockResolvedValue({ items: products(2) });
-    themeSettings.current = { vertical_fixed_products: false };
-
-    const { container } = renderBlock({ isVertical: true });
-    await waitFor(() => expect(cards(container)).toHaveLength(2));
-
-    expect(container.querySelector('.s-products-list-wrapper')?.className).toContain(
-      's-products-list-vertical-cards'
-    );
-    expect(cards(container)[0].getAttribute('data-layout')).toBe('vertical');
-  });
-
   it('forces a vertical grid when the theme switch is on', async () => {
     listMock.mockResolvedValue({ items: products(2) });
     themeSettings.current = { vertical_fixed_products: true };

@@ -22,9 +22,9 @@ describe('CustomTestimonials', () => {
     expect(container.firstChild).toBeNull();
   });
 
-  it('renders the heading and one brutal card per item', () => {
-    const { container, getByText } = render(<CustomTestimonials data={{ items }} />);
-    expect(getByText('Customer reviews')).toBeTruthy();
+  it('renders the shared block title and one brutal card per item', () => {
+    const { container } = render(<CustomTestimonials data={{ items }} />);
+    expect(container.querySelector('.s-block__title h2')?.textContent).toBe('Customer reviews');
     expect(container.querySelectorAll('.s-reviews-testimonial')).toHaveLength(3);
     expect(container.querySelector('.s-testimonials__scroller')).toBeTruthy();
   });
@@ -89,12 +89,12 @@ describe('CustomTestimonials', () => {
   });
 
   it('uses the block title/description when provided', () => {
-    const { getByText } = render(
+    const { container } = render(
       <CustomTestimonials
         data={{ items, title: 'آراء العملاء', description: 'اكتشف تجارب عملائنا' }}
       />
     );
-    expect(getByText('آراء العملاء')).toBeTruthy();
-    expect(getByText('اكتشف تجارب عملائنا')).toBeTruthy();
+    expect(container.querySelector('.s-block__title h2')?.textContent).toBe('آراء العملاء');
+    expect(container.querySelector('.s-block__title p')?.textContent).toBe('اكتشف تجارب عملائنا');
   });
 });

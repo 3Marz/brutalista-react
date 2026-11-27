@@ -66,10 +66,7 @@ export const OffersProducts = memo(function OffersProducts({
                       key={index}
                       className="offer-product-swiper mx-3 md:mx-4 flex flex-col gap-4"
                     >
-                      <h2 className="text-lg text-center underline underline-offset-8 md:text-xl font-bold">
-                        {offer.title}
-                      </h2>
-                      {item ? <DiscountProductCard product={item} /> : null}
+                      {item ? <DiscountProductCard title={offer.title} product={item} /> : null}
                     </div>
                   );
                 })}

@@ -93,8 +93,12 @@ export function ProductsSlider({ data, onResolve }: ProductsSliderProps) {
   return (
     <div className="s-products-carousel">
       {(title || displayAllUrl) && (
-        <div className="s-products-carousel__head">
-          {title && <h2 className="s-products-carousel__title">{title}</h2>}
+        <div className="s-block__title">
+          {title && (
+            <div className="right-side">
+              <h2>{title}</h2>
+            </div>
+          )}
           {displayAllUrl && (
             <Link to={displayAllUrl} className="s-block__display-all">
               {t('blocks.home.display_all', 'View All')}

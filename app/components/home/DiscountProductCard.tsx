@@ -22,6 +22,7 @@ function countdownDate(value: string): string {
 }
 
 export interface DiscountProductCardProps {
+  title: string | undefined,
   product: Product;
 }
 
@@ -36,6 +37,7 @@ export interface DiscountProductCardProps {
  * fixed `md:h-96` layout and no wishlist/badge actions.
  */
 export const DiscountProductCard = memo(function DiscountProductCard({
+  title,
   product,
 }: DiscountProductCardProps) {
   const { format } = useMoney();
@@ -80,6 +82,13 @@ export const DiscountProductCard = memo(function DiscountProductCard({
 
   return (
     <div className="discount-product-card my-6 overflow-hidden flex flex-col md:flex-row w-full md:h-96 border-2 border-bc rounded-neo shadow-neo">
+
+      {title &&
+        <div className="absolute">
+          <h2>{title}</h2>
+        </div>
+      }
+
       <a
         href={product.url}
         className="w-full h-80 md:h-auto border-b-2 md:border-b-0 md:ltr:border-r-2 md:rtl:border-l-2 border-bc"

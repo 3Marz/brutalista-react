@@ -62,15 +62,18 @@ export const BrutalTestimonials = memo(function BrutalTestimonials({
     <div className="container overflow-hidden">
       {(title || displayAllUrl) && (
         <div className="s-block__title">
-          <div className="right-side flex flex-wrap items-center justify-center gap-x-4 gap-y-1 text-center">
-            {title && <h2 className="!mb-0">{title}</h2>}
-            {displayAllUrl && (
-              <Link to="/testimonials" className="s-block__display-all">
-                {t('blocks.home.display_all', 'View All')}
-                <i className="sicon-arrow-left" aria-hidden="true" />
-              </Link>
-            )}
+
+          <div className="right-side">
+            {title && <h2>{title}</h2>}
           </div>
+
+          {displayAllUrl && (
+            <Link to="/testimonials" className="s-block__display-all">
+            {t('blocks.home.display_all', 'View All')}
+            <i className="sicon-arrow-left" aria-hidden="true" />
+            </Link>
+          )}
+
         </div>
       )}
 
