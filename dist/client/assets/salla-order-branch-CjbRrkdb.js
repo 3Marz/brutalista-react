@@ -1,1 +1,0 @@
-import{i as e}from"./rolldown-runtime-COiEfhsA.js";import{Kr as t,sn as n}from"./shared-home-DqhvjD_P.js";var r=e(t()),i=n({tagName:`salla-order-branch`,elementClass:class extends (typeof HTMLElement<`u`?HTMLElement:class{}){get stackCards(){return!0}},react:r.default,events:{},defineCustomElement:()=>{}});export{i as t};

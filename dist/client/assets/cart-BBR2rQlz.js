@@ -1,1 +1,0 @@
-import{Rn as e}from"./shared-home-DqhvjD_P.js";import{k as t,r as n}from"./hydrate-CntzUyN_.js";var r=e();function i(){let e=t.useLoaderData();return(0,r.jsx)(n,{...e})}export{i as component};
