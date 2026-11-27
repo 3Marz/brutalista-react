@@ -164,7 +164,7 @@ export const BrutalProductCard = memo(function BrutalProductCard({
   ) : product.promotion_title ? (
     <div className="promotion-title pointer-events-none">{product.promotion_title}</div>
   ) : product.is_out_of_stock ? (
-    <div className="absolute top-0 end-0 z-[3] w-32 h-32 overflow-hidden flex items-center justify-center pointer-events-none">
+    <div className="absolute top-0 end-0.5 z-[3] w-32 h-32 overflow-hidden flex items-center justify-center pointer-events-none">
       <span className="text-center outline-2 outline outline-[#7a0000] border-y-2 border-yellow-50 border-dashed text-xs md:text-sm ltr:rotate-45 rtl:-rotate-45 ltr:translate-x-6 rtl:-translate-x-6 -translate-y-6 px-4 py-1 w-[200%] bg-[#7a0000] text-yellow-50 absolute">
         {t('pages.products.out_of_stock', 'Out of Stock')}
       </span>

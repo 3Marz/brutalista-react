@@ -10,7 +10,7 @@
     "y_shadow_offset": 3,
     "squar_photo_bg_image_size": "cover",
     "vertical_fixed_products": true,
-    "is_more_button_enabled": false,
+    "is_more_button_enabled": true,
     "header_layout": "default",
     "enable_more_menu": true,
     "header_show_store_info": true,
@@ -246,6 +246,126 @@
       }
     },
     {
+      "id": "b-b66e8573bfe8",
+      "path": "featured-products",
+      "fields": {
+        "items": [
+          {
+            "products": [
+              {
+                "id": 461660495,
+                "name": "طاحونة قهوة إلكترونية",
+                "price": 120
+              },
+              {
+                "id": 948996917,
+                "name": "طاحونة قهوة يدوية",
+                "price": 55
+              },
+              {
+                "id": 444889663,
+                "name": "فلتر قهوة V60 - مية قطعة",
+                "price": 15
+              },
+              {
+                "id": 949445131,
+                "name": "قهوة أوغاندية - 250 جم",
+                "price": 50
+              },
+              {
+                "id": 170089730,
+                "name": "قهوة كولومبيا - 225 جم",
+                "price": 65
+              },
+              {
+                "id": 401237802,
+                "name": "قهوة إثيوبية - 225 جم",
+                "price": 59
+              },
+              {
+                "id": 767829886,
+                "name": "3 ألواح سنكرس كبيرة",
+                "price": 15
+              },
+              {
+                "id": 660873317,
+                "name": "فستق مغطى بالشوكولاتة - 250 جم",
+                "price": 15
+              }
+            ],
+            "label": "أحدث المنتجات",
+            "name": "أحدث المنتجات"
+          },
+          {
+            "products": {
+              "0": {
+                "id": 2110482294,
+                "name": "قطع الليمون الحامضة - 1 كجم",
+                "price": 30
+              },
+              "1": {
+                "id": 25128624,
+                "name": "حلوة جولي - 250 جم",
+                "price": 20
+              },
+              "2": {
+                "id": 732828039,
+                "name": "حلوة القلب الحامضة - 150 جم",
+                "price": 10
+              },
+              "3": {
+                "id": 2071192214,
+                "name": "الدبب الحامصة - 250 جم",
+                "price": 10
+              },
+              "4": {
+                "id": 721472323,
+                "name": "حلاوة بقر",
+                "price": 29
+              },
+              "5": {
+                "id": 767829886,
+                "name": "3 ألواح سنكرس كبيرة",
+                "price": 15
+              },
+              "6": {
+                "id": 401237802,
+                "name": "قهوة إثيوبية - 225 جم",
+                "price": 59
+              },
+              "7": {
+                "id": 949445131,
+                "name": "قهوة أوغاندية - 250 جم",
+                "price": 50
+              }
+            },
+            "label": "الاكثر مبيعا",
+            "name": "الأكثر بيعا",
+            "type": "most_sales"
+          }
+        ],
+        "is_slider": false,
+        "position": null,
+        "is_repeated": false,
+        "view_style": "products_without_special_product",
+        "key": null,
+        "channel_visibility": {
+          "desktop": true,
+          "mobile": true
+        },
+        "show_method": "special_offer_with_products",
+        "main_product_title": "عرض خاص لمن يهمه الامر",
+        "main_product": [
+          {
+            "id": 401237802,
+            "name": "قهوة إثيوبية - 225 جم",
+            "url": "https://demostore.salla.sa/ar/dev-vvfitwcsji22oqlk/قهوة-إثيوبية-225-جم/p401237802",
+            "image": "https://cdn.salla.sa/PdgEYq/f7b94663-2731-4db8-9791-dc43bbb34580-500x500-gRxhkQUHSPhPaq4ml42DFvuZT9qxJweOPeJW51Rp.png"
+          }
+        ]
+      }
+    },
+    {
       "id": "b-556b231a89f5",
       "path": "categories",
       "fields": {
@@ -477,7 +597,7 @@
             "name": "كل الحلويات"
           }
         ],
-        "title": "",
+        "title": "تسوق حسب الاصناف",
         "channel_visibility": {
           "desktop": true,
           "mobile": true
