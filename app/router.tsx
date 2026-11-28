@@ -34,7 +34,6 @@ import {
   Stats,
   Separator,
   BannersBrutal,
-  CustomReviewsBrutal,
 } from './components/home';
 import { registerThemeHooks } from './hooks';
 import { ProductListSkeleton } from './components/product/ProductListSkeleton';
@@ -101,7 +100,6 @@ registerHomeComponents({
   stats: Stats,
   separator: Separator,
   banners_brutal: BannersBrutal,
-  'custom-reviews-brutal': CustomReviewsBrutal,
 });
 
 // Wrapper `<section>` classes for `featured-products` — the engine only styles
@@ -192,11 +190,6 @@ registerHomeComponentConfig({
       `s-block--banners_brutal ${data.top_margin ? 's-block' : ''} ${
         data.full_banners ? 'overflow-hidden' : 'container'
       }`,
-  },
-  'custom-reviews-brutal': {
-    height: '380px',
-    placeholder: <SliderSkeleton />,
-    className: 's-block s-block--custom-reviews-brutal',
   },
 });
 

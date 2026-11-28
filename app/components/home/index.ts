@@ -24,4 +24,3 @@ export { TextAndButton } from './TextAndButton';
 export { Stats } from './Stats';
 export { Separator } from './Separator';
 export { BannersBrutal } from './BannersBrutal';
-export { CustomReviewsBrutal } from './CustomReviewsBrutal';

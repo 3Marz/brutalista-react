@@ -12,7 +12,6 @@ import { Separator } from '../../../app/components/home/Separator';
 import { Stats } from '../../../app/components/home/Stats';
 import { TextAndButton } from '../../../app/components/home/TextAndButton';
 import { BannersBrutal } from '../../../app/components/home/BannersBrutal';
-import { CustomReviewsBrutal } from '../../../app/components/home/CustomReviewsBrutal';
 import { BrutalTestimonials } from '../../../app/components/home/BrutalTestimonials';
 
 vi.mock('@salla.sa/twilight-theme-engine/providers', () => ({
@@ -156,17 +155,6 @@ describe('Brutal home blocks', () => {
   it('BannersBrutal renders the banner images', () => {
     const { container } = render(<BannersBrutal data={{ banners: [{ image: 'b1.jpg', url: '/b1' }] }} />);
     expect(container.querySelector('img')?.getAttribute('src')).toBe('b1.jpg');
-  });
-
-  it('CustomReviewsBrutal renders the review name, text and stars', () => {
-    const { container } = render(
-      <CustomReviewsBrutal
-        data={{ title: 'Reviews', reviews: [{ name: 'Sara', text: 'Great', stars: 5 }] }}
-      />
-    );
-    expect(screen.getByText('Sara')).toBeTruthy();
-    expect(screen.getByText('Great')).toBeTruthy();
-    expect(container.querySelector('salla-rating-stars')?.getAttribute('value')).toBe('5');
   });
 
   it('BrutalTestimonials maps order_by to the reviews sort and forwards the limit', () => {

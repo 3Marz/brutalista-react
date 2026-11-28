@@ -1279,22 +1279,6 @@
           "mobile": true
         }
       }
-    },
-    {
-      "id": "b-77c326da1322",
-      "path": "custom-reviews-brutal",
-      "fields": {
-        "key": "e8a5c10c-df66-4156-9dbf-62d57e8e5720",
-        "title": "أراء العملاء",
-        "reviews": [
-          {
-            "profile_img": "/__twilight/preview/image/eab64d95c3724000.png",
-            "name": "omar490",
-            "text": "أبداع ارائع جداا (:",
-            "stars": 3
-          }
-        ]
-      }
     }
   ]
 }

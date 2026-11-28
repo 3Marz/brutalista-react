@@ -1,15 +1,14 @@
 /*
   Brutal sliders.
 
-  Scoped to the brutal blocks' own slider classes (`brutal-reviews-slider`,
-  `discount-offer-slider`, `banner-slider`) so the theme's other sliders keep
-  the raed look. Arrows/port from the Twig theme's `04-components/slider.scss`.
+  Scoped to the brutal blocks' own slider classes (`discount-offer-slider`,
+  `banner-slider`) so the theme's other sliders keep the raed look.
+  Arrows/port from the Twig theme's `04-components/slider.scss`.
   Store reviews (`salla-reviews`) are left alone: the engine owns that markup,
   so the brutal card look lives in the merchant-authored `custom-testimonials`
   block instead.
 */
 
-salla-slider.brutal-reviews-slider,
 salla-slider.discount-offer-slider {
   .s-slider-nav-arrow {
     @apply border !border-solid border-base-300 hover:border-primary !bg-base-100 transition-all !shadow-none;
@@ -29,50 +28,6 @@ salla-slider.discount-offer-slider {
         @apply fill-base-300;
       }
     }
-  }
-}
-
-.brutal-reviews-block {
-  @apply relative;
-
-  /* The title is the shared `.s-block__title` now; keep the engine's header
-     only for its arrows and pin it to that title line. */
-  &.has-block-title {
-    salla-slider.brutal-reviews-slider {
-      @apply static;
-    }
-
-    .s-slider-block__title {
-      @apply absolute top-0 end-0 z-[2] m-0 w-auto max-w-none justify-end p-0;
-    }
-  }
-}
-
-salla-slider.brutal-reviews-slider {
-  /* Twig centered the block title over the cards and underlined it; the
-     theme's newer slider shell leaves the title inline at the start edge. */
-  .s-slider-block__title {
-    @apply min-h-0 justify-end;
-
-    &:has(.s-slider-block__title-right) {
-      @apply min-h-10;
-    }
-  }
-
-  .s-slider-block__title-right {
-    @apply px-0 absolute w-full text-center pointer-events-none;
-
-    h2 {
-      @apply text-xl underline underline-offset-8 font-bold px-0;
-    }
-  }
-
-  .s-slider-container {
-    @apply pt-12;
-  }
-
-  .s-slider-block__title-nav {
-    @apply hidden sm:flex;
   }
 }
 
