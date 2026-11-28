@@ -951,7 +951,8 @@
         "channel_visibility": {
           "desktop": true,
           "mobile": true
-        }
+        },
+        "title": "أصناف"
       }
     },
     {

@@ -11,14 +11,15 @@ interface Banner {
 
 export interface SquareBannerBrutalData {
   banners?: Banner[];
+  title?: string;
   [key: string]: unknown;
 }
 
 /**
- * `square-banner-brutal` home block — a mosaic of 6 background-image tiles with
- * a floating caption chip. Ported from the Twig theme's
- * `home/square-banner-brutal.twig`; the object-fit setting is shared with
- * `squar_photo_bg_image_size`.
+ * `square-banner-brutal` home block — an optional section title above a mosaic
+ * of 6 background-image tiles with a floating caption chip. Ported from the
+ * Twig theme's `home/square-banner-brutal.twig`; the object-fit setting is
+ * shared with `squar_photo_bg_image_size`.
  */
 export const SquareBannerBrutal = memo(function SquareBannerBrutal({
   data,
@@ -27,6 +28,7 @@ export const SquareBannerBrutal = memo(function SquareBannerBrutal({
 }) {
   const { theme } = useTwilight();
   const banners = data.banners ?? [];
+  const title = data.title;
 
   if (!banners.length) return null;
 
@@ -34,6 +36,14 @@ export const SquareBannerBrutal = memo(function SquareBannerBrutal({
 
   return (
     <div className="container">
+      {title && (
+        <div className="s-block__title">
+          <div className="right-side">
+            <h2>{title}</h2>
+          </div>
+        </div>
+      )}
+
       {/* Big screens: 3×3 mosaic, tiles 0/2/3 span two rows. */}
       <div className="hidden md:grid w-full h-[40rem] grid-cols-3 grid-rows-3 gap-4">
         {banners.map((banner, index) => (

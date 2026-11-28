@@ -91,6 +91,27 @@ describe('Brutal home blocks', () => {
     expect(screen.getAllByText('Second').length).toBeGreaterThan(0);
   });
 
+  it('SquareBannerBrutal renders an optional section title', () => {
+    const { container } = render(
+      <SquareBannerBrutal
+        data={{
+          title: 'Banners',
+          banners: [{ image: 'a.jpg', url: '/a', title: 'First' }],
+        }}
+      />
+    );
+
+    expect(container.querySelector('.s-block__title h2')?.textContent).toBe('Banners');
+  });
+
+  it('SquareBannerBrutal omits the title wrapper when no title is set', () => {
+    const { container } = render(
+      <SquareBannerBrutal data={{ banners: [{ image: 'a.jpg', url: '/a', title: 'First' }] }} />
+    );
+
+    expect(container.querySelector('.s-block__title')).toBeNull();
+  });
+
   it('Questions renders the FAQ and its answer HTML', () => {
     render(
       <Questions data={{ title: 'FAQ', questions: [{ question: 'Q1?', answer: '<b>A1</b>' }] }} />
