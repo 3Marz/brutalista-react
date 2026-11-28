@@ -10,13 +10,15 @@ vi.mock('@salla.sa/twilight-theme-engine/common', () => ({
     children,
     className,
     target,
+    style,
   }: {
     to: string;
     children?: React.ReactNode;
     className?: string;
     target?: string;
+    style?: React.CSSProperties;
   }) => (
-    <a href={to} className={className} target={target}>
+    <a href={to} className={className} target={target} style={style}>
       {children}
     </a>
   ),
@@ -75,18 +77,18 @@ describe('MainLinks', () => {
       />
     );
     const [withImage, withIcon] = Array.from(container.querySelectorAll('.slide--cat-entry'));
-    const img = withImage.querySelector('img');
-    expect(img?.getAttribute('src')).toBe('perfume.png');
-    expect(img?.getAttribute('alt')).toBe('Perfume');
+    expect(withImage.style.backgroundImage).toContain('perfume.png');
     expect(withImage.querySelector('i')).toBeNull();
-    // No image: the icon, as before.
-    expect(withIcon.querySelector('img')).toBeNull();
+    expect(withImage.querySelector('.slide--cat-entry__overlay')).toBeTruthy();
+    // No image: the icon and the plain card, without an overlay.
+    expect(withIcon.style.backgroundImage).toBe('');
+    expect(withIcon.querySelector('.slide--cat-entry__overlay')).toBeNull();
     expect(withIcon.querySelector('i')?.className).toBe('sicon-gift');
   });
 
-  it('renders links with title', () => {
+  it('renders links with the title inside the tile', () => {
     const { container } = render(<MainLinks data={{ links: mockLinks }} />);
-    const title = container.querySelector('.slide--cat-entry h2');
+    const title = container.querySelector('.slide--cat-entry__label');
     expect(title?.textContent).toBe('Category 1');
   });
 
@@ -98,12 +100,19 @@ describe('MainLinks', () => {
     expect(items.length).toBe(2);
   });
 
-  it('renders category with image', () => {
+  it('renders categories as square tiles with an overlay and the label inside', () => {
     const { container } = render(
       <MainLinks data={{ categories: mockCategories, show_cats: true }} />
     );
-    const img = container.querySelector('.slide--cat-entry img');
-    expect(img?.getAttribute('src')).toBe('cat2.jpg');
+    const [withIcon, withImage] = Array.from(container.querySelectorAll('.slide--cat-entry'));
+
+    expect(withIcon.querySelector('.slide--cat-entry__content')).toBeTruthy();
+    expect(withIcon.querySelector('.slide--cat-entry__overlay')).toBeTruthy();
+    expect(withIcon.querySelector('.slide--cat-entry__label')?.textContent).toBe('Category 1');
+
+    expect(withImage.style.backgroundImage).toContain('cat2.jpg');
+    expect(withImage.querySelector('.slide--cat-entry__overlay')).toBeTruthy();
+    expect(withImage.querySelector('.slide--cat-entry__label')?.textContent).toBe('Category 2');
   });
 
   it('returns null when no links', () => {

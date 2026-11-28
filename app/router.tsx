@@ -124,7 +124,7 @@ registerHomeComponentConfig({
       `s-block s-block--enhanced-slider${data.in_container ? ' s-block--enhanced-slider-boxed' : ''}`,
   },
   'main-links': {
-    height: '112px',
+    height: '250px',
     placeholder: <SliderSkeleton />,
     // Keeps the engine entry's merge classes; theme config replaces, not merges.
     className: (data) => {

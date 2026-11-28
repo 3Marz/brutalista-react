@@ -29,6 +29,14 @@ describe('CustomTestimonials', () => {
     expect(container.querySelector('.s-testimonials__scroller')).toBeTruthy();
   });
 
+  it('renders a quote icon at both ends of each card', () => {
+    const { container } = render(<CustomTestimonials data={{ items }} />);
+
+    const cards = container.querySelectorAll('.s-reviews-testimonial');
+    expect(cards[0].querySelectorAll('.s-reviews-testimonial__icon i')).toHaveLength(2);
+    expect(cards[1].querySelectorAll('.s-reviews-testimonial__icon i')).toHaveLength(2);
+  });
+
   it('renders the rating stars with each item value', () => {
     const { container } = render(<CustomTestimonials data={{ items }} />);
     const ratings = container.querySelectorAll(

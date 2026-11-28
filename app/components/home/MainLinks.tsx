@@ -85,6 +85,11 @@ export const MainLinks = memo(function MainLinks({ data }: MainLinksProps) {
 
                   if (!itemTitle && !showCats) return null;
 
+                  // Twig's main-links tile: a square card with the image (when
+                  // there is one) under a primary overlay and the label inside.
+                  // Categories keep the overlay even without an image.
+                  const hasOverlay = Boolean(itemImage) || showCats;
+
                   return (
                     <div
                       // A static settings list with no id; the url is used where one
@@ -93,24 +98,20 @@ export const MainLinks = memo(function MainLinks({ data }: MainLinksProps) {
                       key={itemUrl === '#' ? index : itemUrl}
                       className="swiper-slide slide--one-eighth"
                     >
-                      <Link to={itemUrl} className="slide--cat-entry">
-                        {/* The item's image when it has one, filling the circle; its icon
-                            otherwise. */}
-                        <span className="slide--cat-entry__media">
-                          {itemImage ? (
-                            <img
-                              src={itemImage}
-                              width="64"
-                              height="64"
-                              alt={itemTitle || ''}
-                              loading="lazy"
-                              decoding="async"
-                            />
-                          ) : itemIcon ? (
-                            <i className={itemIcon} />
-                          ) : null}
+                      <Link
+                        to={itemUrl}
+                        className={`slide--cat-entry${hasOverlay ? ' slide--cat-entry--overlay' : ''}`}
+                        style={
+                          itemImage ? { backgroundImage: `url('${itemImage}')` } : undefined
+                        }
+                      >
+                        {hasOverlay && (
+                          <span className="slide--cat-entry__overlay" aria-hidden="true" />
+                        )}
+                        <span className="slide--cat-entry__content">
+                          {!itemImage && itemIcon ? <i className={itemIcon} /> : null}
+                          <span className="slide--cat-entry__label">{itemTitle}</span>
                         </span>
-                        <h2>{itemTitle}</h2>
                       </Link>
                     </div>
                   );

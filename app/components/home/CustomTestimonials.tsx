@@ -25,7 +25,8 @@ function BrutalTestimonialCard({ item, index }: { item: TestimonialItem; index: 
   return (
     <article className="s-reviews-testimonial" data-testimonial-card>
       <span className="s-reviews-testimonial__icon" aria-hidden="true">
-        <i className="sicon-quote" />
+        <i className="sicon-quote ltr:rotate-180" />
+        <i className="sicon-quote rtl:rotate-180" />
       </span>
 
       {item.avatar && (
