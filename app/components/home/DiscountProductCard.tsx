@@ -84,8 +84,8 @@ export const DiscountProductCard = memo(function DiscountProductCard({
     <div className="discount-product-card my-6 overflow-hidden flex flex-col md:flex-row w-full md:h-96 border-2 border-bc rounded-neo shadow-neo">
 
       {title &&
-        <div className="absolute">
-          <h2>{title}</h2>
+        <div className="font-bold absolute left-1/2 -translate-x-1/2 -translate-y-1/2 bg-base-100 p-2 border-2 border-bc rounded-neo text-base md:text-lg">
+          {title}
         </div>
       }
 

@@ -13,13 +13,14 @@ interface Offer {
 
 export interface OffersProductsData {
   offers?: Offer[];
+  title?: string;
   position?: number;
   [key: string]: unknown;
 }
 
 /**
- * `offers-products` home block — a centered slider where each slide pairs an
- * offer title with its product card.
+ * `offers-products` home block — an optional section title above a centered
+ * slider where each slide pairs an offer title with its product card.
  *
  * Uses {@link DiscountProductCard}, the React port of the Twig theme's
  * `<discount-product-card>` custom element, so each slide keeps the same wide
@@ -30,7 +31,7 @@ export const OffersProducts = memo(function OffersProducts({
 }: {
   data: OffersProductsData;
 }) {
-  const { offers = [], position = 0 } = data;
+  const { offers = [], title, position = 0 } = data;
 
   const ids = offers
     .map((offer) => firstId(offer.product))
@@ -46,6 +47,14 @@ export const OffersProducts = memo(function OffersProducts({
 
   return (
     <div className="container overflow-hidden">
+      {title && (
+        <div className="s-block__title">
+          <div className="right-side">
+            <h2>{title}</h2>
+          </div>
+        </div>
+      )}
+
       <Suspense fallback={<ProductsListSkeleton />}>
         <SallaProductsList loader={loader}>
           {(items: Product[]) => (

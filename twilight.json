@@ -2574,6 +2574,21 @@
             "image": "https://b.top4top.io/p_3399tk8wp7.png",
             "fields": [
                 {
+                    "id": "title",
+                    "type": "string",
+                    "format": "text",
+                    "label": "عنوان القسم",
+                    "description": null,
+                    "labelHTML": null,
+                    "placeholder": "عنوان القسم هنا...",
+                    "icon": "sicon-format-text-alt",
+                    "value": null,
+                    "multilanguage": true,
+                    "required": false,
+                    "minLength": 0,
+                    "maxLength": 100
+                },
+                {
                     "type": "static",
                     "format": "description",
                     "id": "with-bg",

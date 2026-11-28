@@ -16,8 +16,11 @@ vi.mock('@salla.sa/twilight-theme-engine/api/product', () => ({
 // Keep this test focused on pairing offers with products; the card itself is
 // covered by DiscountProductCard.test.tsx.
 vi.mock('../../../app/components/home/DiscountProductCard', () => ({
-  DiscountProductCard: ({ product }: { product: { name?: string } }) => (
-    <div data-testid="discount-product-card">{product.name}</div>
+  DiscountProductCard: ({ title, product }: { title?: string; product: { name?: string } }) => (
+    <div data-testid="discount-product-card">
+      {title}
+      {product.name}
+    </div>
   ),
 }));
 
@@ -49,6 +52,20 @@ describe('OffersProducts', () => {
   it('renders nothing without offers', () => {
     const { container } = render(<OffersProducts data={{}} />);
     expect(container.firstChild).toBeNull();
+  });
+
+  it('renders an optional section title with the shared block title class', () => {
+    const { container } = render(
+      <OffersProducts data={{ title: 'عروض مميزة', offers: [{ product: 11 }] }} />
+    );
+
+    expect(container.querySelector('.s-block__title h2')?.textContent).toBe('عروض مميزة');
+  });
+
+  it('does not render a title wrapper when no section title is set', () => {
+    const { container } = render(<OffersProducts data={{ offers: [{ product: 11 }] }} />);
+
+    expect(container.querySelector('.s-block__title')).toBeNull();
   });
 
   it('loads the selected products and pairs each with its offer title', () => {
