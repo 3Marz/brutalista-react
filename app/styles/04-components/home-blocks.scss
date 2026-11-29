@@ -402,13 +402,16 @@
 
 // ALL SLIDERS
 .s-slider-block {
-  &__title {
-    @apply justify-center;
+  &__title-right {
 
-    &-right {
-      @apply underline underline-offset-8 mb-2 text-xl font-bold relative leading-[1.2] !p-0;
+      h2 {
+        @apply mb-2 md:mb-0 text-xl md:text-2xl font-bold relative leading-[1.2] !p-0;
+      }
+
+      p {
+        @apply text-sm opacity-60 mt-2 line-clamp-1 sm:line-clamp-2 rtl:md:pl-16 ltr:md:pr-16;
+      }
     }
-  }
 }
 
 /*
@@ -457,16 +460,15 @@
   }
 }
 
-/* Twig-derived banner slider: one banner per view on small screens, 80% from
-   `lg`, with a 1200×500 frame that keeps the whole image visible. */
+/* Twig-derived banner slider: one centered banner per view on small screens,
+   80% from `lg`, with a 1200×500 frame that keeps the whole image visible. */
 .s-brutal-photo-slider__slide {
   @apply block shrink-0 rounded-neo overflow-hidden;
-  flex: 0 0 100%;
+  width: 100%;
   aspect-ratio: 1200 / 500;
-  scroll-snap-align: start;
 
   @media (min-width: 1024px) {
-    flex-basis: 80%;
+    width: 80%;
   }
 
   img {
@@ -474,8 +476,7 @@
   }
 }
 
-.s-block--photos-slider,
-.s-block--brutal-photo-slider {
+.s-block--photos-slider {
   /* Same container treatment as the testimonials carousel: the row starts
      flush with the container's edge but is free to bleed past it into the
      viewport edge, instead of being boxed in on both sides. */
@@ -484,9 +485,40 @@
     padding-inline-end: 1rem;
     scroll-padding-inline-start: max(1rem, calc(50% - 630px));
   }
+}
 
-  .scroll-carousel__controls {
-    @apply container;
+/* Arrows above the banners on desktop; pagination dots on phones. */
+.s-block--brutal-photo-slider {
+  .swiper-pagination {
+    @apply hidden;
+  }
+
+  @media (max-width: 767px) {
+    .s-slider-block__title {
+      @apply hidden;
+    }
+
+    .swiper-pagination.swiper-pagination-bullets {
+      @apply absolute inset-x-0 bottom-3 z-[3] mx-auto flex w-max items-center justify-center gap-1.5;
+      padding: 5px 12px;
+      border-radius: var(--br);
+      border: 2px solid var(--bc);
+      background: var(--base-50);
+      backdrop-filter: blur(4px);
+    }
+
+    .swiper-pagination-bullet {
+      @apply block h-1.5 w-1.5 rounded-full opacity-100;
+      margin: 0 !important;
+      background: color-mix(in srgb, var(--bc) 30%, transparent);
+      transition:
+        width 0.25s ease,
+        background-color 0.25s ease;
+    }
+
+    .swiper-pagination-bullet-active {
+      @apply w-5 bg-bc;
+    }
   }
 }
 
@@ -860,29 +892,6 @@
     }
   }
 
-  &__controls {
-    @apply flex items-center gap-4 mt-6 lg:mt-8;
-  }
-
-  &__nav {
-    @apply flex items-center gap-2 shrink-0;
-
-    button {
-      @apply w-11 h-11 rounded-neo border-2 border-bc bg-base-50 text-my-gray inline-flex items-center justify-center transition-colors hover:border-primary hover:text-primary;
-
-      svg {
-        @apply w-5 h-5;
-      }
-    }
-  }
-
-  &__progress {
-    @apply relative flex-1 h-0.5 bg-base-300 rounded-full;
-  }
-
-  &__progress-thumb {
-    @apply absolute top-0 h-0.5 bg-bc rounded-full transition-all duration-200;
-  }
 }
 
 /*
@@ -899,32 +908,6 @@
       scroll-snap-type: none;
       scroll-behavior: auto;
     }
-  }
-
-  &__controls {
-    @apply flex items-center gap-4 mt-6;
-  }
-
-  &__nav {
-    @apply flex items-center gap-2 shrink-0;
-
-    button {
-      @apply w-11 h-11 rounded-neo border-2 border-bc bg-base-50 text-my-gray inline-flex items-center justify-center transition-colors hover:border-primary hover:text-primary;
-
-      svg {
-        @apply w-5 h-5;
-      }
-    }
-  }
-
-  &__progress {
-    @apply relative flex-1 h-0.5 bg-base-300 rounded-full;
-  }
-
-  &__progress-thumb {
-    /* no transition — it must track `scrollLeft` frame-for-frame, otherwise it
-       lags behind (most visible at the start/end of a scroll). */
-    @apply absolute top-0 h-0.5 bg-bc rounded-full;
   }
 }
 
@@ -952,23 +935,6 @@
 
 .s-block--main-links {
   @extend .s-block--categories;
-
-  .s-block-main-links {
-    @apply relative;
-  }
-
-  /* The slider still owns the arrows, but the title is now the shared
-     `.s-block__title`. Pin the engine's now-empty title row to the same line
-     so it only contributes the arrows. */
-  .s-block-main-links__slider.has-block-title {
-    salla-slider {
-      @apply static;
-    }
-
-    .s-slider-block__title {
-      @apply absolute top-0 end-0 z-[2] m-0 w-auto max-w-none justify-end p-0;
-    }
-  }
 
   /* Twig's main-links widths: six tiles across at `lg`. */
   .slide--one-eighth {

@@ -64,6 +64,28 @@ export const ArrowLeftIcon = (props: SVGProps<SVGSVGElement>) => (
   </svg>
 );
 
+const keyedArrowBase: SVGProps<SVGSVGElement> = {
+  xmlns: 'http://www.w3.org/2000/svg',
+  viewBox: '0 0 32 32',
+  width: 32,
+  height: 32,
+  fill: 'currentColor',
+};
+
+/** Engine `keyboard_arrow_right` glyph, used by the native slider controls. */
+export const KeyboardArrowRightIcon = (props: SVGProps<SVGSVGElement>) => (
+  <svg {...keyedArrowBase} {...props}>
+    <path d="M11.438 22.479l6.125-6.125-6.125-6.125 1.875-1.875 8 8-8 8z" />
+  </svg>
+);
+
+/** Engine `keyboard_arrow_left` glyph, used by the native slider controls. */
+export const KeyboardArrowLeftIcon = (props: SVGProps<SVGSVGElement>) => (
+  <svg {...keyedArrowBase} {...props}>
+    <path d="M20.563 22.104l-1.875 1.875-8-8 8-8 1.875 1.875-6.125 6.125z" />
+  </svg>
+);
+
 export const StarIcon = (props: SVGProps<SVGSVGElement>) => (
   <svg {...base} {...props}>
     <path

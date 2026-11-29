@@ -119,12 +119,12 @@ function BrandHeader({ source }: { source: ProductListLoaderData['source'] }) {
       />
       <header className="flex flex-col md:flex-row items-center md:items-start text-center rtl:md:text-right ltr:md:text-left mt-2 mb-8">
         <Image
-          className="rounded-neo w-40 h-24 object-contain shadow-neo border-2 border-bc p-4 bg-base-50 shrink-0"
+          className="rounded-neo w-40 h-24 !object-contain border-2 border-bc p-4 bg-base-50 shrink-0"
           src={brand.logo || undefined}
           alt={brand.name}
           aspectRatio="5/3"
         />
-        <div className="px-5 pt-3 rtl:text-right">
+        <div className="px-5 my-auto rtl:text-right">
           <h1 className="text-2xl font-bold mb-1">{brand.name}</h1>
           {brand.description && (
             <p

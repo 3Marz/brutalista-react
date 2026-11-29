@@ -46,10 +46,11 @@ describe('PhotosSlider', () => {
     expect(imgs[1].getAttribute('src')).toBe('photo2.jpg');
   });
 
-  it('renders progress + prev/next controls and scrolls on click', () => {
+  it('renders the shared slider header arrows and scrolls on click', () => {
     const { container, getByLabelText } = render(<PhotosSlider data={{ items: mockItems }} />);
 
-    expect(container.querySelector('.scroll-carousel__progress-thumb')).toBeTruthy();
+    expect(container.querySelector('.s-slider-block__title-nav')).toBeTruthy();
+    expect(container.querySelector('.scroll-carousel__progress-thumb')).toBeNull();
     expect(getByLabelText('Previous')).toBeTruthy();
 
     fireEvent.click(getByLabelText('Next'));

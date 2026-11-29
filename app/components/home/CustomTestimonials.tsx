@@ -30,7 +30,7 @@ export const CustomTestimonials = memo(function CustomTestimonials({
   return (
     <TestimonialsCarousel
       items={items}
-      title={title || t('blocks.home.testimonials', 'Customer reviews')}
+      blockTitle={title || t('blocks.home.testimonials', 'Customer reviews')}
       description={description}
       renderItem={(item, index) => <BrutalTestimonialCard item={item} index={index} />}
     />

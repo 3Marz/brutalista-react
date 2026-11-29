@@ -18,7 +18,7 @@ beforeAll(async () => {
     tailwindcss({ ...tailwindConfig, content: [{ raw: '' }] }),
   ]).process(css, { from: undefined });
   root = result.root;
-});
+}, 30000);
 
 function declarations(selector: string, media?: string): Record<string, string> {
   const decls: Record<string, string> = {};

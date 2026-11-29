@@ -165,7 +165,7 @@ registerHomeComponentConfig({
   // Twig-sized banner slides: 80% wide at lg with a 4:1 image, so reserve the
   // shorter height to avoid shifting the page when the block scrolls in.
   'brutal-photo-slider': {
-    height: 'clamp(150px, 26vw, 360px)',
+    height: 'clamp(163px, 33vw, 430px)',
     placeholder: <SliderSkeleton />,
     className: 's-block s-block--brutal-photo-slider',
   },

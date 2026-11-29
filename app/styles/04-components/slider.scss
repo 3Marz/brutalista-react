@@ -1,3 +1,40 @@
+/* Shared engine-slider arrows (offer-products is the reference style). */
+.s-slider-nav-arrow,
+.s-slider-v-centered .s-slider-block__title-nav .s-slider-nav-arrow {
+  @include slider-nav-button;
+
+  svg {
+    fill: currentColor;
+  }
+
+  &.swiper-button-disabled svg {
+    fill: currentColor;
+  }
+}
+
+/* Block title + arrows: title at the start, controls at the end. */
+.s-slider-block__title--split,
+salla-slider:not(.discount-offer-slider):not(.enhanced-s-slider):not(.brutal-photo-slider)
+  .s-slider-block__title {
+  justify-content: space-between;
+
+  .s-slider-block__title-left {
+    margin-inline-start: auto;
+  }
+}
+
+/* Slider headings use the same type treatment as `.s-block__title h2`. */
+.s-slider-block__title h2 {
+  @apply relative text-xl font-bold underline underline-offset-8;
+  line-height: 1.2;
+  margin-bottom: 0.5rem;
+
+  @media (min-width: 768px) {
+    @apply text-2xl;
+    margin-bottom: 0;
+  }
+}
+
 salla-slider{ 
   @apply block;
   

@@ -129,7 +129,11 @@ describe('ProductsSlider', () => {
         }}
       />
     );
-    expect(container.querySelector('.s-block__title h2')?.textContent).toBe('Similar products');
+    await waitFor(() =>
+      expect(container.querySelector('.s-slider-block__title h2')?.textContent).toBe(
+        'Similar products'
+      )
+    );
     await waitFor(() =>
       expect((getByText('View All').closest('a') as HTMLAnchorElement).getAttribute('href')).toBe(
         '/c/all'
@@ -137,13 +141,14 @@ describe('ProductsSlider', () => {
     );
   });
 
-  it('renders progress + prev/next controls and scrolls on click', async () => {
+  it('renders the shared slider header arrows and scrolls on click', async () => {
     const { container, getByLabelText, getAllByTestId } = renderWithClient(
       <ProductsSlider data={{ products: { source: 'related', source_value: 1 } }} />
     );
     await waitFor(() => expect(getAllByTestId('product-card').length).toBe(3));
 
-    expect(container.querySelector('.scroll-carousel__progress-thumb')).toBeTruthy();
+    expect(container.querySelector('.s-slider-block__title-nav')).toBeTruthy();
+    expect(container.querySelector('.scroll-carousel__progress-thumb')).toBeNull();
     expect(getByLabelText('Previous')).toBeTruthy();
 
     fireEvent.click(getByLabelText('Next'));

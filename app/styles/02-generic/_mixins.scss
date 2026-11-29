@@ -6,6 +6,52 @@
 }
 
 /*
+  Shared slider navigation button — matches the offer-products arrows:
+  a 40px circle, base border/surface, and a muted arrow that turns primary
+  on hover. Used by both the engine `salla-slider` arrows and the theme's
+  scroll/testimonial carousels.
+*/
+@mixin slider-nav-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  flex-shrink: 0;
+  padding: 0;
+  border: 1px solid var(--base-300);
+  border-radius: 9999px;
+  background-color: var(--base-100);
+  color: var(--base-300);
+  box-shadow: none;
+  transition:
+    color 0.2s ease,
+    border-color 0.2s ease,
+    background-color 0.2s ease;
+
+  svg {
+    width: 1.25rem;
+    height: 1.25rem;
+  }
+
+  &:hover {
+    border-color: var(--color-primary);
+    color: var(--color-primary);
+  }
+
+  &:disabled,
+  &.swiper-button-disabled {
+    opacity: 0.7;
+  }
+
+  &:disabled:hover,
+  &.swiper-button-disabled:hover {
+    border-color: var(--base-300);
+    color: var(--base-300);
+  }
+}
+
+/*
   The 40×40 neo icon button used when share and wishlist sit side by side.
   Both triggers are Salla buttons: the share web component asks for `light`
   (then the theme greys it), while the wishlist used to default to `light` —

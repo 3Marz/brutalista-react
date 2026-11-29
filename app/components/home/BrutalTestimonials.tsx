@@ -122,7 +122,7 @@ export const BrutalTestimonials = memo(function BrutalTestimonials({
   return (
     <TestimonialsCarousel
       items={items}
-      title={title}
+      blockTitle={title}
       displayAllUrl={displayAllUrl ? '/testimonials' : undefined}
       displayAllLabel={t('blocks.home.display_all', 'View All')}
       renderItem={(item, index) => <BrutalTestimonialCard item={item} index={index} />}

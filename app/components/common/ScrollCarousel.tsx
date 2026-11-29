@@ -1,52 +1,36 @@
-import { useCallback, useEffect, useRef, useState } from 'react';
+import { useRef } from 'react';
 import type { ReactNode } from 'react';
-import { ArrowLeftIcon, ArrowRightIcon } from '../icons';
+import { Link } from '@salla.sa/twilight-theme-engine/common';
+import { KeyboardArrowLeftIcon, KeyboardArrowRightIcon } from '../icons';
 import { useDragScroll } from '../../hooks/useDragScroll';
 
 export interface ScrollCarouselProps {
   children: ReactNode;
   /** Extra class on the scroll track. */
   className?: string;
+  blockTitle?: string;
+  displayAllUrl?: string;
+  displayAllLabel?: string;
   prevLabel: string;
   nextLabel: string;
 }
 
 /**
- * Horizontal scroller with a progress bar and prev/next arrows — the shared
- * mechanism behind the testimonials and products carousels. Mouse drag, native
- * touch momentum, RTL-aware progress.
+ * Horizontal scroller with the shared slider header (title + arrows) — the
+ * mechanism behind the testimonials and products carousels. Mouse drag and
+ * native touch momentum move the row; navigation sits above it.
  */
 export function ScrollCarousel({
   children,
   className = '',
+  blockTitle,
+  displayAllUrl,
+  displayAllLabel,
   prevLabel,
   nextLabel,
 }: ScrollCarouselProps) {
   const track = useRef<HTMLDivElement>(null);
   const drag = useDragScroll(track);
-  const [pos, setPos] = useState(0);
-  const [thumb, setThumb] = useState(1);
-
-  const sync = useCallback(() => {
-    const el = track.current;
-    if (!el) return;
-    const max = el.scrollWidth - el.clientWidth;
-    setThumb(el.scrollWidth ? el.clientWidth / el.scrollWidth : 1);
-    setPos(max > 0 ? Math.min(1, Math.abs(el.scrollLeft) / max) : 0);
-  }, []);
-
-  useEffect(() => {
-    const el = track.current;
-    if (!el) return;
-    // Measured after layout (and on every resize), so mounting doesn't force a synchronous reflow.
-    if (typeof ResizeObserver === 'undefined') {
-      sync();
-      return;
-    }
-    const observer = new ResizeObserver(sync);
-    observer.observe(el);
-    return () => observer.disconnect();
-  }, [sync, children]);
 
   const step = (dir: number) => {
     const el = track.current;
@@ -56,38 +40,50 @@ export function ScrollCarousel({
     el.scrollBy({ left: dir * amount, behavior: 'smooth' });
   };
 
-  const thumbWidth = Math.max(8, thumb * 100);
-
   return (
     <div className="scroll-carousel">
+      <div className="container">
+        <div className="s-slider-block__title s-slider-block__title--split">
+          <div className="s-slider-block__title-right">
+            {blockTitle && <h2>{blockTitle}</h2>}
+          </div>
+
+          <div className="s-slider-block__title-left">
+            {displayAllUrl && (
+              <Link to={displayAllUrl} className="s-block__display-all">
+                {displayAllLabel}
+                <i className="sicon-arrow-left" aria-hidden="true" />
+              </Link>
+            )}
+
+            <div className="s-slider-block__title-nav">
+              <button
+                type="button"
+                aria-label={prevLabel}
+                className="s-slider-prev s-slider-nav-arrow"
+                onClick={() => step(1)}
+              >
+                <KeyboardArrowRightIcon aria-hidden="true" />
+              </button>
+              <button
+                type="button"
+                aria-label={nextLabel}
+                className="s-slider-next s-slider-nav-arrow"
+                onClick={() => step(-1)}
+              >
+                <KeyboardArrowLeftIcon aria-hidden="true" />
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
       <div
         ref={track}
         className={`scroll-carousel__track hide-scroll ${className}`.trim()}
-        onScroll={sync}
         {...drag}
       >
         {children}
-      </div>
-
-      <div className="scroll-carousel__controls">
-        <div className="scroll-carousel__progress" aria-hidden="true">
-          <span
-            className="scroll-carousel__progress-thumb"
-            style={{
-              width: `${thumbWidth}%`,
-              insetInlineStart: `${pos * (100 - thumbWidth)}%`,
-            }}
-          />
-        </div>
-
-        <div className="scroll-carousel__nav">
-          <button type="button" aria-label={prevLabel} onClick={() => step(1)}>
-            <ArrowRightIcon aria-hidden="true" />
-          </button>
-          <button type="button" aria-label={nextLabel} onClick={() => step(-1)}>
-            <ArrowLeftIcon aria-hidden="true" />
-          </button>
-        </div>
       </div>
     </div>
   );

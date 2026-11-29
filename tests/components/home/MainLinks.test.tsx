@@ -3,6 +3,37 @@ import { describe, it, expect, vi } from 'vitest';
 import { render } from '@testing-library/react';
 import { MainLinks } from '../../../app/components/home/MainLinks';
 
+vi.mock('@salla.sa/twilight-components-react/slider', () => ({
+  SallaSlider: ({
+    blockTitle,
+    type,
+    id,
+    controlsOuter,
+    showControls,
+    sliderConfig,
+    children,
+  }: {
+    blockTitle?: string;
+    type?: string;
+    id?: string;
+    controlsOuter?: boolean;
+    showControls?: boolean;
+    sliderConfig?: unknown;
+    children?: React.ReactNode;
+  }) => (
+    <salla-slider
+      type={type}
+      id={id}
+      block-title={blockTitle}
+      controls-outer={String(controlsOuter)}
+      show-controls={String(showControls)}
+      slider-config={JSON.stringify(sliderConfig)}
+    >
+      {children}
+    </salla-slider>
+  ),
+}));
+
 // Mock the sub-path exports
 vi.mock('@salla.sa/twilight-theme-engine/common', () => ({
   Link: ({
@@ -52,11 +83,13 @@ describe('MainLinks', () => {
     expect(config.centerInsufficientSlides).toBe(true);
   });
 
-  it('renders the block title with the shared title class', () => {
+  it('passes the title to the slider as its block title', () => {
     const { container } = render(
       <MainLinks data={{ links: mockLinks, title: 'Categories' }} />
     );
-    expect(container.querySelector('.s-block__title h2')?.textContent).toBe('Categories');
+    expect(container.querySelector('salla-slider')?.getAttribute('block-title')).toBe(
+      'Categories'
+    );
   });
 
   it('renders links with icon', () => {

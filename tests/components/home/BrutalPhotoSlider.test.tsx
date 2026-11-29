@@ -1,9 +1,38 @@
-import { describe, it, expect, vi, beforeEach } from 'vitest';
-import { render, fireEvent } from '@testing-library/react';
+import type { ReactNode } from 'react';
+import { describe, it, expect, vi } from 'vitest';
+import { render, screen } from '@testing-library/react';
 import { BrutalPhotoSlider } from '../../../app/components/home/BrutalPhotoSlider';
 
-vi.mock('@salla.sa/twilight-theme-engine/i18n', () => ({
-  useTranslation: () => ({ t: (_k: string, fb?: string) => fb ?? _k }),
+vi.mock('@salla.sa/twilight-components-react/slider', () => ({
+  SallaSlider: ({
+    id,
+    type,
+    className,
+    centered,
+    showControls,
+    pagination,
+    children,
+  }: {
+    id?: string;
+    type?: string;
+    className?: string;
+    centered?: boolean;
+    showControls?: boolean;
+    pagination?: boolean;
+    children?: ReactNode;
+  }) => (
+    <div
+      data-testid="brutal-photo-slider"
+      data-id={id}
+      data-type={type}
+      data-class={className}
+      data-centered={String(centered)}
+      data-show-controls={String(showControls)}
+      data-pagination={String(pagination)}
+    >
+      {children}
+    </div>
+  ),
 }));
 
 vi.mock('@salla.sa/twilight-theme-engine/common', () => ({
@@ -19,13 +48,10 @@ vi.mock('@salla.sa/twilight-theme-engine/common', () => ({
       width={Number(props.width)}
       height={Number(props.height)}
       className={String(props.className ?? '')}
+      draggable={props.draggable as boolean | undefined}
     />
   ),
 }));
-
-beforeEach(() => {
-  Element.prototype.scrollBy = vi.fn();
-});
 
 describe('BrutalPhotoSlider', () => {
   const mockItems = [
@@ -36,6 +62,18 @@ describe('BrutalPhotoSlider', () => {
   it('returns null when no items', () => {
     const { container } = render(<BrutalPhotoSlider data={{ items: [] }} />);
     expect(container.firstChild).toBeNull();
+  });
+
+  it('uses the native centered slider with one-slide controls and pagination', () => {
+    render(<BrutalPhotoSlider data={{ items: mockItems, position: 3 }} />);
+    const slider = screen.getByTestId('brutal-photo-slider');
+
+    expect(slider.getAttribute('data-id')).toBe('brutal-photo-slider-3');
+    expect(slider.getAttribute('data-type')).toBe('fullwidth');
+    expect(slider.getAttribute('data-class')).toContain('brutal-photo-slider');
+    expect(slider.getAttribute('data-centered')).toBe('true');
+    expect(slider.getAttribute('data-show-controls')).toBe('true');
+    expect(slider.getAttribute('data-pagination')).toBe('true');
   });
 
   it('renders the Twig-sized banner slide per photo, linked to its url', () => {
@@ -56,21 +94,9 @@ describe('BrutalPhotoSlider', () => {
     expect(imgs[0].className).toContain('object-contain');
   });
 
-  it('keeps the scroll-carousel progress and arrows', () => {
-    const { container, getByLabelText } = render(
-      <BrutalPhotoSlider data={{ items: mockItems }} />
-    );
-
-    expect(container.querySelector('.scroll-carousel__progress-thumb')).toBeTruthy();
-    expect(getByLabelText('Previous')).toBeTruthy();
-
-    fireEvent.click(getByLabelText('Next'));
-    expect(Element.prototype.scrollBy).toHaveBeenCalled();
-  });
-
-  it('cancels the native image drag so a mouse drag on a photo scrolls the slider', () => {
+  it('keeps the photo from starting a native image drag', () => {
     const { container } = render(<BrutalPhotoSlider data={{ items: mockItems }} />);
-    const img = container.querySelector('.s-brutal-photo-slider__slide img') as HTMLElement;
-    expect(fireEvent.dragStart(img)).toBe(false);
+    const img = container.querySelector('.s-brutal-photo-slider__slide img');
+    expect(img?.getAttribute('draggable')).toBe('false');
   });
 });

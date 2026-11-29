@@ -2,7 +2,6 @@ import { useEffect, useRef } from 'react';
 import { useQuery } from '@tanstack/react-query';
 import { useTranslation } from '@salla.sa/twilight-theme-engine/i18n';
 import { product, type ProductsListSource } from '@salla.sa/twilight-theme-engine/api/product';
-import { Link } from '@salla.sa/twilight-theme-engine/common';
 import { ProductsListSkeleton } from '@salla.sa/twilight-components-react';
 import { ScrollCarousel } from '../common/ScrollCarousel';
 import { ProductCard } from '../product/ProductCard';
@@ -31,8 +30,9 @@ export interface ProductsSliderProps {
  * (rendered as `best-offers-<n>-slider` by the engine).
  *
  * Replaces the engine's Swiper (`<salla-products-slider>`) with the theme's
- * {@link ScrollCarousel} — a native scroll row with a progress bar + arrows,
- * matching the homepage testimonials. Styling: `04-components/home-blocks.scss`.
+ * {@link ScrollCarousel} — a native scroll row with the shared slider header
+ * and arrows, matching the homepage testimonials. Styling:
+ * `04-components/home-blocks.scss`.
  */
 export function ProductsSlider({ data, onResolve }: ProductsSliderProps) {
   const { t } = useTranslation();
@@ -92,26 +92,13 @@ export function ProductsSlider({ data, onResolve }: ProductsSliderProps) {
 
   return (
     <div className="s-products-carousel">
-      {(title || displayAllUrl) && (
-        <div className="s-block__title">
-          {title && (
-            <div className="right-side">
-              <h2>{title}</h2>
-            </div>
-          )}
-          {displayAllUrl && (
-            <Link to={displayAllUrl} className="s-block__display-all">
-              {t('blocks.home.display_all', 'View All')}
-              <i className="sicon-arrow-left" aria-hidden="true" />
-            </Link>
-          )}
-        </div>
-      )}
-
       {!isSuccess ? (
         <ProductsListSkeleton />
       ) : (
         <ScrollCarousel
+          blockTitle={title}
+          displayAllUrl={displayAllUrl || undefined}
+          displayAllLabel={t('blocks.home.display_all', 'View All')}
           prevLabel={t('blocks.home.reviews_prev', 'Previous')}
           nextLabel={t('blocks.home.reviews_next', 'Next')}
         >
