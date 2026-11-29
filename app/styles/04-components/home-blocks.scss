@@ -790,7 +790,8 @@
   design. It is rendered by the theme rather than by the engine `salla-reviews`
   web component, so these classes are fully under our control.
 */
-.s-block--custom-testimonials {
+.s-block--custom-testimonials,
+.s-block--brutal_testimonials {
   @apply py-10 lg:py-16 overflow-hidden;
 
   .s-reviews-testimonial {
@@ -839,13 +840,6 @@
 
   .s-reviews-testimonial__rating {
     @apply flex justify-center mx-0;
-  }
-}
-
-/* The home block renders its own heading above SallaReviews. */
-.s-block--brutal_testimonials {
-  .s-reviews-header-wrapper {
-    @apply hidden;
   }
 }
 

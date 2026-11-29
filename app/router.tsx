@@ -176,7 +176,7 @@ registerHomeComponentConfig({
     className: 's-block s-block--offers-products',
   },
   brutal_testimonials: {
-    height: '420px',
+    height: '656px',
     placeholder: <SliderSkeleton />,
     className: 's-block s-block--brutal_testimonials',
   },

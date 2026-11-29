@@ -1,13 +1,25 @@
-import { memo } from 'react';
-import { SallaReviews } from '@salla.sa/twilight-components-react/reviews';
-import { Link } from '@salla.sa/twilight-theme-engine/common';
+import { memo, useEffect, useState } from 'react';
 import { useTranslation } from '@salla.sa/twilight-theme-engine/i18n';
+import { BrutalTestimonialCard } from '../common/BrutalTestimonialCard';
+import { TestimonialsCarousel, type TestimonialItem } from '../common/TestimonialsCarousel';
 
 const SORT_MAP: Record<string, 'top_rating' | 'random' | 'latest'> = {
   highest: 'top_rating',
   random: 'random',
   newest: 'latest',
 };
+
+interface StoreReview {
+  avatar?: string;
+  name?: string;
+  content?: string;
+  text?: string;
+  stars?: number;
+}
+
+interface ReviewsResponse {
+  data?: StoreReview[];
+}
 
 export interface BrutalTestimonialsData {
   title?: string;
@@ -39,10 +51,9 @@ function pickTitle(data: BrutalTestimonialsData, locale: string): string | undef
 }
 
 /**
- * `brutal_testimonials` home block — the store's reviews through the engine's
- * {@link SallaReviews}. SallaReviews owns the review cards and slider, but it
- * has no `title` prop; the theme renders the heading and the "View All" link
- * above it, and hides SallaReviews' own header.
+ * `brutal_testimonials` home block — fetch store reviews the same way the
+ * engine-owned `salla-reviews` component does, then render them with the same
+ * brutal cards and carousel as `custom-testimonials`.
  */
 export const BrutalTestimonials = memo(function BrutalTestimonials({
   data,
@@ -58,31 +69,63 @@ export const BrutalTestimonials = memo(function BrutalTestimonials({
     display_all_url: displayAllUrl,
   } = data;
 
+  const sort = SORT_MAP[orderBy || ''] ?? 'latest';
+  const limitNumber = limit !== undefined ? Number.parseInt(String(limit), 10) || 5 : 5;
+  const [reviews, setReviews] = useState<StoreReview[]>([]);
+
+  useEffect(() => {
+    const salla = window.salla;
+    if (!salla) return;
+
+    let cancelled = false;
+    setReviews([]);
+
+    salla
+      .onReady()
+      .then(() =>
+        salla.api.request(
+          'reviews',
+          {
+            params: {
+              limit: limitNumber,
+              source: undefined,
+              items: undefined,
+              sort,
+              type: 'store',
+              hide_customer_info: hideNames ? 1 : 0,
+            },
+          },
+          'get'
+        )
+      )
+      .then((response) => {
+        if (cancelled) return;
+        const data = (response as ReviewsResponse)?.data;
+        setReviews(Array.isArray(data) ? data : []);
+      })
+      .catch(() => {
+        if (!cancelled) setReviews([]);
+      });
+
+    return () => {
+      cancelled = true;
+    };
+  }, [hideNames, limitNumber, sort]);
+
+  const items: TestimonialItem[] = reviews.map((review) => ({
+    avatar: hideNames ? undefined : review.avatar,
+    name: hideNames ? undefined : review.name,
+    text: review.content ?? review.text,
+    stars: Number(review.stars) || 0,
+  }));
+
   return (
-    <div className="container overflow-hidden">
-      {(title || displayAllUrl) && (
-        <div className="s-block__title">
-
-          <div className="right-side">
-            {title && <h2>{title}</h2>}
-          </div>
-
-          {displayAllUrl && (
-            <Link to="/testimonials" className="s-block__display-all">
-            {t('blocks.home.display_all', 'View All')}
-            <i className="sicon-arrow-left" aria-hidden="true" />
-            </Link>
-          )}
-
-        </div>
-      )}
-
-      <SallaReviews
-        limit={limit !== undefined ? Number.parseInt(String(limit), 10) || 5 : 5}
-        sort={SORT_MAP[orderBy || ''] ?? 'latest'}
-        type="store"
-        {...(hideNames ? { hideCustomerInfo: true } : {})}
-      />
-    </div>
+    <TestimonialsCarousel
+      items={items}
+      title={title}
+      displayAllUrl={displayAllUrl ? '/testimonials' : undefined}
+      displayAllLabel={t('blocks.home.display_all', 'View All')}
+      renderItem={(item, index) => <BrutalTestimonialCard item={item} index={index} />}
+    />
   );
 });

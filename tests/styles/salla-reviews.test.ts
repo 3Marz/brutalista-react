@@ -75,12 +75,6 @@ describe('SallaReviews styles', () => {
     ).toBe('1rem');
   });
 
-  it('keeps the built-in heading hidden inside the home block', () => {
-    expect(
-      declarations('.s-block--brutal_testimonials .s-reviews-header-wrapper').display
-    ).toBe('none');
-  });
-
   it('collapses when there are no review slides', () => {
     expect(declarations('salla-reviews:not(:has(.s-reviews-swiper-slide))').display).toBe('none');
   });

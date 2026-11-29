@@ -1,6 +1,6 @@
 import React from 'react';
-import { describe, it, expect, vi } from 'vitest';
-import { render, screen } from '@testing-library/react';
+import { afterEach, beforeEach, describe, it, expect, vi } from 'vitest';
+import { render, screen, waitFor } from '@testing-library/react';
 
 import { Marquee } from '../../../app/components/home/Marquee';
 import { Categories } from '../../../app/components/home/Categories';
@@ -52,11 +52,20 @@ vi.mock('@salla.sa/twilight-components-react/button', () => ({
   ),
 }));
 
-vi.mock('@salla.sa/twilight-components-react/reviews', () => ({
-  SallaReviews: ({ limit, sort }: { limit?: number; sort?: string }) => (
-    <div data-testid="reviews" data-sort={sort} data-limit={String(limit)} />
-  ),
-}));
+const reviewsRequest = vi.fn();
+
+beforeEach(() => {
+  reviewsRequest.mockReset();
+  reviewsRequest.mockResolvedValue({ data: [] });
+  vi.stubGlobal('salla', {
+    api: { request: reviewsRequest },
+    onReady: () => Promise.resolve(),
+  });
+});
+
+afterEach(() => {
+  vi.unstubAllGlobals();
+});
 
 describe('Brutal home blocks', () => {
   it('Marquee repeats the text and hides when empty', () => {
@@ -178,27 +187,84 @@ describe('Brutal home blocks', () => {
     expect(container.querySelector('img')?.getAttribute('src')).toBe('b1.jpg');
   });
 
-  it('BrutalTestimonials maps order_by to the reviews sort and forwards the limit', () => {
-    const { rerender } = render(
+  it('fetches store reviews with the SallaReviews params and renders brutal cards', async () => {
+    reviewsRequest.mockResolvedValue({
+      data: [{ name: 'Sara', content: 'Great', stars: 5, avatar: 'sara.jpg' }],
+    });
+
+    render(
       <BrutalTestimonials
-        data={{ title: 'Testimonials', order_by: 'highest', limit: 4, hide_names: true, display_all_url: true }}
+        data={{ title: 'Testimonials', order_by: 'highest', limit: 4, display_all_url: true }}
       />
     );
-    expect(screen.getByText('Testimonials')).toBeTruthy();
+
+    await waitFor(() =>
+      expect(reviewsRequest).toHaveBeenCalledWith(
+        'reviews',
+        {
+          params: {
+            limit: 4,
+            source: undefined,
+            items: undefined,
+            sort: 'top_rating',
+            type: 'store',
+            hide_customer_info: 0,
+          },
+        },
+        'get'
+      )
+    );
+
+    expect(await screen.findByText('Testimonials')).toBeTruthy();
+    expect(screen.getByText('Sara')).toBeTruthy();
+    expect(screen.getByText('Great')).toBeTruthy();
     expect(screen.getByRole('link', { name: /View All/ }).getAttribute('href')).toBe(
       '/testimonials'
     );
-    const reviews = screen.getByTestId('reviews');
-    expect(reviews.getAttribute('data-sort')).toBe('top_rating');
-    expect(reviews.getAttribute('data-limit')).toBe('4');
+    expect(screen.getAllByText('Sara')).toHaveLength(1);
+  });
 
-    rerender(<BrutalTestimonials data={{ order_by: 'newest' }} />);
-    expect(screen.getByTestId('reviews').getAttribute('data-sort')).toBe('latest');
-    expect(screen.queryByRole('link', { name: /View All/ })).toBeNull();
+  it('hides names and sends hide_customer_info when hide_names is on', async () => {
+    reviewsRequest.mockResolvedValue({
+      data: [{ name: 'Sara', content: 'Great', stars: 5 }],
+    });
 
-    rerender(
-      <BrutalTestimonials data={{ ar: { title: 'آراء العملاء' }, order_by: 'newest' }} />
+    render(<BrutalTestimonials data={{ hide_names: true }} />);
+
+    await waitFor(() =>
+      expect(reviewsRequest).toHaveBeenCalledWith(
+        'reviews',
+        expect.objectContaining({
+          params: expect.objectContaining({ hide_customer_info: 1 }),
+        }),
+        'get'
+      )
     );
-    expect(screen.getByText('آراء العملاء')).toBeTruthy();
+    expect(await screen.findByText('Great')).toBeTruthy();
+    expect(screen.queryByText('Sara')).toBeNull();
+  });
+
+  it('maps newest to latest and reads the localized Arabic title', async () => {
+    reviewsRequest.mockResolvedValue({
+      data: [{ name: 'Sara', content: 'Great', stars: 5 }],
+    });
+
+    render(
+      <BrutalTestimonials
+        data={{ ar: { title: 'آراء العملاء' }, order_by: 'newest' }}
+      />
+    );
+
+    expect(await screen.findByText('آراء العملاء')).toBeTruthy();
+    await waitFor(() =>
+      expect(reviewsRequest).toHaveBeenCalledWith(
+        'reviews',
+        expect.objectContaining({
+          params: expect.objectContaining({ sort: 'latest' }),
+        }),
+        'get'
+      )
+    );
+    expect(screen.queryByRole('link', { name: /View All/ })).toBeNull();
   });
 });

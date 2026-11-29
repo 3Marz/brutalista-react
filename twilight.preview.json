@@ -542,7 +542,7 @@
                 "image": "https://cdn.salla.sa/PdgEYq/e308ca0f-2608-4f42-9916-9d4b8867fe32-498.5x500-Ae1jeDzhZKWQLY8t0DV1E3BzyRgtLX8AhCu9iE32.png"
               }
             ],
-            "title": "عرض الاسبوع"
+            "title": ""
           }
         ],
         "channel_visibility": {
@@ -1145,7 +1145,7 @@
           "title": ""
         },
         "key": "629fff08-7693-483d-a2df-bf90f991efcc",
-        "limit": 5,
+        "limit": 2,
         "order_by": "highest",
         "hide_names": false,
         "display_all_url": true,

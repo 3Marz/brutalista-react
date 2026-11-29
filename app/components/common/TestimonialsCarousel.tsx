@@ -1,4 +1,5 @@
 import { Fragment, useCallback, useEffect, useRef, useState, type ReactNode } from 'react';
+import { Link } from '@salla.sa/twilight-theme-engine/common';
 import { useTranslation } from '@salla.sa/twilight-theme-engine/i18n';
 import { ArrowLeftIcon, ArrowRightIcon } from '../icons';
 import { useDragScroll } from '../../hooks/useDragScroll';
@@ -12,8 +13,11 @@ export interface TestimonialItem {
 
 export interface TestimonialsCarouselProps {
   items: TestimonialItem[];
-  title: string;
+  title?: string;
   description?: string;
+  /** Optional "View All" link shown beside the title. */
+  displayAllUrl?: string;
+  displayAllLabel?: string;
   renderItem: (item: TestimonialItem, index: number) => ReactNode;
 }
 
@@ -27,6 +31,8 @@ export function TestimonialsCarousel({
   items,
   title,
   description,
+  displayAllUrl,
+  displayAllLabel,
   renderItem,
 }: TestimonialsCarouselProps) {
   const { t } = useTranslation();
@@ -70,14 +76,24 @@ export function TestimonialsCarousel({
 
   return (
     <div className="s-testimonials">
-      <div className="container">
-        <div className="s-block__title">
-          <div className="right-side">
-            <h2>{title}</h2>
-            {description && <p>{description}</p>}
+      {(title || description || displayAllUrl) && (
+        <div className="container">
+          <div className="s-block__title">
+            {(title || description) && (
+              <div className="right-side">
+                {title && <h2>{title}</h2>}
+                {description && <p>{description}</p>}
+              </div>
+            )}
+            {displayAllUrl && (
+              <Link to={displayAllUrl} className="s-block__display-all">
+                {displayAllLabel}
+                <i className="sicon-arrow-left" aria-hidden="true" />
+              </Link>
+            )}
           </div>
         </div>
-      </div>
+      )}
 
       <div
         ref={scroller}
