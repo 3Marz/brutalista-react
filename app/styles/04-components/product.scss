@@ -164,6 +164,17 @@
       height: 2rem;
       margin: 0;
       font-size: 0.875rem;
+
+      /* Smaller heart / eye glyphs so the two overlay actions stay compact. */
+      i {
+        font-size: 0.75rem;
+        line-height: 1;
+      }
+
+      svg {
+        width: 0.75rem;
+        height: 0.75rem;
+      }
     }
 
     .s-button-text {

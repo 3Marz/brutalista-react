@@ -37,8 +37,8 @@ describe('horizontal product card', () => {
       '.s-products-list-horizontal-cards .s-product-card-horizontal'
     );
 
-    expect(card.padding).toBe('0.75rem');
-    expect(card.gap).toBe('0.75rem');
+    expect(card.padding).toBe('0px');
+    expect(card.gap).toBe('0px');
     expect(card['border-width']).toBe('2px');
     expect(card['border-radius']).toBe('var(--br)');
     expect(card['background-color']).toBe('var(--base-50)');
@@ -52,10 +52,26 @@ describe('horizontal product card', () => {
       '.s-products-list-horizontal-cards .s-product-card-horizontal > div:first-child'
     );
 
-    expect(image.width).toBe('6rem');
+    expect(image.width).toBe('7rem');
     expect(image['aspect-ratio']).toBe('auto');
     expect(image['border-width']).toBe('0px');
+    expect(image['border-radius']).toBe('0px');
     expect(image['--tw-shadow']).toBe('0 0 #0000');
+  });
+
+  it('moves the padding into the details column and tightens the copy', async () => {
+    const root = await compile('product-list.scss');
+    const details = declarations(
+      root,
+      '.s-products-list-horizontal-cards .s-product-card-horizontal > div:nth-child(2)'
+    );
+    const title = declarations(
+      root,
+      '.s-products-list-horizontal-cards .s-product-card-horizontal .s-product-card-content-title'
+    );
+
+    expect(details.padding).toBe('0.625rem');
+    expect(title['font-size']).toBe('0.875rem');
   });
 
   it('gives the add-to-cart button the theme border and shadow', async () => {
@@ -65,7 +81,7 @@ describe('horizontal product card', () => {
       '.s-products-list-horizontal-cards .s-product-card-horizontal salla-add-product-button .s-button-btn'
     );
 
-    expect(button.height).toBe('2.25rem');
+    expect(button.height).toBe('2rem');
     expect(button['border-width']).toBe('2px');
     expect(button['border-radius']).toBe('var(--br)');
     expect(button['--tw-shadow']).toBe('var(--neo-shadow)');

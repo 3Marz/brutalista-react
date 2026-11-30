@@ -109,6 +109,11 @@
     display: none;
   }
 
+  /* Search lives in the bottom navigation on phones. */
+  .site-header__actions .site-header__search {
+    display: none;
+  }
+
   /* Home: the bottom nav owns cart + account. Drop the cart icon; keep the
      user-menu mounted (its bottom sheet still opens from the Account tab) but
      take it out of the visible bar. No `opacity`/`display:none` — either would

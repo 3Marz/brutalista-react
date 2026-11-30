@@ -432,31 +432,91 @@
 }
 
 /*
-  List view — the horizontal card. Use the card frame itself for the border /
-  shadow / padding instead of the card's utility `pb-5`, so the image and text
-  sit inside an even frame. The image is a fixed column that stretches to the
-  content height; the outer frame replaces its own border and shadow.
+  List view — the horizontal card. The image fills the card's edge and the
+  details column carries the padding, so the photo gains the frame width. The
+  tighter copy and controls keep the card compact next to the larger image.
 */
 .s-products-list-horizontal-cards .s-product-card-horizontal {
-  @apply gap-3 overflow-hidden rounded-neo border-2 border-bc bg-base-50 p-3 shadow-neo sm:gap-4 sm:p-4;
+  @apply gap-0 overflow-hidden rounded-neo border-2 border-bc bg-base-50 p-0 shadow-neo;
 
   > div:first-child {
-    @apply aspect-auto w-24 shrink-0 self-stretch rounded-neo border-0 shadow-none sm:w-32 lg:w-36;
+    @apply aspect-auto w-28 shrink-0 self-stretch rounded-none border-0 shadow-none sm:w-36 lg:w-40;
   }
 
   > div:nth-child(2) {
-    @apply min-w-0 flex-1;
+    @apply min-w-0 flex-1 p-2.5 sm:p-3;
   }
 
   > div:nth-child(2) > div:first-child {
     @apply px-0;
   }
 
-  /* match the theme's bordered add-to-cart button */
+  .s-product-card-content-title {
+    @apply mb-0.5 text-sm leading-snug sm:text-[0.95rem];
+  }
+
+  .s-product-card-content-subtitle {
+    @apply mb-0.5 text-[0.7rem] sm:text-xs;
+  }
+
+  .s-product-card-sale-price h4,
+  .s-product-card-starting-price h4,
+  .s-product-card-price {
+    @apply text-base;
+  }
+
+  .s-product-card-sale-price span {
+    @apply text-xs;
+  }
+
+  .s-product-card-horizontal-actions {
+    @apply flex w-full items-center gap-1.5;
+
+    > .s-button-wrap {
+      @apply w-8 flex-none;
+    }
+
+    .custom-add-to-cart-button {
+      @apply min-w-0 flex-1;
+    }
+
+    .s-product-card-wishlist-btn {
+      @apply w-8 h-8;
+
+      button,
+      .s-button-btn,
+      .s-button-element {
+        @apply w-8 h-8 min-w-0;
+      }
+
+      i {
+        @apply text-xs;
+      }
+
+      svg {
+        @apply w-3.5 h-3.5;
+      }
+    }
+
+    .s-product-card-quickview-btn {
+      @apply w-8 h-8 flex-none;
+
+      .s-button-btn,
+      .s-button-element {
+        @apply w-8 h-8 min-w-0 m-0 p-0;
+      }
+
+      i {
+        @apply text-xs;
+      }
+    }
+  }
+
+  /* match the theme's bordered add-to-cart button, one size down */
   salla-add-product-button {
     .s-button-btn,
     .s-button-element {
-      @apply h-9 rounded-neo border-2 border-bc bg-primary px-3 text-primary-reverse shadow-neo;
+      @apply h-8 rounded-neo border-2 border-bc bg-primary px-2 text-xs text-primary-reverse shadow-neo;
     }
 
     .s-button-btn:hover,

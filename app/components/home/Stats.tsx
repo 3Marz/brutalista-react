@@ -84,7 +84,7 @@ export const Stats = memo(function Stats({ data }: { data: StatsData }) {
         {stats.map((stat, index) => (
           <div
             key={index}
-            className="pb-4 pt-5 px-7 border-2 border-base-300 border-dashed rounded-neo w-40 sm:w-52 md:w-60 flex flex-col items-center text-center"
+            className="pb-4 pt-5 px-7 border-2 border-base-300 border-dashed rounded-neo w-36 sm:w-52 md:w-60 flex flex-col items-center text-center"
           >
             <i className={`${stat.icon || ''} mb-1 md:mb-2 text-2xl md:text-3xl`} />
             <StatCount value={Number(stat.number) || 0} moreThen={stat.more_then} />

@@ -9,7 +9,7 @@
     "x_shadow_offset": 0,
     "y_shadow_offset": 3,
     "squar_photo_bg_image_size": "cover",
-    "vertical_fixed_products": true,
+    "vertical_fixed_products": false,
     "is_more_button_enabled": true,
     "header_layout": "default",
     "enable_more_menu": true,
@@ -1132,7 +1132,45 @@
         "channel_visibility": {
           "desktop": true,
           "mobile": true
-        }
+        },
+        "links": [
+          {
+            "icon": "sicon-packed-box",
+            "title": "منتج جاهز",
+            "url__type": "offers_link",
+            "image": ""
+          },
+          {
+            "icon": "sicon-fabric-swatch",
+            "title": "خدمة حسب الطلب",
+            "url__type": "offers_link"
+          },
+          {
+            "icon": "sicon-cake",
+            "title": "أكل ومشروبات",
+            "url__type": "offers_link"
+          },
+          {
+            "icon": "sicon-game-controller-alt",
+            "title": "منتج رقمي",
+            "url__type": "offers_link"
+          },
+          {
+            "icon": "sicon-barcode-scan",
+            "title": "بطاقة رقمية",
+            "url__type": "offers_link"
+          },
+          {
+            "icon": "sicon-inbox-full",
+            "title": "مجموعة منتجات",
+            "url__type": "offers_link"
+          },
+          {
+            "icon": "sicon-calendar-date",
+            "title": "حجوزات",
+            "url__type": "offers_link"
+          }
+        ]
       }
     },
     {

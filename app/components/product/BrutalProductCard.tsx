@@ -190,6 +190,26 @@ export const BrutalProductCard = memo(function BrutalProductCard({
       </h4>
     );
 
+  const addToCartButton = (
+    <SallaAddProductButton
+      width="wide"
+      className="no-background"
+      productId={product.id}
+      productStatus={addButtonStatus}
+      productType={product.type}
+      hasPreOrder={product.has_preorder_campaign}
+    >
+      {product.status === 'sale' ? (
+        <i
+          className={`text-sm md:text-base mx-2 sicon-${
+            product.type === 'booking' ? 'calendar-time' : 'shopping-bag'
+          }`}
+        />
+      ) : null}
+      <span className="text-xs md:text-base">{addButtonLabel}</span>
+    </SallaAddProductButton>
+  );
+
   return (
     <div
       id={String(product.id)}
@@ -218,39 +238,41 @@ export const BrutalProductCard = memo(function BrutalProductCard({
           />
         </a>
 
-        <div
-          className={`s-product-card-actions absolute ${
-            isFullImage ? 'top-2' : 'bottom-2'
-          } start-1 flex flex-col gap-2 group-hover:opacity-100 md:opacity-0 transition`}
-        >
-          <div className="group-hover:pointer-events-auto duration-300 pointer-events-none group-hover:translate-x-0 ltr:md:-translate-x-8 rtl:md:translate-x-8 transition-all">
-            <WishlistHeartButton
-              productId={productId}
-              color={inWishlist ? 'danger' : 'dark'}
-              ariaLabel={t('pages.wishlist.toggle', 'Add or remove to wishlist')}
-              onClick={handleWishlistToggle}
-              className={`s-product-card-wishlist-btn animated ${
-                inWishlist
-                  ? 's-product-card-wishlist-added pulse-anime'
-                  : 'not-added un-favorited'
-              }`}
-            />
-          </div>
+        {!isHorizontal && (
+          <div
+            className={`s-product-card-actions absolute ${
+              isFullImage ? 'top-2' : 'bottom-2'
+            } start-1 flex flex-col gap-2 group-hover:opacity-100 md:opacity-0 transition`}
+          >
+            <div className="group-hover:pointer-events-auto duration-300 pointer-events-none group-hover:translate-x-0 ltr:md:-translate-x-8 rtl:md:translate-x-8 transition-all">
+              <WishlistHeartButton
+                productId={productId}
+                color={inWishlist ? 'danger' : 'dark'}
+                ariaLabel={t('pages.wishlist.toggle', 'Add or remove to wishlist')}
+                onClick={handleWishlistToggle}
+                className={`s-product-card-wishlist-btn animated ${
+                  inWishlist
+                    ? 's-product-card-wishlist-added pulse-anime'
+                    : 'not-added un-favorited'
+                }`}
+              />
+            </div>
 
-          <div className="group-hover:pointer-events-auto duration-300 pointer-events-none group-hover:translate-x-0 ltr:md:-translate-x-16 rtl:md:translate-x-16 transition-all">
-            <SallaButton
-              size="medium"
-              shape="icon"
-              fill="outline"
-              color="dark"
-              name={`product-name-${product.id}`}
-              ariaLabel={t('pages.products.quick_view', 'Quick view product')}
-              onClick={handleQuickView}
-            >
-              <i className="sicon-eye" />
-            </SallaButton>
+            <div className="group-hover:pointer-events-auto duration-300 pointer-events-none group-hover:translate-x-0 ltr:md:-translate-x-16 rtl:md:translate-x-16 transition-all">
+              <SallaButton
+                size="medium"
+                shape="icon"
+                fill="outline"
+                color="dark"
+                name={`product-name-${product.id}`}
+                ariaLabel={t('pages.products.quick_view', 'Quick view product')}
+                onClick={handleQuickView}
+              >
+                <i className="sicon-eye" />
+              </SallaButton>
+            </div>
           </div>
-        </div>
+        )}
       </div>
 
       <div
@@ -261,7 +283,7 @@ export const BrutalProductCard = memo(function BrutalProductCard({
         <div className={`h-full w-full flex flex-col gap-2 ${isSpecial ? 'lg:gap-4' : ''} px-2`}>
           <h5 className={isSpecial ? 'lg:text-xl' : ''}>
             <a
-              className={`hover:underline underline-offset-2 line-clamp-2 ${
+              className={`font-normal text-sm md:text-base hover:underline underline-offset-2 line-clamp-2 ${
                 isFullImage ? 'text-base-100' : 'text-text-color'
               }`}
               href={product.url}
@@ -289,26 +311,37 @@ export const BrutalProductCard = memo(function BrutalProductCard({
           </div>
         ) : null}
 
-        {withoutAddButton ? null : (
-          <div className="w-full custom-add-to-cart-button">
-            <SallaAddProductButton
-              width="wide"
-              className="no-background"
-              productId={product.id}
-              productStatus={addButtonStatus}
-              productType={product.type}
-              hasPreOrder={product.has_preorder_campaign}
+        {withoutAddButton ? null : isHorizontal ? (
+          <div className="s-product-card-horizontal-actions">
+            <WishlistHeartButton
+              productId={productId}
+              color={inWishlist ? 'danger' : 'dark'}
+              ariaLabel={t('pages.wishlist.toggle', 'Add or remove to wishlist')}
+              onClick={handleWishlistToggle}
+              className={`s-product-card-wishlist-btn animated ${
+                inWishlist
+                  ? 's-product-card-wishlist-added pulse-anime'
+                  : 'not-added un-favorited'
+              }`}
+            />
+
+            <div className="custom-add-to-cart-button">{addToCartButton}</div>
+
+            <SallaButton
+              size="small"
+              shape="icon"
+              fill="outline"
+              color="dark"
+              name={`product-name-${product.id}`}
+              className="s-product-card-quickview-btn"
+              ariaLabel={t('pages.products.quick_view', 'Quick view product')}
+              onClick={handleQuickView}
             >
-              {product.status === 'sale' ? (
-                <i
-                  className={`text-base mx-2 sicon-${
-                    product.type === 'booking' ? 'calendar-time' : 'shopping-bag'
-                  }`}
-                />
-              ) : null}
-              <span>{addButtonLabel}</span>
-            </SallaAddProductButton>
+              <i className="sicon-eye" />
+            </SallaButton>
           </div>
+        ) : (
+          <div className="w-full custom-add-to-cart-button">{addToCartButton}</div>
         )}
       </div>
     </div>

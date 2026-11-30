@@ -51,12 +51,14 @@ vi.mock('@salla.sa/twilight-components-react/button', () => ({
     children,
     onClick,
     ariaLabel,
+    className,
   }: {
     children?: ReactNode;
     onClick?: () => void;
     ariaLabel?: string;
+    className?: string;
   }) => (
-    <button type="button" aria-label={ariaLabel} onClick={onClick}>
+    <button type="button" aria-label={ariaLabel} onClick={onClick} className={className}>
       {children}
     </button>
   ),
@@ -151,6 +153,20 @@ describe('BrutalProductCard', () => {
     });
 
     window.removeEventListener(QUICK_VIEW_EVENT, listener);
+  });
+
+  it('puts wishlist, add-to-cart and quick view in one horizontal row', () => {
+    const { container, getByTestId } = render(
+      <BrutalProductCard product={baseProduct as never} layout="horizontal" />
+    );
+
+    const actions = container.querySelector('.s-product-card-horizontal-actions');
+    expect(actions).toBeTruthy();
+    expect(actions?.querySelector('.s-product-card-wishlist-btn')).toBeTruthy();
+    expect(actions?.querySelector('[data-testid="add-to-cart"]')).toBeTruthy();
+    expect(actions?.querySelector('.s-product-card-quickview-btn')).toBeTruthy();
+    expect(getByTestId('add-to-cart')).toBeTruthy();
+    expect(container.querySelector('.s-product-card-actions')).toBeNull();
   });
 
   it('renders the Twig out-of-stock ribbon when there is no promotion title', () => {

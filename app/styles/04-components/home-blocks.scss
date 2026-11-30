@@ -3,7 +3,7 @@
 */
 .s-block {
   &__title {
-    @apply flex justify-between items-center mb-4 md:mb-8 flex-col md:flex-row mx-1;
+    @apply flex justify-between md:items-center mb-4 md:mb-8 flex-col md:flex-row mx-1;
 
     h2 {
       @apply mb-2 md:mb-0 text-xl md:text-2xl font-bold relative leading-[1.2];
@@ -940,6 +940,12 @@
 
 .s-block--main-links {
   @extend .s-block--categories;
+
+  /* The engine's `.carousel-slider` hides its header nav on phones; this
+     block keeps the arrows visible so the categories can be paged. */
+  .carousel-slider .s-slider-block__title-nav {
+    display: flex;
+  }
 
   /* Twig's main-links widths: six tiles across at `lg`. */
   .slide--one-eighth {

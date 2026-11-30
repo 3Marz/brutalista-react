@@ -139,7 +139,7 @@ export const DiscountProductCard = memo(function DiscountProductCard({
                 }`}
               />
             ) : null}
-            <span>{addButtonLabel}</span>
+            <span className='text-xs md:text-base'>{addButtonLabel}</span>
           </SallaAddProductButton>
 
           <SallaButton
