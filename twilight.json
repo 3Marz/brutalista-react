@@ -3248,9 +3248,39 @@
                     "type": "static",
                     "format": "title",
                     "label": "تنبيه",
-                    "value": "يفضل أن تكون جميع الصور بنفس المقاس (1200×500)",
+                    "value": "يفضل أن تكون جميع الصور بنفس المقاس (1600×500)",
                     "variant": "h4",
                     "icon": "sicon-format-text"
+                },
+                {
+                    "id": "image_fit",
+                    "type": "items",
+                    "format": "dropdown-list",
+                    "label": "طريقة عرض الصور",
+                    "description": "Cover يملأ الإطار ويقص الأطراف، Contain يعرض الصورة كاملة.",
+                    "labelHTML": null,
+                    "icon": "sicon-list",
+                    "selected": [
+                        {
+                            "label": "اظهار الصورة كاملةً في المنتصف (Contain)",
+                            "value": "contain",
+                            "key": "8a2e5c1f-7b3d-4c6a-9e1f-2b8d4a6c9e30"
+                        }
+                    ],
+                    "options": [
+                        {
+                            "label": "تغطية الصورة كامل المساحة مع المحافظة على أبعاد الصورة (Cover)",
+                            "value": "cover",
+                            "key": "3f0f6b7a-9c1d-4a5e-8b2f-1d6c7e9a4b10"
+                        },
+                        {
+                            "label": "اظهار الصورة كاملةً في المنتصف (Contain)",
+                            "value": "contain",
+                            "key": "8a2e5c1f-7b3d-4c6a-9e1f-2b8d4a6c9e30"
+                        }
+                    ],
+                    "source": "Manual",
+                    "required": true
                 },
                 {
                     "id": "items",

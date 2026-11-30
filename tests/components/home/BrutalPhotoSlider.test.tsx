@@ -83,15 +83,28 @@ describe('BrutalPhotoSlider', () => {
     expect(slides[0].getAttribute('href')).toBe('/photo1');
   });
 
-  it('uses the 1200×500 banner frame with contain fit', () => {
+  it('uses the 1600×500 banner image with contain fit', () => {
     const { container } = render(<BrutalPhotoSlider data={{ items: mockItems }} />);
     const imgs = container.querySelectorAll<HTMLImageElement>(
       '.s-brutal-photo-slider__slide img'
     );
     expect(imgs[0].getAttribute('src')).toBe('photo1.jpg');
-    expect(imgs[0].getAttribute('width')).toBe('1200');
+    expect(imgs[0].getAttribute('width')).toBe('1600');
     expect(imgs[0].getAttribute('height')).toBe('500');
     expect(imgs[0].className).toContain('object-contain');
+  });
+
+  it('switches between contain and cover fit', () => {
+    const { container, rerender } = render(
+      <BrutalPhotoSlider data={{ items: mockItems, image_fit: 'contain' }} />
+    );
+    const contained = container.querySelector('.s-brutal-photo-slider__slide img');
+    expect(contained?.className).toContain('object-contain');
+
+    rerender(<BrutalPhotoSlider data={{ items: mockItems, image_fit: 'cover' }} />);
+    const covered = container.querySelector('.s-brutal-photo-slider__slide img');
+    expect(covered?.className).toContain('object-cover');
+    expect(covered?.className).not.toContain('object-contain');
   });
 
   it('keeps the photo from starting a native image drag', () => {

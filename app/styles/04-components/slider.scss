@@ -25,14 +25,7 @@ salla-slider:not(.discount-offer-slider):not(.enhanced-s-slider):not(.brutal-pho
 
 /* Slider headings use the same type treatment as `.s-block__title h2`. */
 .s-slider-block__title h2 {
-  @apply relative text-xl font-bold underline underline-offset-8;
-  line-height: 1.2;
-  margin-bottom: 0.5rem;
-
-  @media (min-width: 768px) {
-    @apply text-2xl;
-    margin-bottom: 0;
-  }
+  @apply mb-2 md:mb-0 text-xl md:text-2xl font-bold relative leading-[1.2];
 }
 
 salla-slider{ 
