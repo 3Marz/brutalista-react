@@ -221,19 +221,37 @@ export function FeaturedProducts({ data }: { data: FeaturedProductsData }) {
     data.title;
   const perTab = hasSpecial ? 4 : 8;
 
+  const titleBlock = heading ? (
+    <div className="s-block__title">
+      <div className="right-side">
+        <h2>{heading}</h2>
+      </div>
+    </div>
+  ) : null;
+
+  const tabTriggers = hasTabs ? (
+    <TabTriggers tabs={tabs} active={String(activeIndex)} onSelect={setActive} />
+  ) : null;
+
   return (
     <>
-      {heading && (
-        <div className="s-block__title">
-          <div className="right-side">
-            <h2>{heading}</h2>
-          </div>
+      {hasSpecial ? (
+        <div className="featured-products-special__head">
+          {titleBlock}
+          {tabTriggers}
         </div>
+      ) : (
+        <>
+          {titleBlock}
+          {tabTriggers}
+        </>
       )}
 
-      {hasTabs && <TabTriggers tabs={tabs} active={String(activeIndex)} onSelect={setActive} />}
-
-      <div className={`grid grid-cols-1 gap-8 ${hasSpecial ? 'lg:grid-cols-2' : ''}`}>
+      <div
+        className={`grid grid-cols-1 gap-8 ${
+          hasSpecial ? 'featured-products-special lg:grid-cols-2 lg:gap-6' : ''
+        }`}
+      >
         {hasSpecial && (
           <div className="flex flex-col">
             <SpecialProduct value={specialValue} />

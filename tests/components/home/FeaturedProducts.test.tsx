@@ -193,6 +193,8 @@ describe('FeaturedProducts', () => {
     );
     expect(special?.textContent).toBe('Hero');
     expect(container.querySelector('.s-block__title h2')?.textContent).toBe('Deal');
+    expect(container.querySelector('.featured-products-special__head')).toBeTruthy();
+    expect(container.querySelector('.featured-products-special')).toBeTruthy();
   });
 
   it('fetches an unhydrated special product by id for products_with_special_product', () => {

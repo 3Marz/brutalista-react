@@ -481,13 +481,7 @@
     }
 
     .s-product-card-wishlist-btn {
-      @apply w-8 h-8;
-
-      button,
-      .s-button-btn,
-      .s-button-element {
-        @apply w-8 h-8 min-w-0;
-      }
+      @apply w-8 h-8 !m-0;
 
       i {
         @apply text-xs;
@@ -499,12 +493,7 @@
     }
 
     .s-product-card-quickview-btn {
-      @apply w-8 h-8 flex-none;
-
-      .s-button-btn,
-      .s-button-element {
-        @apply w-8 h-8 min-w-0 m-0 p-0;
-      }
+      @apply w-8 h-8 flex-none !m-0 !p-0;
 
       i {
         @apply text-xs;
@@ -512,16 +501,19 @@
     }
   }
 
-  /* match the theme's bordered add-to-cart button, one size down */
+  /* match the theme's bordered add-to-cart button, one size down — the row is
+     too compact for the neo shadow / press animation */
   salla-add-product-button {
     .s-button-btn,
     .s-button-element {
-      @apply h-8 rounded-neo border-2 border-bc bg-primary px-2 text-xs text-primary-reverse shadow-neo;
+      @apply h-8 rounded-neo border-2 border-bc bg-primary px-2 !py-0 text-xs text-primary-reverse shadow-none;
     }
 
     .s-button-btn:hover,
     .s-button-element:hover {
       @apply border-primary-d bg-primary-d text-primary-reverse opacity-100;
+      transform: none;
+      box-shadow: none;
     }
   }
 }

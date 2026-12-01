@@ -359,6 +359,38 @@
   }
 }
 
+/* Special-offer featured products: title at the start, compact tab pills at
+   the end, and a 2 × 2 product grid beside the highlighted product. */
+.featured-products-special__head {
+  @apply mb-6 flex flex-col gap-4 lg:mb-8 lg:flex-row lg:items-center lg:justify-between;
+
+  .s-block__title {
+    @apply mb-0 mx-0;
+  }
+}
+
+.s-block--featured-products .featured-products-special__head .tabs {
+  @apply mb-0 h-auto w-auto justify-start gap-2 overflow-visible px-0;
+  margin-inline: 0;
+}
+
+.s-block--featured-products .featured-products-special__head .tab-trigger {
+  @apply h-10 px-4 text-xs sm:text-sm;
+}
+
+.featured-products-special {
+  @apply items-start;
+
+  .tabs-wrapper {
+    @apply min-w-0 w-full;
+  }
+
+  .tabs-wrapper .s-products-list-wrapper {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1rem;
+  }
+}
+
 /* feature products*/
 .s-block--features-products {
   &.two-cols {

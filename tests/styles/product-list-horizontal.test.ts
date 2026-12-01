@@ -74,7 +74,7 @@ describe('horizontal product card', () => {
     expect(title['font-size']).toBe('0.875rem');
   });
 
-  it('gives the add-to-cart button the theme border and shadow', async () => {
+  it('keeps the add-to-cart button flat and compact', async () => {
     const root = await compile('product-list.scss');
     const button = declarations(
       root,
@@ -84,6 +84,6 @@ describe('horizontal product card', () => {
     expect(button.height).toBe('2rem');
     expect(button['border-width']).toBe('2px');
     expect(button['border-radius']).toBe('var(--br)');
-    expect(button['--tw-shadow']).toBe('var(--neo-shadow)');
+    expect(button['--tw-shadow']).toBe('0 0 #0000');
   });
 });
