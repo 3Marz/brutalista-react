@@ -119,6 +119,17 @@ describe('BrutalProductCard', () => {
     expect(container.textContent).toContain('Discount ends in');
   });
 
+  it('reads a numeric discount_ends timestamp as seconds', () => {
+    const { getByTestId } = render(
+      <BrutalProductCard
+        product={{ ...baseProduct, discount_ends: 1920401999 } as never}
+        layout="special"
+      />
+    );
+
+    expect(getByTestId('count-down').getAttribute('data-date')).toBe('2030-11-8');
+  });
+
   it('omits the add-to-cart button with withoutAddButton', () => {
     const { queryByTestId } = render(
       <BrutalProductCard product={baseProduct as never} withoutAddButton />

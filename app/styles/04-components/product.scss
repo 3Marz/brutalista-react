@@ -919,7 +919,7 @@ salla-gifting {
 /* Boxed countdown (offer/sale) — brutal tag, as in the Twig theme's
    `salla-count-down[boxed="true"]`. */
 salla-count-down {
-  &[boxed='true'] {
+  &[boxed='true'], .s-count-down-boxed {
     .s-count-down-item {
       @apply bg-base-50 border-2 border-bc shadow-neo rounded-neo;
 

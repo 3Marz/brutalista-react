@@ -333,7 +333,7 @@
 */
 .s-block--featured-products {
   .tabs {
-    @apply flex items-center justify-center gap-2 mb-6 lg:mb-12 px-4 h-[76px] overflow-x-auto whitespace-nowrap;
+    @apply flex items-center justify-center gap-2 mb-6 px-4 h-[76px] overflow-x-auto whitespace-nowrap;
     /* break out of the centered `.container` to span the whole viewport
        (`.app-inner` clips the ~scrollbar overhang from `100vw`) */
     width: 100vw;
@@ -342,7 +342,7 @@
   }
 
   .tab-trigger {
-    @apply inline-flex items-center justify-center rounded-neo border-2 border-bc px-5 h-11 shrink-0 text-sm font-semibold leading-none text-text-color bg-base-50 transition-colors;
+    @apply inline-flex items-center justify-center rounded-neo shadow-neo border-2 border-bc px-5 h-11 shrink-0 text-sm font-semibold leading-none text-text-color bg-base-50 transition duration-200;
 
     .s-button-text {
       @apply leading-[1.6];
@@ -350,7 +350,7 @@
 
     &:hover,
     &.is-active {
-      @apply bg-primary text-primary-reverse opacity-100;
+      @apply text-primary border-primary hover:translate-x-x-shadow hover:translate-y-y-shadow hover:shadow-none;
     }
   }
 
@@ -369,23 +369,51 @@
   }
 }
 
-.s-block--featured-products .featured-products-special__head .tabs {
-  @apply mb-0 h-auto w-auto justify-start gap-2 overflow-visible px-0;
+.s-block--featured-products .featured-products-special__head .tabs,
+.s-block--featured-products .featured-products-special__mobile-tabs .tabs {
+  @apply mb-0 h-auto w-auto justify-center flex-wrap gap-2 overflow-visible px-0;
   margin-inline: 0;
 }
 
-.s-block--featured-products .featured-products-special__head .tab-trigger {
+.s-block--featured-products .featured-products-special__head .tab-trigger,
+.s-block--featured-products .featured-products-special__mobile-tabs .tab-trigger {
   @apply h-10 px-4 text-xs sm:text-sm;
 }
 
 .featured-products-special {
-  @apply items-start;
+  @apply items-stretch;
+
+  > .flex:first-child {
+    @apply h-full;
+
+    .s-items-list-root {
+      @apply h-full;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .s-items-list-items-wrapper {
+      @apply flex-1;
+      margin-bottom: 0;
+    }
+  }
+
+  .s-product-card-special {
+    @apply h-full;
+
+    > .s-product-card-image {
+      flex: 1 1 auto;
+      aspect-ratio: auto;
+      min-height: 0;
+    }
+  }
 
   .tabs-wrapper {
     @apply min-w-0 w-full;
   }
 
   .tabs-wrapper .s-products-list-wrapper {
+    margin-bottom: 0;
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 1rem;
   }

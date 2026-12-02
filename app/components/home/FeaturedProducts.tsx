@@ -238,7 +238,11 @@ export function FeaturedProducts({ data }: { data: FeaturedProductsData }) {
       {hasSpecial ? (
         <div className="featured-products-special__head">
           {titleBlock}
-          {tabTriggers}
+          {tabTriggers && (
+            <div className="featured-products-special__head-tabs hidden lg:block">
+              {tabTriggers}
+            </div>
+          )}
         </div>
       ) : (
         <>
@@ -259,6 +263,12 @@ export function FeaturedProducts({ data }: { data: FeaturedProductsData }) {
         )}
 
         <div className="tabs-wrapper flex flex-1 flex-col">
+          {hasSpecial && tabTriggers && (
+            <div className="featured-products-special__mobile-tabs mb-4 lg:hidden">
+              {tabTriggers}
+            </div>
+          )}
+
           {tabs.map((tab, index) => {
             const valid = tab.source && (!needsValue(tab.source) || tab.sourceValue?.length);
             return (

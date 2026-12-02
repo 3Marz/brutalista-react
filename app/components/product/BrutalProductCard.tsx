@@ -19,9 +19,12 @@ export interface BrutalProductCardProps extends ProductCardProps {
 }
 
 /** `new Date(...)` → `YYYY-M-D`, exactly as the Twig card formatted `discount_ends`. */
-function countdownDate(value: string): string {
-  const date = new Date(value);
-  if (Number.isNaN(date.getTime())) return value;
+function countdownDate(value: string | number): string {
+  // The catalog list sends `discount_ends` as a Unix timestamp in seconds,
+  // while hydrated/product payloads can send an ISO string.
+  const numeric = typeof value === 'number' || /^\d+$/.test(value) ? Number(value) : null;
+  const date = numeric ? new Date(numeric * 1000) : new Date(value);
+  if (Number.isNaN(date.getTime())) return String(value);
   return `${date.getFullYear()}-${date.getMonth() + 1}-${date.getDate()}`;
 }
 

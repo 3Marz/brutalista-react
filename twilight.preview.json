@@ -353,14 +353,14 @@
           "desktop": true,
           "mobile": true
         },
-        "show_method": "special_offer_with_products",
+        "show_method": "products_with_special_product",
         "main_product_title": "عرض خاص لمن يهمه الامر",
         "main_product": [
           {
-            "id": 401237802,
-            "name": "قهوة إثيوبية - 225 جم",
-            "url": "https://demostore.salla.sa/ar/dev-vvfitwcsji22oqlk/قهوة-إثيوبية-225-جم/p401237802",
-            "image": "https://cdn.salla.sa/PdgEYq/f7b94663-2731-4db8-9791-dc43bbb34580-500x500-gRxhkQUHSPhPaq4ml42DFvuZT9qxJweOPeJW51Rp.png"
+            "id": 949445131,
+            "name": "قهوة أوغاندية - 250 جم",
+            "url": "https://demostore.salla.sa/ar/dev-vvfitwcsji22oqlk/قهوة-أوغاندية-250-جم/p949445131",
+            "image": "https://cdn.salla.sa/PdgEYq/d47cf12f-07b2-4015-b187-13f67378a96a-500x500-dMyzjRosGxTdaLTjH3A3EACH102trudfBGiBnDUZ.png"
           }
         ]
       }
