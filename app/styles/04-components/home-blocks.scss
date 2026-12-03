@@ -688,6 +688,12 @@
   grid-template-columns: repeat(5, minmax(0, 1fr));
   gap: 1rem;
 
+  /* Mid-size screens: four cards instead of letting the five-column grid
+     squeeze them. Phones keep the two-column grid below. */
+  @media (max-width: 1023px) {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+
   @media (max-width: 767px) {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
@@ -757,7 +763,7 @@
 
 .s-block--brands {
   @extend .s-block--full-bg;
-  @apply bg-base-100 pt-8 sm:pt-12 pb-8 sm:pb-20;
+  @apply bg-base-100;
 }
 
 .s-block--enhanced-slider {
@@ -889,7 +895,7 @@
 */
 .s-block--custom-testimonials,
 .s-block--brutal_testimonials {
-  @apply py-10 lg:py-16 overflow-hidden;
+  @apply overflow-hidden;
 
   .s-reviews-testimonial {
     /* The engine sets `height: 100%` + padding on this class. Reset both so all
@@ -1203,6 +1209,10 @@
   .s-items-list-items-wrapper > div {
     min-width: 0;
   }
+
+  .s-items-list-items-wrapper {
+    @apply mb-0;
+  }
 }
 
 .offer-product-swiper {
@@ -1211,3 +1221,10 @@
      card's min-content width keeps the slider wider than a narrow phone. */
   min-width: 0;
 }
+
+.s-items-list-items-wrapper {
+  @apply mb-0;
+}
+
+
+

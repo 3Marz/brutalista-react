@@ -41,7 +41,7 @@ export const Categories = memo(function Categories({ data }: { data: CategoriesD
             to={cat.url || '#'}
             className="w-full cat-entry-br group justify-self-center text-text-color flex flex-col gap-2 p-1 items-center justify-between"
           >
-            <div className="md:w-24 md:h-24 w-20 h-20 flex justify-center items-center text-xl rounded-full bg-base-50 border border-bc overflow-hidden">
+            <div className="flex h-24 w-24 justify-center items-center rounded-full border border-bc bg-base-50 text-2xl md:h-28 md:w-28 md:text-2xl lg:h-32 lg:w-32 lg:text-3xl overflow-hidden">
               {cat.image ? (
                 <img
                   src={cat.image}
@@ -55,7 +55,7 @@ export const Categories = memo(function Categories({ data }: { data: CategoriesD
               )}
             </div>
 
-            <div className="text-center text-sm md:font-bold line-clamp-2">
+            <div className="text-center text-sm md:text-base md:font-bold line-clamp-2">
               <span title={cat.name}>{cat.name}</span>
             </div>
           </Link>
