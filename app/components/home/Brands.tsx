@@ -3,6 +3,8 @@ import type { Brand } from '@salla.sa/twilight-theme-engine/types';
 import { Link } from '@salla.sa/twilight-theme-engine/common';
 import { useTranslation } from '@salla.sa/twilight-theme-engine/i18n';
 import { useTwilight } from '@salla.sa/twilight-theme-engine/providers';
+import { CustomBlockColors } from '../common/CustomBlockColors';
+import { blockSectionId } from '../../lib/blockSection';
 
 export interface BrandsData {
   brands: Brand[];
@@ -30,6 +32,7 @@ export const Brands = memo(function Brands({ data }: BrandsProps) {
 
   return (
     <>
+      <CustomBlockColors id={blockSectionId('brands', data)} data={data} />
       <div className="container">
         {(title || showAll) && (
           <div className="s-block__title">

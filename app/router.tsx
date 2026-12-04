@@ -38,6 +38,7 @@ import {
 import { registerThemeHooks } from './hooks';
 import { ProductListSkeleton } from './components/product/ProductListSkeleton';
 import { BrutalProductCard } from './components/product/BrutalProductCard';
+import { blockSectionId } from './lib/blockSection';
 
 const ProductListPage = lazy(() =>
   import('./components/product/ProductListPage').then((m) => ({ default: m.ProductListPage }))
@@ -110,6 +111,7 @@ registerHomeComponentConfig({
   'custom-testimonials': {
     className: 's-block s-block--custom-testimonials s-block--full-bg',
   },
+  brands: { id: (data) => blockSectionId('brands', data) },
   // Lazy placements (blocks 4+): reserve the loaded blocks' height and show the
   // same SliderSkeleton the SSR path shows (sized in home-blocks.scss), not the
   // engine's 400px/200px defaults with mismatched skeletons (CLS on scroll-in).
@@ -122,6 +124,7 @@ registerHomeComponentConfig({
       `s-block s-block--enhanced-slider${data.in_container ? ' s-block--enhanced-slider-boxed' : ''}`,
   },
   'main-links': {
+    id: (data) => blockSectionId('main-links', data),
     height: '250px',
     placeholder: <SliderSkeleton />,
     // Keeps the engine entry's merge classes; theme config replaces, not merges.
@@ -158,7 +161,10 @@ registerHomeComponentConfig({
     height: '56px',
     className: (data) => `s-block--marquee w-full${data.top_margin ? ' s-block' : ''}`,
   },
-  categories: { className: 's-block s-block--categories' },
+  categories: {
+    id: (data) => blockSectionId('categories', data),
+    className: 's-block s-block--categories',
+  },
   'square-banner-brutal': { className: 's-block s-block--square-banner-brutal' },
   questions: { height: '300px', className: 's-block s-block--questions' },
   'square-photos': { className: 's-block s-block--square-photos' },
@@ -171,16 +177,22 @@ registerHomeComponentConfig({
   },
   'photo-and-text': { height: '400px', className: 's-block s-block--photo-and-text' },
   'offers-products': {
+    id: (data) => blockSectionId('offers-products', data),
     height: '480px',
     placeholder: <SliderSkeleton />,
     className: 's-block s-block--offers-products',
   },
   brutal_testimonials: {
+    id: (data) => blockSectionId('brutal_testimonials', data),
     height: '656px',
     placeholder: <SliderSkeleton />,
     className: 's-block s-block--brutal_testimonials',
   },
-  text_and_button: { height: '300px', className: 's-block s-block--text_and_button' },
+  text_and_button: {
+    id: (data) => blockSectionId('text_and_button', data),
+    height: '300px',
+    className: 's-block s-block--text_and_button',
+  },
   stats: { height: '220px', className: 's-block s-block--stats' },
   separator: { height: '24px', className: 's-block s-block--separator' },
   banners_brutal: {

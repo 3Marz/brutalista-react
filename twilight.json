@@ -853,6 +853,56 @@
             "is_default": true,
             "fields": [
                 {
+                    "id": "use_custom_colors",
+                    "type": "boolean",
+                    "format": "switch",
+                    "label": "استخدام خلفية ولون نص مخصصين",
+                    "description": "عند التفعيل يمكنك اختيار لون خلفية ولون نص لهذا القسم.",
+                    "labelHTML": null,
+                    "icon": "sicon-toggle-off",
+                    "value": false,
+                    "selected": false,
+                    "required": false
+                },
+                {
+                    "id": "custom_background_color",
+                    "type": "string",
+                    "format": "color",
+                    "inputType": "color",
+                    "label": "لون الخلفية",
+                    "description": null,
+                    "labelHTML": null,
+                    "icon": "sicon-format-fill",
+                    "value": "#f2efdd",
+                    "required": false,
+                    "conditions": [
+                        {
+                            "id": "use_custom_colors",
+                            "operation": "=",
+                            "value": true
+                        }
+                    ]
+                },
+                {
+                    "id": "custom_text_color",
+                    "type": "string",
+                    "format": "color",
+                    "inputType": "color",
+                    "label": "لون النص",
+                    "description": null,
+                    "labelHTML": null,
+                    "icon": "sicon-format-fill",
+                    "value": "#000000",
+                    "required": false,
+                    "conditions": [
+                        {
+                            "id": "use_custom_colors",
+                            "operation": "=",
+                            "value": true
+                        }
+                    ]
+                },
+                {
                     "type": "static",
                     "format": "description",
                     "id": "with-bg",
@@ -1763,6 +1813,56 @@
             "image": "https://cdn.salla.network/images/themes/raed/preview-images/brands.png?v=1.1",
             "fields": [
                 {
+                    "id": "use_custom_colors",
+                    "type": "boolean",
+                    "format": "switch",
+                    "label": "استخدام خلفية ولون نص مخصصين",
+                    "description": "عند التفعيل يمكنك اختيار لون خلفية ولون نص لهذا القسم.",
+                    "labelHTML": null,
+                    "icon": "sicon-toggle-off",
+                    "value": false,
+                    "selected": false,
+                    "required": false
+                },
+                {
+                    "id": "custom_background_color",
+                    "type": "string",
+                    "format": "color",
+                    "inputType": "color",
+                    "label": "لون الخلفية",
+                    "description": null,
+                    "labelHTML": null,
+                    "icon": "sicon-format-fill",
+                    "value": "#f2efdd",
+                    "required": false,
+                    "conditions": [
+                        {
+                            "id": "use_custom_colors",
+                            "operation": "=",
+                            "value": true
+                        }
+                    ]
+                },
+                {
+                    "id": "custom_text_color",
+                    "type": "string",
+                    "format": "color",
+                    "inputType": "color",
+                    "label": "لون النص",
+                    "description": null,
+                    "labelHTML": null,
+                    "icon": "sicon-format-fill",
+                    "value": "#000000",
+                    "required": false,
+                    "conditions": [
+                        {
+                            "id": "use_custom_colors",
+                            "operation": "=",
+                            "value": true
+                        }
+                    ]
+                },
+                {
                     "type": "static",
                     "format": "description",
                     "id": "with-bg",
@@ -2027,6 +2127,56 @@
             "path": "home.categories",
             "image": "https://h.top4top.io/p_3399akfyu1.png",
             "fields": [
+                {
+                    "id": "use_custom_colors",
+                    "type": "boolean",
+                    "format": "switch",
+                    "label": "استخدام خلفية ولون نص مخصصين",
+                    "description": "عند التفعيل يمكنك اختيار لون خلفية ولون نص لهذا القسم.",
+                    "labelHTML": null,
+                    "icon": "sicon-toggle-off",
+                    "value": false,
+                    "selected": false,
+                    "required": false
+                },
+                {
+                    "id": "custom_background_color",
+                    "type": "string",
+                    "format": "color",
+                    "inputType": "color",
+                    "label": "لون الخلفية",
+                    "description": null,
+                    "labelHTML": null,
+                    "icon": "sicon-format-fill",
+                    "value": "#f2efdd",
+                    "required": false,
+                    "conditions": [
+                        {
+                            "id": "use_custom_colors",
+                            "operation": "=",
+                            "value": true
+                        }
+                    ]
+                },
+                {
+                    "id": "custom_text_color",
+                    "type": "string",
+                    "format": "color",
+                    "inputType": "color",
+                    "label": "لون النص",
+                    "description": null,
+                    "labelHTML": null,
+                    "icon": "sicon-format-fill",
+                    "value": "#000000",
+                    "required": false,
+                    "conditions": [
+                        {
+                            "id": "use_custom_colors",
+                            "operation": "=",
+                            "value": true
+                        }
+                    ]
+                },
                 {
                     "id": "title",
                     "type": "string",
@@ -2589,6 +2739,56 @@
             "image": "https://b.top4top.io/p_3399tk8wp7.png",
             "fields": [
                 {
+                    "id": "use_custom_colors",
+                    "type": "boolean",
+                    "format": "switch",
+                    "label": "استخدام خلفية ولون نص مخصصين",
+                    "description": "عند التفعيل يمكنك اختيار لون خلفية ولون نص لهذا القسم.",
+                    "labelHTML": null,
+                    "icon": "sicon-toggle-off",
+                    "value": false,
+                    "selected": false,
+                    "required": false
+                },
+                {
+                    "id": "custom_background_color",
+                    "type": "string",
+                    "format": "color",
+                    "inputType": "color",
+                    "label": "لون الخلفية",
+                    "description": null,
+                    "labelHTML": null,
+                    "icon": "sicon-format-fill",
+                    "value": "#f2efdd",
+                    "required": false,
+                    "conditions": [
+                        {
+                            "id": "use_custom_colors",
+                            "operation": "=",
+                            "value": true
+                        }
+                    ]
+                },
+                {
+                    "id": "custom_text_color",
+                    "type": "string",
+                    "format": "color",
+                    "inputType": "color",
+                    "label": "لون النص",
+                    "description": null,
+                    "labelHTML": null,
+                    "icon": "sicon-format-fill",
+                    "value": "#000000",
+                    "required": false,
+                    "conditions": [
+                        {
+                            "id": "use_custom_colors",
+                            "operation": "=",
+                            "value": true
+                        }
+                    ]
+                },
+                {
                     "id": "title",
                     "type": "string",
                     "format": "text",
@@ -2673,6 +2873,56 @@
             "path": "home.brutal_testimonials",
             "image": "https://c.top4top.io/p_3399ci7nz8.png",
             "fields": [
+                {
+                    "id": "use_custom_colors",
+                    "type": "boolean",
+                    "format": "switch",
+                    "label": "استخدام خلفية ولون نص مخصصين",
+                    "description": "عند التفعيل يمكنك اختيار لون خلفية ولون نص لهذا القسم.",
+                    "labelHTML": null,
+                    "icon": "sicon-toggle-off",
+                    "value": false,
+                    "selected": false,
+                    "required": false
+                },
+                {
+                    "id": "custom_background_color",
+                    "type": "string",
+                    "format": "color",
+                    "inputType": "color",
+                    "label": "لون الخلفية",
+                    "description": null,
+                    "labelHTML": null,
+                    "icon": "sicon-format-fill",
+                    "value": "#f2efdd",
+                    "required": false,
+                    "conditions": [
+                        {
+                            "id": "use_custom_colors",
+                            "operation": "=",
+                            "value": true
+                        }
+                    ]
+                },
+                {
+                    "id": "custom_text_color",
+                    "type": "string",
+                    "format": "color",
+                    "inputType": "color",
+                    "label": "لون النص",
+                    "description": null,
+                    "labelHTML": null,
+                    "icon": "sicon-format-fill",
+                    "value": "#000000",
+                    "required": false,
+                    "conditions": [
+                        {
+                            "id": "use_custom_colors",
+                            "operation": "=",
+                            "value": true
+                        }
+                    ]
+                },
                 {
                     "id": "title",
                     "type": "string",
@@ -2776,6 +3026,56 @@
             "path": "home.text_and_button",
             "image": "https://d.top4top.io/p_3399wtv8q1.png",
             "fields": [
+                {
+                    "id": "use_custom_colors",
+                    "type": "boolean",
+                    "format": "switch",
+                    "label": "استخدام خلفية ولون نص مخصصين",
+                    "description": "عند التفعيل يمكنك اختيار لون خلفية ولون نص لهذا القسم.",
+                    "labelHTML": null,
+                    "icon": "sicon-toggle-off",
+                    "value": false,
+                    "selected": false,
+                    "required": false
+                },
+                {
+                    "id": "custom_background_color",
+                    "type": "string",
+                    "format": "color",
+                    "inputType": "color",
+                    "label": "لون الخلفية",
+                    "description": null,
+                    "labelHTML": null,
+                    "icon": "sicon-format-fill",
+                    "value": "#f2efdd",
+                    "required": false,
+                    "conditions": [
+                        {
+                            "id": "use_custom_colors",
+                            "operation": "=",
+                            "value": true
+                        }
+                    ]
+                },
+                {
+                    "id": "custom_text_color",
+                    "type": "string",
+                    "format": "color",
+                    "inputType": "color",
+                    "label": "لون النص",
+                    "description": null,
+                    "labelHTML": null,
+                    "icon": "sicon-format-fill",
+                    "value": "#000000",
+                    "required": false,
+                    "conditions": [
+                        {
+                            "id": "use_custom_colors",
+                            "operation": "=",
+                            "value": true
+                        }
+                    ]
+                },
                 {
                     "type": "static",
                     "format": "description",

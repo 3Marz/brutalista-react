@@ -81,17 +81,17 @@ export const DiscountProductCard = memo(function DiscountProductCard({
     product.image?.url || (product as Product & { thumbnail?: string }).thumbnail;
 
   return (
-    <div className="discount-product-card my-6 overflow-hidden flex flex-col md:flex-row w-full md:h-96 border-2 border-bc rounded-neo shadow-neo">
+    <div className="discount-product-card bg-base-50 my-6 overflow-hidden flex flex-col md:flex-row w-full md:h-96 border-2 border-bc rounded-neo shadow-neo">
 
       {title &&
-        <div className="font-bold absolute left-1/2 -translate-x-1/2 -translate-y-1/2 bg-base-100 p-2 border-2 border-bc rounded-neo text-base md:text-lg">
+        <div className="font-bold absolute text-text-color left-1/2 -translate-x-1/2 -translate-y-1/2 bg-base-50 py-2 px-3 border-2 border-bc rounded-neo text-base md:text-lg">
           {title}
         </div>
       }
 
       <a
         href={product.url}
-        className="w-full h-80 md:h-auto border-b-2 md:border-b-0 md:ltr:border-r-2 md:rtl:border-l-2 border-bc"
+        className="w-full aspect-square shrink-0 border-b-2 md:w-96 md:border-b-0 md:ltr:border-r-2 md:rtl:border-l-2 border-bc"
       >
         <img
           className="w-full h-full object-cover"
@@ -102,7 +102,7 @@ export const DiscountProductCard = memo(function DiscountProductCard({
         />
       </a>
 
-      <div className="w-full h-72 md:h-auto p-3 md:p-0 flex flex-col gap-2 md:gap-3 justify-center items-center">
+      <div className="text-text-color w-full h-72 md:h-auto p-3 md:p-0 flex flex-col gap-2 md:gap-3 justify-center items-center">
         <a
           href={product.url}
           className="text-base md:text-lg font-normal hover:underline underline-offset-4"

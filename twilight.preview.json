@@ -132,7 +132,10 @@
         "channel_visibility": {
           "desktop": true,
           "mobile": true
-        }
+        },
+        "use_custom_colors": true,
+        "custom_background_color": "#ece9d9",
+        "custom_text_color": "#770406"
       }
     },
     {
@@ -361,7 +364,10 @@
         "channel_visibility": {
           "desktop": true,
           "mobile": true
-        }
+        },
+        "use_custom_colors": true,
+        "custom_background_color": "#FFFFFF99",
+        "custom_text_color": "#000"
       }
     },
     {
@@ -429,7 +435,10 @@
           "desktop": true,
           "mobile": true
         },
-        "title": "عروض الموسم !"
+        "title": "عروض الموسم !",
+        "use_custom_colors": true,
+        "custom_background_color": "#000",
+        "custom_text_color": "#FFF"
       }
     },
     {
@@ -711,7 +720,10 @@
         "channel_visibility": {
           "desktop": true,
           "mobile": true
-        }
+        },
+        "use_custom_colors": false,
+        "custom_background_color": "#FFF",
+        "custom_text_color": "#0e0e"
       }
     },
     {
@@ -1050,7 +1062,10 @@
             "title": "حجوزات",
             "url__type": "offers_link"
           }
-        ]
+        ],
+        "use_custom_colors": true,
+        "custom_background_color": "#000",
+        "custom_text_color": "#FFF"
       }
     },
     {
@@ -1072,7 +1087,10 @@
         "channel_visibility": {
           "desktop": true,
           "mobile": true
-        }
+        },
+        "use_custom_colors": true,
+        "custom_background_color": "#f00",
+        "custom_text_color": "#ffa"
       }
     },
     {

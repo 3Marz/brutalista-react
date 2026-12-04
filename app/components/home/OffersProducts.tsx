@@ -5,6 +5,8 @@ import { SallaSlider } from '@salla.sa/twilight-components-react/slider';
 import { SallaProductsList, ProductsListSkeleton } from '@salla.sa/twilight-components-react';
 import { DiscountProductCard } from './DiscountProductCard';
 import { firstId } from '../../lib/blockValue';
+import { CustomBlockColors } from '../common/CustomBlockColors';
+import { blockSectionId } from '../../lib/blockSection';
 
 interface Offer {
   title?: string;
@@ -46,8 +48,10 @@ export const OffersProducts = memo(function OffersProducts({
   if (!offers.length || !ids.length) return null;
 
   return (
-    <div className="container overflow-hidden">
-      {title && (
+    <>
+      <CustomBlockColors id={blockSectionId('offers-products', data)} data={data} />
+      <div className="container overflow-hidden">
+        {title && (
         <div className="s-block__title">
           <div className="right-side">
             <h2>{title}</h2>
@@ -84,6 +88,7 @@ export const OffersProducts = memo(function OffersProducts({
           )}
         </SallaProductsList>
       </Suspense>
-    </div>
+      </div>
+    </>
   );
 });

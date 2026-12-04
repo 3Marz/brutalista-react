@@ -1,5 +1,7 @@
 import { memo } from 'react';
 import { Link } from '@salla.sa/twilight-theme-engine/common';
+import { CustomBlockColors } from '../common/CustomBlockColors';
+import { blockSectionId } from '../../lib/blockSection';
 
 interface CategoryItem {
   url?: string;
@@ -25,8 +27,14 @@ export const Categories = memo(function Categories({ data }: { data: CategoriesD
   if (!categories.length) return null;
 
   return (
-    <div className="container">
-      {title ? (
+    <>
+      <CustomBlockColors
+        id={blockSectionId('categories', data)}
+        data={data}
+        headingSelector=".s-block__title h2, .cat-entry-br, .cat-entry-br span"
+      />
+      <div className="container">
+        {title ? (
         <div className="s-block__title">
           <div className="right-side">
             <h2>{title}</h2>
@@ -61,6 +69,7 @@ export const Categories = memo(function Categories({ data }: { data: CategoriesD
           </Link>
         ))}
       </div>
-    </div>
+      </div>
+    </>
   );
 });

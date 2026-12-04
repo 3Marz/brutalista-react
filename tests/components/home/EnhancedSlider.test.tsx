@@ -161,6 +161,21 @@ describe('EnhancedSlider', () => {
     expect(card?.querySelector('p')?.textContent).toBe('Description 1');
   });
 
+  it('bottom-aligns the content card on small screens', () => {
+    const { container } = render(<EnhancedSlider data={{ slider_banner: mockSlides }} />);
+    const content = container.querySelector('.home-slider__content');
+    expect(content?.classList.contains('items-end')).toBe(true);
+    expect(content?.classList.contains('md:items-center')).toBe(true);
+
+    const wrapper = content?.firstElementChild;
+    expect(wrapper?.classList.contains('flex-col')).toBe(true);
+    expect(wrapper?.classList.contains('justify-end')).toBe(true);
+    expect(wrapper?.classList.contains('md:flex-row')).toBe(true);
+    expect(wrapper?.classList.contains('md:h-4/5')).toBe(true);
+    expect(wrapper?.classList.contains('h-full')).toBe(false);
+    expect(wrapper?.classList.contains('sm:items-center')).toBe(false);
+  });
+
   it('renders slides with overlay background', () => {
     const { container } = render(<EnhancedSlider data={{ slider_banner: mockSlides }} />);
     const overlay = container.querySelector('.overlay-bg');

@@ -1,5 +1,6 @@
 import { memo, useCallback, useEffect, useRef, useState, type RefObject } from 'react';
 import { SallaSlider } from '@salla.sa/twilight-components-react/slider';
+import { SallaButton } from '@salla.sa/twilight-components-react/button';
 import { Link } from '@salla.sa/twilight-theme-engine/common';
 import { parseSlideVideo, youtubeEmbedUrl } from '../../lib/slideVideo';
 
@@ -210,7 +211,7 @@ function SlideVideo({ url, poster }: { url?: string; poster?: string }) {
 /**
  * The old Twig `enhanced-slider.twig` card: image on the right (start in RTL),
  * a neo-brutalist panel with the title, description and CTA, bottom-aligned on
- * phones and vertically centred from `sm` up.
+ * small screens and vertically centred from `md` up.
  */
 function SlideText({ slide, poster }: { slide: SliderBanner; poster?: boolean }) {
   const href = slide.url || slide.link;
@@ -219,11 +220,11 @@ function SlideText({ slide, poster }: { slide: SliderBanner; poster?: boolean })
   const label = slide.ns_alrabt || (slide.show_button ? slide.btnname : undefined);
 
   return (
-    <div className="flex-center container pb-4 home-slider__content relative h-full flex-1">
-      <div className="flex h-full w-full items-end justify-center sm:h-4/5 sm:w-4/5 sm:items-center sm:ltr:justify-end sm:rtl:justify-start">
+    <div className="container pb-4 home-slider__content relative flex h-full flex-1 items-end justify-center md:items-center">
+      <div className="flex w-full flex-col items-center justify-end md:h-4/5 md:w-4/5 md:flex-row md:items-center md:ltr:justify-end md:rtl:justify-start">
         <div
           data-swiper-parallax="-300"
-          className="flex w-62 flex-col gap-4 rounded-neo border-2 border-bc bg-base-100 p-6 shadow-neo lg:w-96"
+          className="flex w-62 flex-col gap-4 rounded-neo border-2 border-bc bg-base-100 p-6 shadow-neo lg:w-96 overflow-hidden"
         >
           {slide.title && (
             <h2
@@ -240,16 +241,30 @@ function SlideText({ slide, poster }: { slide: SliderBanner; poster?: boolean })
           )}
           {href && label && (
             <div className="s-button-wrap mt-auto">
-              <Link
-                to={href}
-                data-swiper-parallax="-100"
-                className="s-button-element s-button-btn s-button-solid s-button-primary home-slider__cta"
-                // The poster is aria-hidden, so its copy stays out of the tab order. Both link
-                // adapters forward it; BaseLinkProps just doesn't declare it.
-                {...(poster && { tabIndex: -1 })}
-              >
-                <span className="s-button-text">{label}</span>
-              </Link>
+              {poster ? (
+                // The poster is aria-hidden, so its copy stays out of the tab order.
+                // SallaButton does not forward tabIndex to its anchor, so the static
+                // poster uses a plain link with the same Salla button classes.
+                <Link
+                  to={href}
+                  className="s-button-element s-button-btn s-button-solid s-button-large s-button-primary home-slider__cta"
+                  {...({ tabIndex: -1 } as Record<string, number>)}
+                >
+                  <span className="s-button-text">{label}</span>
+                </Link>
+              ) : (
+                <SallaButton
+                  className="home-slider__cta"
+                  size="large"
+                  fill="solid"
+                  color="primary"
+                  shape="btn"
+                  href={href}
+                  data-swiper-parallax="-100"
+                >
+                  <span className="text-base sm:text-lg lg:text-xl">{label}</span>
+                </SallaButton>
+              )}
             </div>
           )}
         </div>

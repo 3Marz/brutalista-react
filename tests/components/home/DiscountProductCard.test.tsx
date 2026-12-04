@@ -92,6 +92,11 @@ describe('DiscountProductCard', () => {
     expect(container.querySelector('.s-product-card-sale-price')).toBeTruthy();
     expect(getByTestId('add-to-cart').textContent).toContain('Add to Cart');
     expect(getByTestId('add-to-cart').getAttribute('data-status')).toBe('sale');
+
+    const imageLink = container.querySelector('.discount-product-card > a');
+    expect(imageLink?.className).toContain('aspect-square');
+    expect(imageLink?.className).toContain('md:w-96');
+    expect(imageLink?.className).not.toContain('h-80');
   });
 
   it('renders the starting-price branch', () => {

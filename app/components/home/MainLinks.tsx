@@ -1,6 +1,8 @@
 import { memo } from 'react';
 import { Link } from '@salla.sa/twilight-theme-engine/common';
 import { SallaSlider } from '@salla.sa/twilight-components-react/slider';
+import { CustomBlockColors } from '../common/CustomBlockColors';
+import { blockSectionId } from '../../lib/blockSection';
 
 interface LinkItem {
   url?: string;
@@ -56,6 +58,7 @@ export const MainLinks = memo(function MainLinks({ data }: MainLinksProps) {
 
   return (
     <>
+      <CustomBlockColors id={blockSectionId('main-links', data)} data={data} />
       <div className="container">
         <SallaSlider
           blockTitle={title}

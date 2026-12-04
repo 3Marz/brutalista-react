@@ -1,7 +1,9 @@
 import { memo, useEffect, useState } from 'react';
 import { useTranslation } from '@salla.sa/twilight-theme-engine/i18n';
 import { BrutalTestimonialCard } from '../common/BrutalTestimonialCard';
+import { CustomBlockColors } from '../common/CustomBlockColors';
 import { TestimonialsCarousel, type TestimonialItem } from '../common/TestimonialsCarousel';
+import { blockSectionId } from '../../lib/blockSection';
 
 const SORT_MAP: Record<string, 'top_rating' | 'random' | 'latest'> = {
   highest: 'top_rating',
@@ -120,12 +122,18 @@ export const BrutalTestimonials = memo(function BrutalTestimonials({
   }));
 
   return (
-    <TestimonialsCarousel
-      items={items}
-      blockTitle={title}
-      displayAllUrl={displayAllUrl ? '/testimonials' : undefined}
-      displayAllLabel={t('blocks.home.display_all', 'View All')}
-      renderItem={(item, index) => <BrutalTestimonialCard item={item} index={index} />}
-    />
+    <>
+      <CustomBlockColors
+        id={blockSectionId('brutal_testimonials', data)}
+        data={data}
+      />
+      <TestimonialsCarousel
+        items={items}
+        blockTitle={title}
+        displayAllUrl={displayAllUrl ? '/testimonials' : undefined}
+        displayAllLabel={t('blocks.home.display_all', 'View All')}
+        renderItem={(item, index) => <BrutalTestimonialCard item={item} index={index} />}
+      />
+    </>
   );
 });
