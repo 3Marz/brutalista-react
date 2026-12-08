@@ -69,12 +69,22 @@ salla-slider{
     }
 
     .s-slider-block__title-nav{
-      @apply hidden sm:flex;
+      @apply hidden md:flex;
     }
 
     /* Desktop keeps the thumb strip; the auto-rendered dots are for mobile. */
     .swiper-pagination{
       @apply hidden;
+    }
+
+    /* A one-image product has nothing to navigate. `showControls`/`pagination`
+       are already off; this also hides any nav the slider still renders. */
+    &.details-slider--single{
+      .s-slider-block__title-nav,
+      .swiper-pagination,
+      .s-slider-thumbs{
+        display: none !important;
+      }
     }
 
   }
@@ -120,6 +130,15 @@ salla-slider{
 
       .swiper-slide{
         @apply ring-0;
+      }
+    }
+  }
+
+  /* Product gallery: dots on phones only; big screens use the arrows. */
+  &.details-slider {
+    @media (min-width: 768px) {
+      .swiper-pagination.swiper-pagination-bullets {
+        display: none;
       }
     }
   }

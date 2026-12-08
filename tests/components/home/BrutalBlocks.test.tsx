@@ -187,6 +187,17 @@ describe('Brutal home blocks', () => {
     expect(container.querySelector('img')?.getAttribute('src')).toBe('b1.jpg');
   });
 
+  it('BannersBrutal uses pagination without arrows', () => {
+    const { container } = render(
+      <BannersBrutal
+        data={{ banners: [{ image: 'b1.jpg' }, { image: 'b2.jpg' }] }}
+      />
+    );
+    const slider = container.querySelector('salla-slider');
+    expect(slider?.hasAttribute('pagination')).toBe(true);
+    expect(slider?.getAttribute('show-controls')).toBe('false');
+  });
+
   it('fetches store reviews with the SallaReviews params and renders brutal cards', async () => {
     reviewsRequest.mockResolvedValue({
       data: [{ name: 'Sara', content: 'Great', stars: 5, avatar: 'sara.jpg' }],

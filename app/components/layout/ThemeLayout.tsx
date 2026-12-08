@@ -54,7 +54,7 @@ export interface ThemeLayoutProps {
   children: ReactNode;
 }
 
-const IMG_RATIOS = ['square', 'landscape', 'portrait'] as const;
+const IMG_RATIOS = ['auto', 'square', 'wide', 'tall'] as const;
 type ImgRatio = (typeof IMG_RATIOS)[number];
 
 /** Read the `product_card_img_ratio` dropdown setting (string, or `[{value}]`). */
@@ -62,7 +62,13 @@ function productImageRatio(raw: unknown): ImgRatio {
   const first = Array.isArray(raw) ? raw[0] : raw;
   const value =
     typeof first === 'string' ? first : (first as { value?: string } | undefined)?.value;
-  return (IMG_RATIOS as readonly string[]).includes(value ?? '') ? (value as ImgRatio) : 'square';
+  // Keep cards saved with the old `landscape` / `portrait` values working.
+  // `auto` is the card's legacy square shape (the default before this setting).
+  const normalized =
+    value === 'landscape' ? 'wide' : value === 'portrait' ? 'tall' : (value ?? '');
+  return (IMG_RATIOS as readonly string[]).includes(normalized)
+    ? (normalized as ImgRatio)
+    : 'auto';
 }
 
 /**

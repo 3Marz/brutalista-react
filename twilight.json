@@ -184,6 +184,49 @@
             "required": true
         },
         {
+            "id": "product_card_img_ratio",
+            "groups": [
+                "general"
+            ],
+            "type": "items",
+            "format": "dropdown-list",
+            "label": "نسبة أبعاد صورة بطاقة المنتج",
+            "description": "اختر شكل صورة المنتج في بطاقات المنتجات. خيار «تلقائي» يحافظ على شكل البطاقة الافتراضي السابق.",
+            "labelHTML": null,
+            "icon": "sicon-frame-image",
+            "selected": [
+                {
+                    "label": "تلقائي (كما كان)",
+                    "value": "auto",
+                    "key": "9b320934-f466-48ad-9c2a-f53b0064aba8"
+                }
+            ],
+            "options": [
+                {
+                    "label": "مربعة (1:1)",
+                    "value": "square",
+                    "key": "8faa66d5-5867-4dd4-9699-6b7759c8d69a"
+                },
+                {
+                    "label": "عريضة (4:3)",
+                    "value": "wide",
+                    "key": "5c12d65e-ede3-455a-bf8d-d4dfce0c9f29"
+                },
+                {
+                    "label": "طويلة (3:4)",
+                    "value": "tall",
+                    "key": "19278b1e-d6e3-4582-b4d8-5ce082375b3c"
+                },
+                {
+                    "label": "تلقائي (كما كان)",
+                    "value": "auto",
+                    "key": "9b320934-f466-48ad-9c2a-f53b0064aba8"
+                }
+            ],
+            "source": "Manual",
+            "required": true
+        },
+        {
             "id": "vertical_fixed_products",
             "groups": [
                 "general"
@@ -721,6 +764,17 @@
                             "description": "رابط يوتيوب أو رابط ملف فيديو (MP4 أو WebM) يُعرض بدلاً من الصورة كخلفية متحركة بدون صوت. تبقى الصورة ظاهرة حتى يبدأ الفيديو، وتُعرض بدلاً منه للزوار الذين فعّلوا تقليل الحركة."
                         },
                         {
+                            "type": "boolean",
+                            "icon": "sicon-toggle-off",
+                            "label": "عرض الصورة فقط",
+                            "description": "يخفي بطاقة العنوان والوصف والزر، ويزيل طبقة التعتم لعرض صورة البنر كما هي.",
+                            "id": "slides.image_only",
+                            "format": "switch",
+                            "required": false,
+                            "value": false,
+                            "selected": false
+                        },
+                        {
                             "type": "string",
                             "icon": "sicon-format-text-alt",
                             "label": "عنوان رئيسي",
@@ -733,7 +787,14 @@
                             "placeholder": "يمكنك إضافة عنوان بارز هنا...",
                             "hide": false,
                             "minLength": 0,
-                            "maxLength": 100
+                            "maxLength": 100,
+                            "conditions": [
+                                {
+                                    "id": "slides.image_only",
+                                    "operation": "=",
+                                    "value": false
+                                }
+                            ]
                         },
                         {
                             "type": "string",
@@ -747,7 +808,15 @@
                             "required": false,
                             "placeholder": "يمكنك إضافة تفاصيل إضافية هنا",
                             "minLength": 0,
-                            "maxLength": 255
+                            "maxLength": 255,
+                            "conditions": [
+                                {
+                                    "id": "slides.image_only",
+                                    "operation": "=",
+                                    "value": false
+                                }
+                            ]
+
                         },
                         {
                             "id": "slides.ns_alrabt",
@@ -761,7 +830,15 @@
                             "multilanguage": true,
                             "required": false,
                             "minLength": 1,
-                            "maxLength": 30
+                            "maxLength": 30,
+                            "conditions": [
+                                {
+                                    "id": "slides.image_only",
+                                    "operation": "=",
+                                    "value": false
+                                }
+                            ]
+
                         },
                         {
                             "type": "items",
@@ -824,7 +901,15 @@
                                     "key": "custom",
                                     "value": "custom"
                                 }
+                            ],
+                            "conditions": [
+                                {
+                                    "id": "slides.image_only",
+                                    "operation": "=",
+                                    "value": false
+                                }
                             ]
+
                         },
                         {
                             "type": "boolean",
@@ -835,7 +920,15 @@
                             "format": "switch",
                             "required": false,
                             "value": false,
-                            "selected": false
+                            "selected": false,
+                            "conditions": [
+                                {
+                                    "id": "slides.image_only",
+                                    "operation": "=",
+                                    "value": false
+                                }
+                            ]
+
                         }
                     ]
                 }

@@ -81,7 +81,7 @@ export const DiscountProductCard = memo(function DiscountProductCard({
     product.image?.url || (product as Product & { thumbnail?: string }).thumbnail;
 
   return (
-    <div className="discount-product-card bg-base-50 my-6 overflow-hidden flex flex-col md:flex-row w-full md:h-96 border-2 border-bc rounded-neo shadow-neo">
+    <div className="discount-product-card bg-base-50 my-6 overflow-hidden flex flex-col md:flex-row w-full border-2 border-bc rounded-neo shadow-neo">
 
       {title &&
         <div className="font-bold absolute text-text-color left-1/2 -translate-x-1/2 -translate-y-1/2 bg-base-50 py-2 px-3 border-2 border-bc rounded-neo text-base md:text-lg">
@@ -91,7 +91,7 @@ export const DiscountProductCard = memo(function DiscountProductCard({
 
       <a
         href={product.url}
-        className="w-full aspect-square shrink-0 border-b-2 md:w-96 md:border-b-0 md:ltr:border-r-2 md:rtl:border-l-2 border-bc"
+        className="discount-product-card__image w-full shrink-0 border-b-2 md:w-96 md:self-start md:border-b-0 md:ltr:border-r-2 md:rtl:border-l-2 border-bc"
       >
         <img
           className="w-full h-full object-cover"

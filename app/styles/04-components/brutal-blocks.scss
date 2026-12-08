@@ -57,6 +57,34 @@ salla-slider.discount-offer-slider {
 /* Brutal banner slider — the swiper keeps no outer padding. */
 salla-slider.banner-slider {
   .swiper {
+    /* `carousel-slider` makes this a flex row, which puts the static
+       pagination beside the banners. The standard block container keeps the
+       dots in their own line below the images. */
+    display: block !important;
     padding: 0 !important;
+  }
+
+  /* Same frosted pill of dots as BrutalPhotoSlider, but visible on every
+     screen size and always below the banners. The slider renders no arrows. */
+  .swiper-pagination.swiper-pagination-bullets {
+    @apply static mx-auto mt-3 flex w-max items-center justify-center gap-1.5;
+    padding: 5px 12px;
+    border-radius: var(--br);
+    border: 2px solid var(--bc);
+    background: var(--base-50);
+    backdrop-filter: blur(4px);
+  }
+
+  .swiper-pagination-bullet {
+    @apply block h-1.5 w-1.5 rounded-full opacity-100;
+    margin: 0 !important;
+    background: color-mix(in srgb, var(--bc) 30%, transparent);
+    transition:
+      width 0.25s ease,
+      background-color 0.25s ease;
+  }
+
+  .swiper-pagination-bullet-active {
+    @apply w-5 bg-bc;
   }
 }

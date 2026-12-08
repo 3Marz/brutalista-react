@@ -440,7 +440,9 @@
   @apply gap-0 overflow-hidden rounded-neo border-2 border-bc bg-base-50 p-0 shadow-neo;
 
   > div:first-child {
-    @apply aspect-auto w-28 shrink-0 self-stretch rounded-none border-0 shadow-none sm:w-36 lg:w-40;
+    @apply aspect-auto w-28 shrink-0 self-start rounded-none border-0 shadow-none sm:w-36 lg:w-40;
+    aspect-ratio: var(--product-card-image-ratio, auto);
+    height: auto;
   }
 
   > div:nth-child(2) {

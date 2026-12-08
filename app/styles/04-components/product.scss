@@ -299,15 +299,16 @@
 }
 
 /*
-  Product-card image ratio — square / landscape / portrait.
+  Product-card image ratio — auto / square / wide / tall.
   `ThemeLayout` puts `product-card-img--<ratio>` on `.app-inner` from the
   `product_card_img_ratio` theme setting.
 
-  Uses the padding-bottom % technique (like theme Matjar) rather than the
-  `aspect-ratio` property: the image box height comes from `padding-bottom`, and
-  everything inside — the `<a>`, the engine `<Image>` wrapper (which carries its
-  own inline `aspect-ratio`), the `<picture>` and the `<img>` — is stretched
-  absolutely to fill it.
+  The fixed ratios use the padding-bottom % technique (like theme Matjar)
+  rather than the `aspect-ratio` property: the image box height comes from
+  `padding-bottom`, and everything inside — the `<a>`, the engine `<Image>`
+  wrapper (which carries its own inline `aspect-ratio`), the `<picture>` and
+  the `<img>` — is stretched absolutely to fill it. `auto` keeps the theme's
+  legacy square card shape.
 */
 [class*='product-card-img--'] .s-product-card-vertical .s-product-card-image {
   flex: 0 0 auto;
@@ -341,12 +342,26 @@
   }
 }
 
-.product-card-img--square .s-product-card-vertical .s-product-card-image {
+.product-card-img--square,
+.product-card-img--auto {
+  --product-card-image-ratio: 1 / 1;
+}
+.product-card-img--wide {
+  --product-card-image-ratio: 4 / 3;
+}
+.product-card-img--tall {
+  --product-card-image-ratio: 3 / 4;
+}
+
+.product-card-img--square .s-product-card-vertical .s-product-card-image,
+.product-card-img--auto .s-product-card-vertical .s-product-card-image {
   padding-bottom: 100%;
 }
+.product-card-img--wide .s-product-card-vertical .s-product-card-image,
 .product-card-img--landscape .s-product-card-vertical .s-product-card-image {
   padding-bottom: 75%;
 }
+.product-card-img--tall .s-product-card-vertical .s-product-card-image,
 .product-card-img--portrait .s-product-card-vertical .s-product-card-image {
   padding-bottom: 133.3333%;
 }

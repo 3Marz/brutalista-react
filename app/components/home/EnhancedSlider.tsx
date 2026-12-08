@@ -19,6 +19,8 @@ export interface SliderBanner {
   description?: string;
   btnname?: string;
   show_button?: boolean;
+  /** twilight.json `slides.image_only`: show the banner image without the content card or overlay. */
+  image_only?: boolean;
   direction?: string[];
   title_color?: string;
   subtitle_color?: string;
@@ -221,7 +223,7 @@ function SlideText({ slide, poster }: { slide: SliderBanner; poster?: boolean })
 
   return (
     <div className="container pb-4 home-slider__content relative flex h-full flex-1 items-end justify-center md:items-center">
-      <div className="flex w-full flex-col items-center justify-end md:h-4/5 md:w-4/5 md:flex-row md:items-center md:ltr:justify-end md:rtl:justify-start">
+      <div className="flex w-full flex-col items-center justify-end mb-8 md:mb-0 md:h-4/5 md:w-4/5 md:flex-row md:items-center md:ltr:justify-end md:rtl:justify-start">
         <div
           data-swiper-parallax="-300"
           className="flex w-62 flex-col gap-4 rounded-neo border-2 border-bc bg-base-100 p-6 shadow-neo lg:w-96 overflow-hidden"
@@ -247,7 +249,7 @@ function SlideText({ slide, poster }: { slide: SliderBanner; poster?: boolean })
                 // poster uses a plain link with the same Salla button classes.
                 <Link
                   to={href}
-                  className="s-button-element s-button-btn s-button-solid s-button-large s-button-primary home-slider__cta"
+                  className="s-button-element s-button-btn s-button-solid s-button-primary home-slider__cta"
                   {...({ tabIndex: -1 } as Record<string, number>)}
                 >
                   <span className="s-button-text">{label}</span>
@@ -255,14 +257,13 @@ function SlideText({ slide, poster }: { slide: SliderBanner; poster?: boolean })
               ) : (
                 <SallaButton
                   className="home-slider__cta"
-                  size="large"
                   fill="solid"
                   color="primary"
                   shape="btn"
                   href={href}
                   data-swiper-parallax="-100"
                 >
-                  <span className="text-base sm:text-lg lg:text-xl">{label}</span>
+                  <span className="text-sm lg:text-lg xl:text-xl">{label}</span>
                 </SallaButton>
               )}
             </div>
@@ -322,11 +323,11 @@ export const EnhancedSlider = memo(function EnhancedSlider({ data }: EnhancedSli
             <div key={index} className="swiper-slide w-full bg-dark relative">
               <div
                 style={{ backgroundImage: `url(${slide.image})` }}
-                className={`${slide.without_overlay ? '' : 'overlay-bg'} bg-cover bg-center absolute inset-0`}
+                className={`${slide.without_overlay || slide.image_only ? '' : 'overlay-bg'} bg-cover bg-center absolute inset-0`}
               >
                 {motionAllowed && <SlideVideo url={slide.video} poster={slide.image} />}
               </div>
-              <SlideText slide={slide} />
+              {!slide.image_only && <SlideText slide={slide} />}
             </div>
           ))}
         </div>
@@ -336,7 +337,7 @@ export const EnhancedSlider = memo(function EnhancedSlider({ data }: EnhancedSli
         <div className="enhanced-slider__poster" aria-hidden="true">
           <div className="swiper-slide w-full bg-dark relative">
             <div
-              className={`${first.without_overlay ? '' : 'overlay-bg'} absolute inset-0 overflow-hidden`}
+              className={`${first.without_overlay || first.image_only ? '' : 'overlay-bg'} absolute inset-0 overflow-hidden`}
             >
               <img
                 src={first.image}
@@ -347,7 +348,7 @@ export const EnhancedSlider = memo(function EnhancedSlider({ data }: EnhancedSli
                 className="w-full h-full object-cover object-center"
               />
             </div>
-            <SlideText slide={first} poster />
+            {!first.image_only && <SlideText slide={first} poster />}
           </div>
         </div>
       )}

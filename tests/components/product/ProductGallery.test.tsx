@@ -15,9 +15,30 @@ vi.mock('@salla.sa/twilight-theme-engine/i18n', () => ({
 
 // The web component never upgrades in jsdom; report it laid out, as Swiper's afterInit does.
 vi.mock('@salla.sa/twilight-components-react/slider', () => ({
-  SallaSlider: ({ children, onAfterInit }: { children?: ReactNode; onAfterInit?: () => void }) => {
+  SallaSlider: ({
+    children,
+    onAfterInit,
+    pagination,
+    showControls,
+    className,
+  }: {
+    children?: ReactNode;
+    onAfterInit?: () => void;
+    pagination?: boolean;
+    showControls?: boolean;
+    className?: string;
+  }) => {
     useEffect(() => onAfterInit?.(), [onAfterInit]);
-    return <div>{children}</div>;
+    return (
+      <div
+        data-testid="product-gallery-slider"
+        className={className}
+        data-pagination={String(pagination)}
+        data-show-controls={String(showControls)}
+      >
+        {children}
+      </div>
+    );
   },
 }));
 
@@ -66,6 +87,28 @@ describe('ProductGallery media', () => {
     expect(slides(container).map((a) => a.dataset.type)).toEqual(['image', 'youtube', 'video']);
     // A video no longer opens its file in a new tab, which downloads an uploaded one.
     expect(slides(container).some((a) => a.target === '_blank')).toBe(false);
+  });
+
+  it('turns on pagination and arrows for a gallery with multiple images', () => {
+    const { container } = render(<ProductGallery product={product} />);
+    const slider = container.querySelector('[data-testid="product-gallery-slider"]');
+
+    expect(slider?.getAttribute('data-pagination')).toBe('true');
+    expect(slider?.getAttribute('data-show-controls')).toBe('true');
+    expect(slider?.classList.contains('details-slider--single')).toBe(false);
+  });
+
+  it('hides all slider navigation when the product has only one image', () => {
+    const single = {
+      ...product,
+      images: [product.images[0]],
+    } as unknown as Product;
+    const { container } = render(<ProductGallery product={single} />);
+    const slider = container.querySelector('[data-testid="product-gallery-slider"]');
+
+    expect(slider?.getAttribute('data-pagination')).toBe('false');
+    expect(slider?.getAttribute('data-show-controls')).toBe('false');
+    expect(slider?.classList.contains('details-slider--single')).toBe(true);
   });
 
   it("opens a video with no type as YouTube, as Twig's gallery does", () => {

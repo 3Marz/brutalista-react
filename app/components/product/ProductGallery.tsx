@@ -162,9 +162,10 @@ export function ProductGallery({ product }: ProductGalleryProps) {
 
       <SallaSlider
         id={sliderId}
-        className="details-slider rounded image-slider"
+        className={`details-slider rounded image-slider${hasManyImages ? '' : ' details-slider--single'}`}
         type="thumbs"
-        pagination
+        pagination={hasManyImages}
+        showControls={hasManyImages}
         loop={false}
         autoHeight
         listenToThumbnailsOption

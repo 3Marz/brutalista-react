@@ -176,6 +176,23 @@ describe('EnhancedSlider', () => {
     expect(wrapper?.classList.contains('sm:items-center')).toBe(false);
   });
 
+  it('shows only the image when image_only is on', () => {
+    const { container } = render(
+      <EnhancedSlider
+        data={{
+          slider_banner: [
+            { ...mockSlides[0], title: 'Hidden title', description: 'Hidden text', image_only: true },
+          ],
+        }}
+      />
+    );
+    expect(container.querySelector('.home-slider__content')).toBeNull();
+    expect(container.querySelector('.home-slider__cta')).toBeNull();
+    expect(container.querySelector('h2')).toBeNull();
+    expect(container.textContent).not.toContain('Hidden title');
+    expect(container.querySelector('.overlay-bg')).toBeNull();
+  });
+
   it('renders slides with overlay background', () => {
     const { container } = render(<EnhancedSlider data={{ slider_banner: mockSlides }} />);
     const overlay = container.querySelector('.overlay-bg');
@@ -224,6 +241,21 @@ describe('EnhancedSlider', () => {
     it('renders no poster without priority (below-the-fold placement)', () => {
       const { container } = render(<EnhancedSlider data={{ slider_banner: mockSlides }} />);
       expect(container.querySelector('.enhanced-slider__poster')).toBeNull();
+    });
+
+    it('keeps the poster image but omits the card when image_only is on', () => {
+      const { container } = render(
+        <EnhancedSlider
+          data={{
+            slider_banner: [{ ...mockSlides[0], image_only: true }],
+            priority: true,
+          }}
+        />
+      );
+      const poster = container.querySelector('.enhanced-slider__poster');
+      expect(poster?.querySelector('img')).toBeTruthy();
+      expect(poster?.querySelector('.home-slider__content')).toBeNull();
+      expect(poster?.querySelector('.overlay-bg')).toBeNull();
     });
 
     it('renders no poster for the in-container layout', () => {

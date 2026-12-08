@@ -53,7 +53,7 @@ describe('horizontal product card', () => {
     );
 
     expect(image.width).toBe('7rem');
-    expect(image['aspect-ratio']).toBe('auto');
+    expect(image['aspect-ratio']).toBe('var(--product-card-image-ratio, auto)');
     expect(image['border-width']).toBe('0px');
     expect(image['border-radius']).toBe('0px');
     expect(image['--tw-shadow']).toBe('0 0 #0000');

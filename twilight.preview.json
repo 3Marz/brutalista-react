@@ -33,7 +33,8 @@
     "sticky_add_to_cart": true,
     "show_tags": true,
     "slider_background_size": "contain",
-    "cool_cart_page": true
+    "cool_cart_page": true,
+    "product_card_img_ratio": "square"
   },
   "layout": [
     {
@@ -58,7 +59,9 @@
             "title": "أفضل أنواع الحلويات والمفرحات !",
             "ns_alrabt": "تسوق كل الحلويات",
             "description": "تسوق في مجموعة كبيرة ومتنوعة من الحلويات  الحامضة والحلوة",
-            "without_overlay": true
+            "without_overlay": false,
+            "video": "",
+            "image_only": false
           },
           {
             "ar": {
@@ -82,7 +85,8 @@
           "desktop": true,
           "mobile": true
         },
-        "auto_play": false
+        "auto_play": true,
+        "in_container": false
       }
     },
     {
@@ -631,11 +635,14 @@
       }
     },
     {
-      "id": "b-ed2a179a69e7",
-      "path": "brutal-photo-slider",
+      "id": "b-2644ea756fc0",
+      "path": "banners_brutal",
       "fields": {
-        "key": "636f7385-f842-4dec-8395-71feb6c300fd",
-        "items": [
+        "key": "18d3a9d9-e4f6-415c-a3b4-eb3913d252f0",
+        "full_banners": true,
+        "top_margin": true,
+        "rounded_banners": false,
+        "banners": [
           {
             "image": "/__twilight/preview/image/50dc275bde1c76a5.png",
             "url": ""
@@ -644,8 +651,7 @@
             "image": "/__twilight/preview/image/674cda6e8df0176d.png",
             "url": ""
           }
-        ],
-        "image_fit": "cover"
+        ]
       }
     },
     {

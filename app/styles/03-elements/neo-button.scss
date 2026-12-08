@@ -122,5 +122,10 @@
   .quick-view-offer {
      @apply m-0 h-full w-full aspect-square;
   }
+
+  &__image {
+    aspect-ratio: var(--product-card-image-ratio, 1 / 1);
+    height: auto;
+  }
 }
 

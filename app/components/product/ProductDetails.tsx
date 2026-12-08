@@ -50,7 +50,7 @@ export function ProductDetails({
       <HookSlot name={HookName.PRODUCT_DESCRIPTION_START} context={productHookContext} />
 
       {product.brand?.name && (
-        <div className="product-brand mb-5 w-12">
+        <div className="product-brand mb-5 w-20">
           <Link className="brand-logo" to={product.brand.url || '#'} title={product.brand.name}>
             <Image
               className="max-h-full object-contain"

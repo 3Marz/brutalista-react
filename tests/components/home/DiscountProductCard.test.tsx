@@ -80,7 +80,7 @@ describe('DiscountProductCard', () => {
 
     const card = container.querySelector('.discount-product-card');
     expect(card?.className).toContain('md:flex-row');
-    expect(card?.className).toContain('md:h-96');
+    expect(card?.className).not.toContain('md:h-96');
     expect(card?.className).toContain('border-2');
     expect(card?.className).toContain('border-bc');
     expect(card?.className).toContain('rounded-neo');
@@ -94,8 +94,9 @@ describe('DiscountProductCard', () => {
     expect(getByTestId('add-to-cart').getAttribute('data-status')).toBe('sale');
 
     const imageLink = container.querySelector('.discount-product-card > a');
-    expect(imageLink?.className).toContain('aspect-square');
+    expect(imageLink?.className).toContain('discount-product-card__image');
     expect(imageLink?.className).toContain('md:w-96');
+    expect(imageLink?.className).not.toContain('aspect-square');
     expect(imageLink?.className).not.toContain('h-80');
   });
 
