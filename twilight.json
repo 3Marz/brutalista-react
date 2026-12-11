@@ -222,6 +222,58 @@
             "required": true
         },
         {
+            "id": "enable_title_reveal",
+            "groups": [
+                "general"
+            ],
+            "type": "boolean",
+            "format": "switch",
+            "icon": "sicon-toggle-off",
+            "label": "حركة ظهور عناوين الأقسام",
+            "description": "يظهر عنوان القسم بالانزلاق من الأسفل إلى الأعلى عند وصوله لنطاق التمرير.",
+            "required": false,
+            "value": true,
+            "selected": true
+        },
+        {
+            "id": "smooth_scroll",
+            "groups": [
+                "general"
+            ],
+            "type": "items",
+            "format": "dropdown-list",
+            "label": "التمرير السلس",
+            "description": "اختر درجة تنعيم التمرير بالفأرة. «بدون تنعيم» يحافظ على تمرير المتصفح العادي.",
+            "labelHTML": null,
+            "icon": "sicon-keyboard_arrow_down",
+            "selected": [
+                {
+                    "label": "بدون تنعيم",
+                    "value": "none",
+                    "key": "59493d1a-9f4a-43ce-bca5-0469a344e83a"
+                }
+            ],
+            "options": [
+                {
+                    "label": "بدون تنعيم",
+                    "value": "none",
+                    "key": "59493d1a-9f4a-43ce-bca5-0469a344e83a"
+                },
+                {
+                    "label": "متوسط",
+                    "value": "mid",
+                    "key": "daed23f5-342a-49aa-870c-df2d782e42b7"
+                },
+                {
+                    "label": "عالي",
+                    "value": "high",
+                    "key": "5e30f7cf-6228-4411-a6e9-4170cad2b210"
+                }
+            ],
+            "source": "Manual",
+            "required": true
+        },
+        {
             "id": "vertical_fixed_products",
             "groups": [
                 "general"

@@ -95,7 +95,7 @@ describe('DiscountProductCard', () => {
 
     const imageLink = container.querySelector('.discount-product-card > a');
     expect(imageLink?.className).toContain('discount-product-card__image');
-    expect(imageLink?.className).toContain('md:w-96');
+    expect(imageLink?.className).toContain('md:w-1/2');
     expect(imageLink?.className).not.toContain('aspect-square');
     expect(imageLink?.className).not.toContain('h-80');
   });

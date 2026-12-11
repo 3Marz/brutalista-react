@@ -39,12 +39,34 @@ const CRITICAL_CSS = {
 
 function RootComponent() {
   const ctx = getTwilightContext();
+  // In dev, `virtual:twilight/schema` carries the live preview settings; in a
+  // production build its `preview` is null. Merge them so the pre-paint script
+  // sees the same setting that `useTwilight()` will use after hydration.
+  const devPreviewSettings = (
+    devSchema as { preview?: { settings?: Record<string, unknown> } | null }
+  ).preview?.settings;
+  const themeSettings = {
+    ...(ctx.settings?.theme?.settings as Record<string, unknown> | undefined),
+    ...devPreviewSettings,
+  };
+  const titleRevealEnabled = themeSettings.enable_title_reveal !== false;
   return (
     <html lang={ctx.locale} dir={ctx.dir} suppressHydrationWarning>
       <head>
         <meta charSet="UTF-8" />
         <meta httpEquiv="X-UA-Compatible" content="IE=edge" />
         <meta name="viewport" content="width=device-width, initial-scale=1" />
+        {/* Set before first paint so scroll-reveal titles start hidden instead of
+            flashing visible -> hidden when React hydrates. Without JS or
+            IntersectionObserver, no class is added and titles stay visible. */}
+        {titleRevealEnabled && (
+          <script
+            dangerouslySetInnerHTML={{
+              __html:
+                "if ('IntersectionObserver' in window) { document.documentElement.classList.add('section-title-reveal-js'); }",
+            }}
+          />
+        )}
         {/* Home and product paint from inline critical CSS; `bootClient` adds the full sheet once
             their first screen has painted. Other routes: the full sheet blocks, as before. */}
         <ThemeStylesheet href={appCssUrl} critical={CRITICAL_CSS} />

@@ -54,7 +54,7 @@ describe('shared product-card image ratio', () => {
     );
 
     expect(horizontal['aspect-ratio']).toBe('var(--product-card-image-ratio, 1/1)');
-    expect(horizontal.height).toBe('auto');
+    expect(horizontal.height).toBe('100%');
     expect(horizontal['align-self']).toBe('stretch');
   });
 

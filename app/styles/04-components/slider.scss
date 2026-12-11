@@ -25,7 +25,7 @@ salla-slider:not(.discount-offer-slider):not(.enhanced-s-slider):not(.brutal-pho
 
 /* Slider headings use the same type treatment as `.s-block__title h2`. */
 .s-slider-block__title h2 {
-  @apply mb-2 md:mb-0 text-xl md:text-2xl font-bold relative leading-[1.2];
+  @apply mb-2 md:mb-0 text-xl md:text-2xl lg:text-3xl font-bold relative leading-[1.2];
 }
 
 salla-slider{ 

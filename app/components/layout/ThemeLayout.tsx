@@ -12,6 +12,8 @@ import { ImportantLinksSheet } from './ImportantLinksSheet';
 import { MobileAccountSheet } from './MobileAccountSheet';
 import { MobileBottomBar } from './MobileBottomBar';
 import { MobilePageTitleBar } from './MobilePageTitleBar';
+import { SectionTitleReveal } from './SectionTitleReveal';
+import { SmoothScroll } from './SmoothScroll';
 import { UserMenuSheet } from './UserMenuSheet';
 import {
   THEME_TOKENS_STYLE_ID,
@@ -178,6 +180,8 @@ export function ThemeLayout({ children }: ThemeLayoutProps) {
         className={`app-inner flex flex-col min-h-full product-card-img--${imgRatio}`}
         suppressHydrationWarning
       >
+        <SectionTitleReveal />
+        <SmoothScroll />
         <Header navOpen={navOpen} onNavOpenChange={setNavOpen} />
         <MobilePageTitleBar />
         <main id="main-content" className="flex-1">

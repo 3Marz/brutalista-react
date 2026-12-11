@@ -1,0 +1,33 @@
+/*
+  Scroll-reveal section titles.
+
+  `__root.tsx` adds `section-title-reveal-js` to `<html>` before paint when JS
+  and IntersectionObserver are available, so JS-enabled visitors never see a
+  title flash from visible -> hidden -> visible. `SectionTitleReveal` adds
+  `.is-revealed` when the heading has scrolled into view. Without JS no class is
+  added and headings stay visible.
+*/
+.section-title-reveal-js .s-block__title h2,
+.section-title-reveal-js .s-slider-block__title h2 {
+  opacity: 0;
+  transform: translateY(1rem);
+  transition:
+    opacity 0.45s ease,
+    transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: opacity, transform;
+}
+
+.section-title-reveal-js .s-block__title h2.is-revealed,
+.section-title-reveal-js .s-slider-block__title h2.is-revealed {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .section-title-reveal-js .s-block__title h2,
+  .section-title-reveal-js .s-slider-block__title h2 {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}

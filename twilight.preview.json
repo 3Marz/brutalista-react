@@ -34,7 +34,9 @@
     "show_tags": true,
     "slider_background_size": "contain",
     "cool_cart_page": true,
-    "product_card_img_ratio": "square"
+    "product_card_img_ratio": "square",
+    "smooth_scroll": "mid",
+    "enable_title_reveal": true
   },
   "layout": [
     {
