@@ -91,7 +91,7 @@ export const DiscountProductCard = memo(function DiscountProductCard({
 
       <a
         href={product.url}
-        className="discount-product-card__image w-full shrink-0 border-b-2 md:w-96 md:self-start md:border-b-0 md:ltr:border-r-2 md:rtl:border-l-2 border-bc"
+        className="discount-product-card__image w-full shrink-0 border-b-2 md:w-1/2 md:self-start md:border-b-0 md:ltr:border-r-2 md:rtl:border-l-2 border-bc"
       >
         <img
           className="w-full h-full object-cover"

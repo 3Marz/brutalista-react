@@ -204,7 +204,7 @@ export const BrutalProductCard = memo(function BrutalProductCard({
     >
       {product.status === 'sale' ? (
         <i
-          className={`text-sm md:text-base mx-2 sicon-${
+          className={`s-product-card-add-button-icon text-sm md:text-base mx-2 sicon-${
             product.type === 'booking' ? 'calendar-time' : 'shopping-bag'
           }`}
         />
@@ -280,11 +280,15 @@ export const BrutalProductCard = memo(function BrutalProductCard({
 
       <div
         className={`${
-          isFullImage ? 'absolute bottom-0 p-4' : ''
-        } flex flex-grow justify-between w-full flex-col gap-3`}
+          isFullImage ? 'absolute bottom-0 p-4' : 'flex-1'
+        } flex w-full flex-col gap-3`}
       >
-        <div className={`h-full w-full flex flex-col gap-2 ${isSpecial ? 'lg:gap-4' : ''} px-2`}>
-          <h5 className={isSpecial ? 'lg:text-xl' : ''}>
+        <div className={`flex-1 w-full flex flex-col gap-2 ${isSpecial ? 'lg:gap-4' : ''} px-2`}>
+          <h5
+            className={`min-h-10 md:min-h-12 ${
+              isSpecial ? 'lg:min-h-16 lg:text-xl' : ''
+            }`}
+          >
             <a
               className={`font-normal text-sm md:text-base hover:underline underline-offset-2 line-clamp-2 ${
                 isFullImage ? 'text-base-100' : 'text-text-color'
@@ -317,6 +321,7 @@ export const BrutalProductCard = memo(function BrutalProductCard({
         {withoutAddButton ? null : isHorizontal ? (
           <div className="s-product-card-horizontal-actions">
             <WishlistHeartButton
+              containerClassName="hidden xs:inline-flex"
               productId={productId}
               color={inWishlist ? 'danger' : 'dark'}
               ariaLabel={t('pages.wishlist.toggle', 'Add or remove to wishlist')}

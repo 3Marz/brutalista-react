@@ -191,14 +191,14 @@
             "type": "items",
             "format": "dropdown-list",
             "label": "نسبة أبعاد صورة بطاقة المنتج",
-            "description": "اختر شكل صورة المنتج في بطاقات المنتجات. خيار «تلقائي» يحافظ على شكل البطاقة الافتراضي السابق.",
+            "description": "اختر شكل صورة المنتج في بطاقات المنتجات.",
             "labelHTML": null,
             "icon": "sicon-frame-image",
             "selected": [
                 {
-                    "label": "تلقائي (كما كان)",
-                    "value": "auto",
-                    "key": "9b320934-f466-48ad-9c2a-f53b0064aba8"
+                    "label": "مربعة (1:1)",
+                    "value": "square",
+                    "key": "8faa66d5-5867-4dd4-9699-6b7759c8d69a"
                 }
             ],
             "options": [
@@ -216,11 +216,6 @@
                     "label": "طويلة (3:4)",
                     "value": "tall",
                     "key": "19278b1e-d6e3-4582-b4d8-5ce082375b3c"
-                },
-                {
-                    "label": "تلقائي (كما كان)",
-                    "value": "auto",
-                    "key": "9b320934-f466-48ad-9c2a-f53b0064aba8"
                 }
             ],
             "source": "Manual",

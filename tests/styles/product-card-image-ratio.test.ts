@@ -44,9 +44,6 @@ describe('shared product-card image ratio', () => {
     expect(declarations(root, '.product-card-img--tall')['--product-card-image-ratio']).toBe(
       '3 / 4'
     );
-    expect(declarations(root, '.product-card-img--auto')['--product-card-image-ratio']).toBe(
-      '1 / 1'
-    );
   });
 
   it('applies it to the horizontal list card image', async () => {
@@ -56,9 +53,9 @@ describe('shared product-card image ratio', () => {
       '.s-products-list-horizontal-cards .s-product-card-horizontal > div:first-child'
     );
 
-    expect(horizontal['aspect-ratio']).toBe('var(--product-card-image-ratio, auto)');
+    expect(horizontal['aspect-ratio']).toBe('var(--product-card-image-ratio, 1/1)');
     expect(horizontal.height).toBe('auto');
-    expect(horizontal['align-self']).toBe('flex-start');
+    expect(horizontal['align-self']).toBe('stretch');
   });
 
   it('applies it to the discounted product card image', async () => {

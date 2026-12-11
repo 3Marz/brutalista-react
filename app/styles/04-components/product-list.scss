@@ -438,11 +438,24 @@
 */
 .s-products-list-horizontal-cards .s-product-card-horizontal {
   @apply gap-0 overflow-hidden rounded-neo border-2 border-bc bg-base-50 p-0 shadow-neo;
+  /* Grid (not flex): the image column's auto width is derived from its
+     stretched height and the selected ratio, so the image both fills the card
+     height and keeps the merchant's aspect ratio. */
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
 
   > div:first-child {
-    @apply aspect-auto w-28 shrink-0 self-start rounded-none border-0 shadow-none sm:w-36 lg:w-40;
-    aspect-ratio: var(--product-card-image-ratio, auto);
-    height: auto;
+    @apply relative shrink-0 self-stretch overflow-hidden rounded-none border-0 shadow-none;
+    aspect-ratio: var(--product-card-image-ratio, 1 / 1);
+    height: 100%;
+  }
+
+  > div:first-child > a {
+    @apply relative block h-full w-full overflow-hidden;
+  }
+
+  > div:first-child img {
+    @apply absolute inset-0 h-full w-full;
   }
 
   > div:nth-child(2) {
@@ -480,6 +493,10 @@
 
     .custom-add-to-cart-button {
       @apply min-w-0 flex-1;
+
+      .s-product-card-add-button-icon {
+        @apply hidden xs:inline-flex;
+      }
     }
 
     .s-product-card-wishlist-btn {

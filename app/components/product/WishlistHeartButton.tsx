@@ -1,6 +1,7 @@
 interface WishlistHeartButtonProps {
   productId: number;
   className: string;
+  containerClassName?: string;
   ariaLabel: string;
   onClick: () => void;
   /** Outline colour variant (Twig passes `dark`, or `danger` once saved). */
@@ -14,9 +15,10 @@ export function WishlistHeartButton({
   ariaLabel,
   onClick,
   color = 'dark',
+  containerClassName = '',
 }: WishlistHeartButtonProps) {
   return (
-    <div className="s-button-wrap">
+    <div className={`s-button-wrap ${containerClassName}`}>
       <button
         type="button"
         className={`s-button-element s-button-icon s-button-outline s-button-${color}-outline s-button-loader-center ${className}`}

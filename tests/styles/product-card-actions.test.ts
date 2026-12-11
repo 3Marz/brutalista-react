@@ -82,12 +82,6 @@ describe('product card image ratio', () => {
     expect(declarations(root, `.product-card-img--tall ${verticalImage}`)['padding-bottom']).toBe(
       '133.3333%'
     );
-  });
-
-  it('keeps auto on the legacy square card box', async () => {
-    const root = await compileProduct();
-    const auto = declarations(root, `.product-card-img--auto ${verticalImage}`);
-    expect(auto['padding-bottom']).toBe('100%');
 
     const forced = declarations(root, `[class*=product-card-img--] ${verticalImage}`);
     expect(forced.height).toBe('0');

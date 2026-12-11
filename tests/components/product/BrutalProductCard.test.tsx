@@ -108,6 +108,13 @@ describe('BrutalProductCard', () => {
     expect(getByTestId('add-to-cart').textContent).toContain('Add to Cart');
   });
 
+  it('reserves two title lines so grid rows stay even', () => {
+    const { container } = render(<BrutalProductCard product={baseProduct as never} />);
+    const title = container.querySelector('h5');
+    expect(title?.className).toContain('min-h-10');
+    expect(title?.className).toContain('md:min-h-12');
+  });
+
   it('shows the boxed countdown and deadline on the special card', () => {
     const { getByTestId, container } = render(
       <BrutalProductCard product={baseProduct as never} layout="special" />
