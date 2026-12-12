@@ -248,9 +248,9 @@
             "icon": "sicon-keyboard_arrow_down",
             "selected": [
                 {
-                    "label": "بدون تنعيم",
-                    "value": "none",
-                    "key": "59493d1a-9f4a-43ce-bca5-0469a344e83a"
+                    "label": "متوسط",
+                    "value": "mid",
+                    "key": "daed23f5-342a-49aa-870c-df2d782e42b7"
                 }
             ],
             "options": [

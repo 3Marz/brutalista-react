@@ -9,8 +9,11 @@
     "x_shadow_offset": 0,
     "y_shadow_offset": 3,
     "squar_photo_bg_image_size": "cover",
-    "vertical_fixed_products": false,
-    "is_more_button_enabled": true,
+    "product_card_img_ratio": "square",
+    "enable_title_reveal": true,
+    "smooth_scroll": "mid",
+    "vertical_fixed_products": true,
+    "is_more_button_enabled": false,
     "header_layout": "default",
     "enable_more_menu": true,
     "header_show_store_info": true,
@@ -33,10 +36,7 @@
     "sticky_add_to_cart": true,
     "show_tags": true,
     "slider_background_size": "contain",
-    "cool_cart_page": true,
-    "product_card_img_ratio": "square",
-    "smooth_scroll": "mid",
-    "enable_title_reveal": true
+    "cool_cart_page": true
   },
   "layout": [
     {
