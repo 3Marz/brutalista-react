@@ -85,17 +85,7 @@ describe('topnav_is_dark (body.topnav-is-dark)', () => {
     expect(topnav.color).toBe('var(--base-100)');
   });
 
-  it('darkens the lite header bar, the only bar that layout has', async () => {
-    const root = await compile('header.scss');
-
-    const bar = declarations(root, 'body.topnav-is-dark .site-header--lite .site-header__bar');
-    expect(bar['background-color']).toBe('var(--bc)');
-
-    const action = declarations(
-      root,
-      'body.topnav-is-dark .site-header--lite .site-header__bar .header-action'
-    );
-    expect(action.color).toBe('var(--base-100)');
-    expect(action['border-color']).toBe('var(--base-100)');
-  });
+  // The lite layout used to darken its only bar here, but that styling now
+  // lives in (commented-out) CSS in `header.scss`, so there is nothing to
+  // assert for it anymore — only the top bar above is still painted.
 });

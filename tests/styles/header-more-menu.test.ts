@@ -129,13 +129,14 @@ describe('default layout dropdown panels', () => {
     expect(rulesMatching(css, new RegExp(`\\[data-more-menu\\] ${sub} ${sub}`))).toHaveLength(0);
   });
 
-  it('squares the top corners of first-level panels only', async () => {
+  it('squares the top corners of first-level panels only when scrolled', async () => {
     const css = await compileHeader();
-    const [first] = rulesMatching(css, new RegExp(`__mainmenu ${rootItem} > ${sub}$`));
-    expect(decl(first, 'border-top-left-radius')).toBe('0px');
-    expect(decl(first, 'border-top-right-radius')).toBe('0px');
+    const firstSelector =
+      '.site-header--default .is-scrolled .s-menu-root-level > .s-menu-sub-menu';
+    expect(declFor(css, firstSelector, 'border-top-left-radius')).toBe('0px');
+    expect(declFor(css, firstSelector, 'border-top-right-radius')).toBe('0px');
     // Moved back inside the window by HeaderMainMenu.tsx when it would cross the edge.
-    expect(decl(first, 'translate')).toBe('var(--panel-shift, 0) 0');
+    expect(declFor(css, firstSelector, 'translate')).toBe('var(--panel-shift, 0) 0');
 
     // Nested panels keep the base panel's full radius.
     const [nested] = rulesMatching(css, new RegExp(`__mainmenu ${sub} ${sub}$`));

@@ -6,6 +6,33 @@ afterEach(() => {
   cleanup();
 });
 
+// Some test environments don't provide localStorage (jsdom storage can be
+// unavailable), but wishlist/store code calls it during setup. Provide a
+// minimal in-memory Storage so `localStorage.clear()` etc. never crash.
+if (typeof window !== 'undefined' && !window.localStorage) {
+  const store = new Map<string, string>();
+  const localStorageStub: Storage = {
+    get length() {
+      return store.size;
+    },
+    key: (index: number) => [...store.keys()][index] ?? null,
+    getItem: (key: string) => (store.has(key) ? store.get(key)! : null),
+    setItem: (key: string, value: string) => {
+      store.set(key, String(value));
+    },
+    removeItem: (key: string) => {
+      store.delete(key);
+    },
+    clear: () => {
+      store.clear();
+    },
+  };
+  Object.defineProperty(window, 'localStorage', {
+    value: localStorageStub,
+    configurable: true,
+  });
+}
+
 // jsdom doesn't implement matchMedia. Default to "matches" so components that
 // gate mobile-only behavior behind a media query (e.g. MobileBottomBar's DOM
 // observers) behave as they would on a small screen, matching what the

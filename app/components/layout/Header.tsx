@@ -276,7 +276,7 @@ export function Header({ navOpen: navOpenProp, onNavOpenChange }: HeaderProps = 
                 <ScopeButton label={store.scope.name || t('blocks.header.branches', 'Branches')} />
               )}
               <SallaCartSummary className="header-action">
-                <ShoppingBagIcon className='fill-text-color' viewBox='0 0 1024 1024' slot="icon" aria-hidden="true" />
+                <ShoppingBagIcon className='fill-current' viewBox='0 0 1024 1024' slot="icon" aria-hidden="true" />
               </SallaCartSummary>
               <SearchButton label={searchLabel} />
             </div>
