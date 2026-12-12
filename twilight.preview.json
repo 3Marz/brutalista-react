@@ -139,7 +139,7 @@
           "desktop": true,
           "mobile": true
         },
-        "use_custom_colors": true,
+        "use_custom_colors": false,
         "custom_background_color": "#ece9d9",
         "custom_text_color": "#770406"
       }
@@ -372,8 +372,12 @@
           "mobile": true
         },
         "use_custom_colors": true,
-        "custom_background_color": "#FFFFFF99",
-        "custom_text_color": "#000"
+        "custom_background_color": "#770305",
+        "custom_text_color": "#eae7d8",
+        "use_custom_borders": true,
+        "custom_border_color": "#000",
+        "custom_border_width": 3,
+        "custom_border_style": "solid"
       }
     },
     {
@@ -443,8 +447,11 @@
         },
         "title": "عروض الموسم !",
         "use_custom_colors": true,
-        "custom_background_color": "#000",
-        "custom_text_color": "#FFF"
+        "custom_background_color": "#faf9f3",
+        "custom_text_color": "#231f1e",
+        "use_custom_borders": true,
+        "custom_border_width": 2,
+        "custom_border_color": "#000"
       }
     },
     {
@@ -501,18 +508,14 @@
       }
     },
     {
-      "id": "b-017716ba2c7a",
+      "id": "b-48cbc414d6fa",
       "path": "separator",
       "fields": {
         "key": "b134ede8-7102-4556-bbe1-e870f0139220",
-        "border_color": "#000000",
-        "border_style": "solid",
-        "border_width": 2,
         "theme_colors": true,
-        "channel_visibility": {
-          "desktop": true,
-          "mobile": true
-        }
+        "border_color": "#000000",
+        "border_width": 2,
+        "border_style": "solid"
       }
     },
     {
@@ -1072,33 +1075,12 @@
           }
         ],
         "use_custom_colors": true,
-        "custom_background_color": "#000",
-        "custom_text_color": "#FFF"
-      }
-    },
-    {
-      "id": "b-3db4abe6669c",
-      "path": "brutal_testimonials",
-      "fields": {
-        "ar": {
-          "title": "آراء العملاء"
-        },
-        "en": {
-          "title": ""
-        },
-        "key": "629fff08-7693-483d-a2df-bf90f991efcc",
-        "limit": 2,
-        "order_by": "highest",
-        "hide_names": false,
-        "display_all_url": true,
-        "title": "",
-        "channel_visibility": {
-          "desktop": true,
-          "mobile": true
-        },
-        "use_custom_colors": true,
-        "custom_background_color": "#f00",
-        "custom_text_color": "#ffa"
+        "custom_background_color": "#3d081b",
+        "custom_text_color": "#f2efdd",
+        "use_custom_borders": true,
+        "custom_border_color": "#f2efdd",
+        "custom_border_style": "dashed",
+        "custom_border_width": 4
       }
     },
     {

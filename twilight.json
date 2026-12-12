@@ -996,8 +996,8 @@
                     "id": "use_custom_colors",
                     "type": "boolean",
                     "format": "switch",
-                    "label": "استخدام خلفية ولون نص مخصصين",
-                    "description": "عند التفعيل يمكنك اختيار لون خلفية ولون نص لهذا القسم.",
+                    "label": "استخدام خلفية ونص وحدود مخصصة",
+                    "description": "عند التفعيل يمكنك اختيار لون خلفية ولون نص وحدود لهذا القسم.",
                     "labelHTML": null,
                     "icon": "sicon-toggle-off",
                     "value": false,
@@ -1037,6 +1037,115 @@
                     "conditions": [
                         {
                             "id": "use_custom_colors",
+                            "operation": "=",
+                            "value": true
+                        }
+                    ]
+                },
+                {
+                    "id": "use_custom_borders",
+                    "type": "boolean",
+                    "format": "switch",
+                    "label": "استخدام حدود علوية وسفلية مخصصة",
+                    "description": "عند التفعيل تظهر حدود في أعلى وأسفل هذا القسم بالضبط عند حافة القسم.",
+                    "labelHTML": null,
+                    "icon": "sicon-toggle-off",
+                    "value": false,
+                    "selected": false,
+                    "required": false,
+                    "conditions": [
+                        {
+                            "id": "use_custom_colors",
+                            "operation": "=",
+                            "value": true
+                        }
+                    ]
+                },
+                {
+                    "id": "custom_border_color",
+                    "type": "string",
+                    "format": "color",
+                    "inputType": "color",
+                    "label": "لون الحد",
+                    "description": null,
+                    "labelHTML": null,
+                    "icon": "sicon-format-fill",
+                    "value": "#000000",
+                    "required": false,
+                    "conditions": [
+                        {
+                            "id": "use_custom_borders",
+                            "operation": "=",
+                            "value": true
+                        }
+                    ]
+                },
+                {
+                    "id": "custom_border_width",
+                    "type": "number",
+                    "format": "integer",
+                    "inputType": "number",
+                    "label": "سماكة الحد",
+                    "description": "بالبيكسل",
+                    "labelHTML": null,
+                    "placeholder": "2",
+                    "icon": "sicon-hashtag",
+                    "value": 2,
+                    "required": false,
+                    "minimum": "1",
+                    "maximum": 50,
+                    "conditions": [
+                        {
+                            "id": "use_custom_borders",
+                            "operation": "=",
+                            "value": true
+                        }
+                    ]
+                },
+                {
+                    "id": "custom_border_style",
+                    "type": "items",
+                    "format": "dropdown-list",
+                    "label": "نوع الحد",
+                    "description": null,
+                    "labelHTML": null,
+                    "icon": "sicon-keyboard_arrow_down",
+                    "selected": [
+                        {
+                            "label": "خط عادي",
+                            "value": "solid",
+                            "key": "95e26a26-beae-4649-9346-2ca529abde0e"
+                        }
+                    ],
+                    "options": [
+                        {
+                            "label": "خط عادي",
+                            "value": "solid",
+                            "key": "95e26a26-beae-4649-9346-2ca529abde0e"
+                        },
+                        {
+                            "label": "خط متقطع",
+                            "value": "dashed",
+                            "key": "01e80531-915e-4785-87d9-27a0dda41fbd"
+                        },
+                        {
+                            "label": "منقط",
+                            "value": "dotted",
+                            "key": "70dd6795-517e-4b15-b329-728c862f9496"
+                        },
+                        {
+                            "label": "خط مزدوج",
+                            "value": "double",
+                            "key": "dc0ca7a9-dad7-468c-b310-9ba9b96870a3"
+                        }
+                    ],
+                    "source": "Manual",
+                    "multichoice": false,
+                    "searchable": true,
+                    "required": false,
+                    "conditions": [
+                        {
+                            "id": "use_custom_borders",
                             "operation": "=",
                             "value": true
                         }
@@ -1956,8 +2065,8 @@
                     "id": "use_custom_colors",
                     "type": "boolean",
                     "format": "switch",
-                    "label": "استخدام خلفية ولون نص مخصصين",
-                    "description": "عند التفعيل يمكنك اختيار لون خلفية ولون نص لهذا القسم.",
+                    "label": "استخدام خلفية ونص وحدود مخصصة",
+                    "description": "عند التفعيل يمكنك اختيار لون خلفية ولون نص وحدود لهذا القسم.",
                     "labelHTML": null,
                     "icon": "sicon-toggle-off",
                     "value": false,
@@ -1997,6 +2106,115 @@
                     "conditions": [
                         {
                             "id": "use_custom_colors",
+                            "operation": "=",
+                            "value": true
+                        }
+                    ]
+                },
+                {
+                    "id": "use_custom_borders",
+                    "type": "boolean",
+                    "format": "switch",
+                    "label": "استخدام حدود علوية وسفلية مخصصة",
+                    "description": "عند التفعيل تظهر حدود في أعلى وأسفل هذا القسم بالضبط عند حافة القسم.",
+                    "labelHTML": null,
+                    "icon": "sicon-toggle-off",
+                    "value": false,
+                    "selected": false,
+                    "required": false,
+                    "conditions": [
+                        {
+                            "id": "use_custom_colors",
+                            "operation": "=",
+                            "value": true
+                        }
+                    ]
+                },
+                {
+                    "id": "custom_border_color",
+                    "type": "string",
+                    "format": "color",
+                    "inputType": "color",
+                    "label": "لون الحد",
+                    "description": null,
+                    "labelHTML": null,
+                    "icon": "sicon-format-fill",
+                    "value": "#000000",
+                    "required": false,
+                    "conditions": [
+                        {
+                            "id": "use_custom_borders",
+                            "operation": "=",
+                            "value": true
+                        }
+                    ]
+                },
+                {
+                    "id": "custom_border_width",
+                    "type": "number",
+                    "format": "integer",
+                    "inputType": "number",
+                    "label": "سماكة الحد",
+                    "description": "بالبيكسل",
+                    "labelHTML": null,
+                    "placeholder": "2",
+                    "icon": "sicon-hashtag",
+                    "value": 2,
+                    "required": false,
+                    "minimum": "1",
+                    "maximum": 50,
+                    "conditions": [
+                        {
+                            "id": "use_custom_borders",
+                            "operation": "=",
+                            "value": true
+                        }
+                    ]
+                },
+                {
+                    "id": "custom_border_style",
+                    "type": "items",
+                    "format": "dropdown-list",
+                    "label": "نوع الحد",
+                    "description": null,
+                    "labelHTML": null,
+                    "icon": "sicon-keyboard_arrow_down",
+                    "selected": [
+                        {
+                            "label": "خط عادي",
+                            "value": "solid",
+                            "key": "247e45bf-394e-4b13-97bd-64e9f1e26d6d"
+                        }
+                    ],
+                    "options": [
+                        {
+                            "label": "خط عادي",
+                            "value": "solid",
+                            "key": "247e45bf-394e-4b13-97bd-64e9f1e26d6d"
+                        },
+                        {
+                            "label": "خط متقطع",
+                            "value": "dashed",
+                            "key": "7aa6be38-cb7a-4f2f-804e-c18b434209c7"
+                        },
+                        {
+                            "label": "منقط",
+                            "value": "dotted",
+                            "key": "70a2e626-7b89-4da5-9dae-4fd1ba327b51"
+                        },
+                        {
+                            "label": "خط مزدوج",
+                            "value": "double",
+                            "key": "f51fa92d-e696-42ef-bf57-4921db0d9f3f"
+                        }
+                    ],
+                    "source": "Manual",
+                    "multichoice": false,
+                    "searchable": true,
+                    "required": false,
+                    "conditions": [
+                        {
+                            "id": "use_custom_borders",
                             "operation": "=",
                             "value": true
                         }
@@ -2271,8 +2489,8 @@
                     "id": "use_custom_colors",
                     "type": "boolean",
                     "format": "switch",
-                    "label": "استخدام خلفية ولون نص مخصصين",
-                    "description": "عند التفعيل يمكنك اختيار لون خلفية ولون نص لهذا القسم.",
+                    "label": "استخدام خلفية ونص وحدود مخصصة",
+                    "description": "عند التفعيل يمكنك اختيار لون خلفية ولون نص وحدود لهذا القسم.",
                     "labelHTML": null,
                     "icon": "sicon-toggle-off",
                     "value": false,
@@ -2312,6 +2530,115 @@
                     "conditions": [
                         {
                             "id": "use_custom_colors",
+                            "operation": "=",
+                            "value": true
+                        }
+                    ]
+                },
+                {
+                    "id": "use_custom_borders",
+                    "type": "boolean",
+                    "format": "switch",
+                    "label": "استخدام حدود علوية وسفلية مخصصة",
+                    "description": "عند التفعيل تظهر حدود في أعلى وأسفل هذا القسم بالضبط عند حافة القسم.",
+                    "labelHTML": null,
+                    "icon": "sicon-toggle-off",
+                    "value": false,
+                    "selected": false,
+                    "required": false,
+                    "conditions": [
+                        {
+                            "id": "use_custom_colors",
+                            "operation": "=",
+                            "value": true
+                        }
+                    ]
+                },
+                {
+                    "id": "custom_border_color",
+                    "type": "string",
+                    "format": "color",
+                    "inputType": "color",
+                    "label": "لون الحد",
+                    "description": null,
+                    "labelHTML": null,
+                    "icon": "sicon-format-fill",
+                    "value": "#000000",
+                    "required": false,
+                    "conditions": [
+                        {
+                            "id": "use_custom_borders",
+                            "operation": "=",
+                            "value": true
+                        }
+                    ]
+                },
+                {
+                    "id": "custom_border_width",
+                    "type": "number",
+                    "format": "integer",
+                    "inputType": "number",
+                    "label": "سماكة الحد",
+                    "description": "بالبيكسل",
+                    "labelHTML": null,
+                    "placeholder": "2",
+                    "icon": "sicon-hashtag",
+                    "value": 2,
+                    "required": false,
+                    "minimum": "1",
+                    "maximum": 50,
+                    "conditions": [
+                        {
+                            "id": "use_custom_borders",
+                            "operation": "=",
+                            "value": true
+                        }
+                    ]
+                },
+                {
+                    "id": "custom_border_style",
+                    "type": "items",
+                    "format": "dropdown-list",
+                    "label": "نوع الحد",
+                    "description": null,
+                    "labelHTML": null,
+                    "icon": "sicon-keyboard_arrow_down",
+                    "selected": [
+                        {
+                            "label": "خط عادي",
+                            "value": "solid",
+                            "key": "22b78137-8d24-470b-b8ca-fd704d8e52e5"
+                        }
+                    ],
+                    "options": [
+                        {
+                            "label": "خط عادي",
+                            "value": "solid",
+                            "key": "22b78137-8d24-470b-b8ca-fd704d8e52e5"
+                        },
+                        {
+                            "label": "خط متقطع",
+                            "value": "dashed",
+                            "key": "8adea674-1447-497c-8d67-ee9c17ddf909"
+                        },
+                        {
+                            "label": "منقط",
+                            "value": "dotted",
+                            "key": "1194ad5e-a7cd-48ce-b2e1-cc9bf7975822"
+                        },
+                        {
+                            "label": "خط مزدوج",
+                            "value": "double",
+                            "key": "2585d8f7-16fc-47dd-bc95-d4deeeb695d0"
+                        }
+                    ],
+                    "source": "Manual",
+                    "multichoice": false,
+                    "searchable": true,
+                    "required": false,
+                    "conditions": [
+                        {
+                            "id": "use_custom_borders",
                             "operation": "=",
                             "value": true
                         }
@@ -2882,8 +3209,8 @@
                     "id": "use_custom_colors",
                     "type": "boolean",
                     "format": "switch",
-                    "label": "استخدام خلفية ولون نص مخصصين",
-                    "description": "عند التفعيل يمكنك اختيار لون خلفية ولون نص لهذا القسم.",
+                    "label": "استخدام خلفية ونص وحدود مخصصة",
+                    "description": "عند التفعيل يمكنك اختيار لون خلفية ولون نص وحدود لهذا القسم.",
                     "labelHTML": null,
                     "icon": "sicon-toggle-off",
                     "value": false,
@@ -2923,6 +3250,115 @@
                     "conditions": [
                         {
                             "id": "use_custom_colors",
+                            "operation": "=",
+                            "value": true
+                        }
+                    ]
+                },
+                {
+                    "id": "use_custom_borders",
+                    "type": "boolean",
+                    "format": "switch",
+                    "label": "استخدام حدود علوية وسفلية مخصصة",
+                    "description": "عند التفعيل تظهر حدود في أعلى وأسفل هذا القسم بالضبط عند حافة القسم.",
+                    "labelHTML": null,
+                    "icon": "sicon-toggle-off",
+                    "value": false,
+                    "selected": false,
+                    "required": false,
+                    "conditions": [
+                        {
+                            "id": "use_custom_colors",
+                            "operation": "=",
+                            "value": true
+                        }
+                    ]
+                },
+                {
+                    "id": "custom_border_color",
+                    "type": "string",
+                    "format": "color",
+                    "inputType": "color",
+                    "label": "لون الحد",
+                    "description": null,
+                    "labelHTML": null,
+                    "icon": "sicon-format-fill",
+                    "value": "#000000",
+                    "required": false,
+                    "conditions": [
+                        {
+                            "id": "use_custom_borders",
+                            "operation": "=",
+                            "value": true
+                        }
+                    ]
+                },
+                {
+                    "id": "custom_border_width",
+                    "type": "number",
+                    "format": "integer",
+                    "inputType": "number",
+                    "label": "سماكة الحد",
+                    "description": "بالبيكسل",
+                    "labelHTML": null,
+                    "placeholder": "2",
+                    "icon": "sicon-hashtag",
+                    "value": 2,
+                    "required": false,
+                    "minimum": "1",
+                    "maximum": 50,
+                    "conditions": [
+                        {
+                            "id": "use_custom_borders",
+                            "operation": "=",
+                            "value": true
+                        }
+                    ]
+                },
+                {
+                    "id": "custom_border_style",
+                    "type": "items",
+                    "format": "dropdown-list",
+                    "label": "نوع الحد",
+                    "description": null,
+                    "labelHTML": null,
+                    "icon": "sicon-keyboard_arrow_down",
+                    "selected": [
+                        {
+                            "label": "خط عادي",
+                            "value": "solid",
+                            "key": "6fb5f325-6fe2-4342-a7ed-10f7b14c3954"
+                        }
+                    ],
+                    "options": [
+                        {
+                            "label": "خط عادي",
+                            "value": "solid",
+                            "key": "6fb5f325-6fe2-4342-a7ed-10f7b14c3954"
+                        },
+                        {
+                            "label": "خط متقطع",
+                            "value": "dashed",
+                            "key": "f888e918-0171-4521-b610-4376fde83c50"
+                        },
+                        {
+                            "label": "منقط",
+                            "value": "dotted",
+                            "key": "6dd167e5-0719-496d-8072-005088375c40"
+                        },
+                        {
+                            "label": "خط مزدوج",
+                            "value": "double",
+                            "key": "e2e820b7-dc24-4597-859f-c2af31c6157c"
+                        }
+                    ],
+                    "source": "Manual",
+                    "multichoice": false,
+                    "searchable": true,
+                    "required": false,
+                    "conditions": [
+                        {
+                            "id": "use_custom_borders",
                             "operation": "=",
                             "value": true
                         }
@@ -3017,8 +3453,8 @@
                     "id": "use_custom_colors",
                     "type": "boolean",
                     "format": "switch",
-                    "label": "استخدام خلفية ولون نص مخصصين",
-                    "description": "عند التفعيل يمكنك اختيار لون خلفية ولون نص لهذا القسم.",
+                    "label": "استخدام خلفية ونص وحدود مخصصة",
+                    "description": "عند التفعيل يمكنك اختيار لون خلفية ولون نص وحدود لهذا القسم.",
                     "labelHTML": null,
                     "icon": "sicon-toggle-off",
                     "value": false,
@@ -3058,6 +3494,115 @@
                     "conditions": [
                         {
                             "id": "use_custom_colors",
+                            "operation": "=",
+                            "value": true
+                        }
+                    ]
+                },
+                {
+                    "id": "use_custom_borders",
+                    "type": "boolean",
+                    "format": "switch",
+                    "label": "استخدام حدود علوية وسفلية مخصصة",
+                    "description": "عند التفعيل تظهر حدود في أعلى وأسفل هذا القسم بالضبط عند حافة القسم.",
+                    "labelHTML": null,
+                    "icon": "sicon-toggle-off",
+                    "value": false,
+                    "selected": false,
+                    "required": false,
+                    "conditions": [
+                        {
+                            "id": "use_custom_colors",
+                            "operation": "=",
+                            "value": true
+                        }
+                    ]
+                },
+                {
+                    "id": "custom_border_color",
+                    "type": "string",
+                    "format": "color",
+                    "inputType": "color",
+                    "label": "لون الحد",
+                    "description": null,
+                    "labelHTML": null,
+                    "icon": "sicon-format-fill",
+                    "value": "#000000",
+                    "required": false,
+                    "conditions": [
+                        {
+                            "id": "use_custom_borders",
+                            "operation": "=",
+                            "value": true
+                        }
+                    ]
+                },
+                {
+                    "id": "custom_border_width",
+                    "type": "number",
+                    "format": "integer",
+                    "inputType": "number",
+                    "label": "سماكة الحد",
+                    "description": "بالبيكسل",
+                    "labelHTML": null,
+                    "placeholder": "2",
+                    "icon": "sicon-hashtag",
+                    "value": 2,
+                    "required": false,
+                    "minimum": "1",
+                    "maximum": 50,
+                    "conditions": [
+                        {
+                            "id": "use_custom_borders",
+                            "operation": "=",
+                            "value": true
+                        }
+                    ]
+                },
+                {
+                    "id": "custom_border_style",
+                    "type": "items",
+                    "format": "dropdown-list",
+                    "label": "نوع الحد",
+                    "description": null,
+                    "labelHTML": null,
+                    "icon": "sicon-keyboard_arrow_down",
+                    "selected": [
+                        {
+                            "label": "خط عادي",
+                            "value": "solid",
+                            "key": "c1c121ef-99d5-42f2-9b41-d25529b7577d"
+                        }
+                    ],
+                    "options": [
+                        {
+                            "label": "خط عادي",
+                            "value": "solid",
+                            "key": "c1c121ef-99d5-42f2-9b41-d25529b7577d"
+                        },
+                        {
+                            "label": "خط متقطع",
+                            "value": "dashed",
+                            "key": "ee0f395b-8966-4ea1-8dea-6b8ac022a362"
+                        },
+                        {
+                            "label": "منقط",
+                            "value": "dotted",
+                            "key": "41b1e245-b251-4a1c-adbd-0aa31829b5e9"
+                        },
+                        {
+                            "label": "خط مزدوج",
+                            "value": "double",
+                            "key": "22fff275-8fa7-4519-8e8f-ae20512f1c2e"
+                        }
+                    ],
+                    "source": "Manual",
+                    "multichoice": false,
+                    "searchable": true,
+                    "required": false,
+                    "conditions": [
+                        {
+                            "id": "use_custom_borders",
                             "operation": "=",
                             "value": true
                         }
@@ -3170,8 +3715,8 @@
                     "id": "use_custom_colors",
                     "type": "boolean",
                     "format": "switch",
-                    "label": "استخدام خلفية ولون نص مخصصين",
-                    "description": "عند التفعيل يمكنك اختيار لون خلفية ولون نص لهذا القسم.",
+                    "label": "استخدام خلفية ونص وحدود مخصصة",
+                    "description": "عند التفعيل يمكنك اختيار لون خلفية ولون نص وحدود لهذا القسم.",
                     "labelHTML": null,
                     "icon": "sicon-toggle-off",
                     "value": false,
@@ -3211,6 +3756,115 @@
                     "conditions": [
                         {
                             "id": "use_custom_colors",
+                            "operation": "=",
+                            "value": true
+                        }
+                    ]
+                },
+                {
+                    "id": "use_custom_borders",
+                    "type": "boolean",
+                    "format": "switch",
+                    "label": "استخدام حدود علوية وسفلية مخصصة",
+                    "description": "عند التفعيل تظهر حدود في أعلى وأسفل هذا القسم بالضبط عند حافة القسم.",
+                    "labelHTML": null,
+                    "icon": "sicon-toggle-off",
+                    "value": false,
+                    "selected": false,
+                    "required": false,
+                    "conditions": [
+                        {
+                            "id": "use_custom_colors",
+                            "operation": "=",
+                            "value": true
+                        }
+                    ]
+                },
+                {
+                    "id": "custom_border_color",
+                    "type": "string",
+                    "format": "color",
+                    "inputType": "color",
+                    "label": "لون الحد",
+                    "description": null,
+                    "labelHTML": null,
+                    "icon": "sicon-format-fill",
+                    "value": "#000000",
+                    "required": false,
+                    "conditions": [
+                        {
+                            "id": "use_custom_borders",
+                            "operation": "=",
+                            "value": true
+                        }
+                    ]
+                },
+                {
+                    "id": "custom_border_width",
+                    "type": "number",
+                    "format": "integer",
+                    "inputType": "number",
+                    "label": "سماكة الحد",
+                    "description": "بالبيكسل",
+                    "labelHTML": null,
+                    "placeholder": "2",
+                    "icon": "sicon-hashtag",
+                    "value": 2,
+                    "required": false,
+                    "minimum": "1",
+                    "maximum": 50,
+                    "conditions": [
+                        {
+                            "id": "use_custom_borders",
+                            "operation": "=",
+                            "value": true
+                        }
+                    ]
+                },
+                {
+                    "id": "custom_border_style",
+                    "type": "items",
+                    "format": "dropdown-list",
+                    "label": "نوع الحد",
+                    "description": null,
+                    "labelHTML": null,
+                    "icon": "sicon-keyboard_arrow_down",
+                    "selected": [
+                        {
+                            "label": "خط عادي",
+                            "value": "solid",
+                            "key": "0fc4d446-0b18-4687-867b-e9f25a4b09f5"
+                        }
+                    ],
+                    "options": [
+                        {
+                            "label": "خط عادي",
+                            "value": "solid",
+                            "key": "0fc4d446-0b18-4687-867b-e9f25a4b09f5"
+                        },
+                        {
+                            "label": "خط متقطع",
+                            "value": "dashed",
+                            "key": "a07e3898-fd8e-498e-aa87-dc4bffbecb81"
+                        },
+                        {
+                            "label": "منقط",
+                            "value": "dotted",
+                            "key": "e450ef4c-8ecd-4039-8e21-f32b72635068"
+                        },
+                        {
+                            "label": "خط مزدوج",
+                            "value": "double",
+                            "key": "0869e709-5e7c-4740-96f2-9bf4ff835a92"
+                        }
+                    ],
+                    "source": "Manual",
+                    "multichoice": false,
+                    "searchable": true,
+                    "required": false,
+                    "conditions": [
+                        {
+                            "id": "use_custom_borders",
                             "operation": "=",
                             "value": true
                         }
