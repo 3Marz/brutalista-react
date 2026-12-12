@@ -35,7 +35,7 @@ function SearchButton({ label }: { label: string }) {
       aria-label={label}
       onClick={openSearch}
     >
-      <SearchIcon aria-hidden="true" />
+      <SearchIcon className='fill-current' aria-hidden="true" />
     </button>
   );
 }

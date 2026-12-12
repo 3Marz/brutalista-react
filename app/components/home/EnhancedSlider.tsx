@@ -252,7 +252,7 @@ function SlideText({ slide, poster }: { slide: SliderBanner; poster?: boolean })
                   className="s-button-element s-button-btn s-button-solid s-button-primary home-slider__cta"
                   {...({ tabIndex: -1 } as Record<string, number>)}
                 >
-                  <span className="s-button-text">{label}</span>
+                  <span className="s-button-text text-sm lg:text-lg xl:text-xl">{label}</span>
                 </Link>
               ) : (
                 <SallaButton

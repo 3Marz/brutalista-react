@@ -414,7 +414,7 @@
 }
 
 .site-nav-drawer__close {
-  @apply inline-flex h-9 w-9 items-center justify-center rounded-neo border-2 border-bc bg-base-50 text-my-gray transition-colors hover:bg-base-200 hover:text-text-color;
+  @apply inline-flex h-9 w-9 items-center justify-center rounded-neo text-text-color transition-colors hover:bg-base-200;
 
   svg {
     @apply h-5 w-5;
@@ -935,10 +935,10 @@ body.header-is-dark {
        it would cross the window's edge, HeaderMainMenu.tsx sets
        `--panel-shift` to move it back inside (`translate`, so it doesn't fight
        the open animation's `transform`). */
-    .s-menu-root-level > .s-menu-sub-menu {
-      @apply rounded-t-none;
-      translate: var(--panel-shift, 0) 0;
-    }
+    // .s-menu-root-level > .s-menu-sub-menu {
+    //   @apply rounded-t-none;
+    //   translate: var(--panel-shift, 0) 0;
+    // }
 
     /* A long list, in any panel, is laid out in columns (`--menu-columns`, set
        by HeaderMainMenu.tsx: up to 4 columns of about 8 rows), so it grows
@@ -1092,6 +1092,31 @@ body.header-is-dark {
       transform: scaleY(-1);
     }
   }
+
+  .site-header--lite .is-scrolled, .site-header--default .is-scrolled {
+
+    .site-header__mainmenu .s-menu-root-level > a {
+      @apply text-sm;
+    }
+
+
+    .site-header__actions {
+      @apply gap-2;
+
+      .header-action svg:not(.s-user-menu-dropdown-item *) {
+        @apply w-5 h-5;
+      }
+    }
+
+  }
+
+  .site-header--default .is-scrolled {
+    .s-menu-root-level > .s-menu-sub-menu {
+      @apply rounded-t-none;
+      translate: var(--panel-shift, 0) 0;
+    }
+  }
+
 }
 
 .site-header__mainmenu {
