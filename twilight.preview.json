@@ -36,7 +36,8 @@
     "sticky_add_to_cart": true,
     "show_tags": true,
     "slider_background_size": "contain",
-    "cool_cart_page": true
+    "cool_cart_page": true,
+    "imageZoom": false
   },
   "layout": [
     {

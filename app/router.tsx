@@ -30,6 +30,7 @@ import {
   PhotoAndText,
   OffersProducts,
   BrutalTestimonials,
+  CustomReviewsBrutal,
   TextAndButton,
   Stats,
   Separator,
@@ -97,6 +98,7 @@ registerHomeComponents({
   'photo-and-text': PhotoAndText,
   'offers-products': OffersProducts,
   brutal_testimonials: BrutalTestimonials,
+  'custom-reviews-brutal': CustomReviewsBrutal,
   text_and_button: TextAndButton,
   stats: Stats,
   separator: Separator,
@@ -187,6 +189,11 @@ registerHomeComponentConfig({
     height: '656px',
     placeholder: <SliderSkeleton />,
     className: 's-block s-block--brutal_testimonials',
+  },
+  'custom-reviews-brutal': {
+    height: '380px',
+    placeholder: <SliderSkeleton />,
+    className: 's-block s-block--custom-reviews-brutal',
   },
   text_and_button: {
     id: (data) => blockSectionId('text_and_button', data),

@@ -20,6 +20,7 @@ export { PhotoAndText } from './PhotoAndText';
 export { OffersProducts } from './OffersProducts';
 export { DiscountProductCard } from './DiscountProductCard';
 export { BrutalTestimonials } from './BrutalTestimonials';
+export { CustomReviewsBrutal } from './CustomReviewsBrutal';
 export { TextAndButton } from './TextAndButton';
 export { Stats } from './Stats';
 export { Separator } from './Separator';

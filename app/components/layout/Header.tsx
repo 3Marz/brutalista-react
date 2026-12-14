@@ -1,6 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
 import { useRouterState } from '@tanstack/react-router';
-import { SallaSearch } from '@salla.sa/twilight-components-react/search';
 import { SallaSocial } from '@salla.sa/twilight-components-react/social';
 import { SallaUserMenu } from '@salla.sa/twilight-components-react/user-menu';
 import { SallaCartSummary } from '@salla.sa/twilight-components-react/cart-summary';
@@ -17,7 +16,7 @@ import { HeaderMainMenu } from './HeaderMainMenu';
 import { HeaderNav } from './HeaderNav';
 import { HeaderTopnav } from './HeaderTopnav';
 
-/** Opens the Salla search modal (the `<SallaSearch />` at the end of the header). */
+/** Opens the Salla search modal (`<SallaSearch />` is mounted globally in ThemeLayout). */
 const openSearch = () => window.salla?.event?.dispatch('search::open');
 
 const openScopes = () => window.salla?.event?.dispatch('scopes::open');
@@ -104,9 +103,10 @@ function HeaderIntro() {
  *
  * The menu opens a slide-in drawer at every breakpoint ({@link HeaderNav}); the
  * search icon opens the Salla search modal through the `search::open` event
- * (the `<SallaSearch />` instance mounted at the end of this header). Styling
- * lives in `styles/04-components/header.scss`. The `header:start` / `header:end`
- * hook slots are kept for installed apps.
+ * (the `<SallaSearch />` instance is mounted globally in `ThemeLayout` so the
+ * mobile app still has search when it hides the header). Styling lives in
+ * `styles/04-components/header.scss`. The `header:start` / `header:end` hook
+ * slots are kept for installed apps.
  *
  * The drawer's open state can be lifted: pass `navOpen` + `onNavOpenChange` and
  * the header renders controlled (ThemeLayout does this so the mobile bottom bar
@@ -287,8 +287,6 @@ export function Header({ navOpen: navOpenProp, onNavOpenChange }: HeaderProps = 
       {showIntro && <HeaderIntro />}
 
       <HeaderNav open={navOpen} onClose={() => setNavOpen(false)} />
-
-      <SallaSearch suppressHydrationWarning />
 
       <HookSlot name="header:end" />
     </header>

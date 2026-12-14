@@ -9,6 +9,7 @@ import { isNativeApp } from '@salla.sa/twilight-theme-engine/native-app';
 import type { Product, ProductImage } from '@salla.sa/twilight-theme-engine/types';
 import { ArrowRightIcon } from '../icons';
 import { useHydrated } from '../../hooks/useHydrated';
+import { useImageZoom } from '../../hooks/useImageZoom';
 import { useMobileViewport } from '../../hooks/useMobileViewport';
 import { ProductMetadata } from './ProductMetadata';
 
@@ -59,12 +60,15 @@ export function ProductGallery({ product }: ProductGalleryProps) {
   const { theme } = useTwilight();
   const sliderId = `details-slider-${product.id}`;
   const objectFit = theme.settings.slider_background_size ?? 'cover';
+  const imageZoom =
+    theme.settings.imageZoom === true || (theme.settings.imageZoom as unknown) === 'true';
   const hydrated = useHydrated();
   const isMobile = useMobileViewport();
   // `onAfterInit` fires once Swiper actually finishes laying the slider out —
   // later than `hydrated` (which only means React has mounted; the slider web
   // component upgrades and initializes on its own, separate timeline).
   const [sliderReady, setSliderReady] = useState(false);
+  useImageZoom({ sliderId, enabled: imageZoom, ready: sliderReady });
 
   // Twig Raed's fsLightbox; it reads `window` on import, so it loads once the slides are laid out.
   const lightboxReady = useRef(false);

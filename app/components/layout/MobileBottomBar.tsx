@@ -399,7 +399,7 @@ export function MobileBottomBar({
             onClick={handleSearch}
           >
             <span className="mobile-bottom-bar__icon">
-              <SearchIcon aria-hidden="true" />
+              <SearchIcon className='!fill-current' aria-hidden="true" />
             </span>
             <span className="mobile-bottom-bar__label">{labels.search}</span>
           </button>

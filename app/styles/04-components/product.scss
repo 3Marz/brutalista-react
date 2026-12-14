@@ -821,6 +821,8 @@ salla-gifting {
 
 // image zooming
 .magnify-wrapper {
+  position: relative;
+
   .img-magnifier-glass {
     @apply hidden sm:block;
     position: absolute;

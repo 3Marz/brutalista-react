@@ -5,6 +5,7 @@ import { useTwilight } from '@salla.sa/twilight-theme-engine/providers';
 import { useDocumentClass } from '@salla.sa/twilight-theme-engine/hooks';
 import { useTranslation } from '@salla.sa/twilight-theme-engine/i18n';
 import { useUser } from '@salla.sa/twilight-theme-engine/hooks/useUser';
+import { SallaSearch } from '@salla.sa/twilight-components-react/search';
 import { QuickViewHost } from '../product/QuickViewHost';
 import { Footer } from './Footer';
 import { Header } from './Header';
@@ -122,6 +123,9 @@ function GlobalModals() {
           />
         </Suspense>
       )}
+
+      {/* Global search: it must survive the mobile app hiding the header. */}
+      <SallaSearch suppressHydrationWarning />
     </>
   );
 }

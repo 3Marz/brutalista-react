@@ -40,4 +40,5 @@ tsconfig.tsbuildinfo
 stats.html
 app/routeTree.gen.ts
 
-
+# Dev-only theme-editor preview images (not part of the published theme)
+twilight-preview-assets/
