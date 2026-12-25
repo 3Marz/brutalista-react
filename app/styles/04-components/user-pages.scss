@@ -18,6 +18,126 @@ body:has(.profile-header) {
   .store-footer {
     @apply mt-0;
   }
+
+  /* Customer/account pages: align the account sidebar and engine-rendered
+     cards (orders, wallet, notifications, settings, order details) with this
+     theme's base-50 surface, border-bc frame and neo radius. */
+  .sidebar {
+    border-radius: var(--br);
+
+    .avatar-wrap {
+      background-color: var(--base-200);
+    }
+
+    @media (min-width: 1024px) {
+      border: 2px solid var(--bc);
+      border-radius: var(--br);
+      background-color: var(--base-50);
+      box-shadow: var(--neo-shadow);
+    }
+  }
+
+  /* utility-class matches use attribute selectors: Tailwind's `@apply`
+     expansion treats `.p-5` / `.rounded-md` / `.bg-white` selectors as
+     utility definitions and reports circular dependencies on the plugin
+     utilities that apply those same classes. */
+  .main-content {
+    [class~='bg-white'] {
+      background-color: var(--base-50);
+    }
+
+    [class~='border-gray-100'],
+    [class~='border-gray-200'] {
+      border-color: var(--base-200);
+    }
+
+    [class~='bg-white'][class~='p-5']:not([class~='order-item']),
+    [class~='bg-white'][class~='rounded-md'],
+    .s-notifications-item,
+    .s-order-summary-item,
+    .s-order-totals-card-panel,
+    .s-order-branch-card,
+    .s-order-branch-info-card,
+    .s-wallet-table-balance-container {
+      border: 2px solid var(--bc);
+      border-radius: var(--br);
+      background-color: var(--base-50);
+    }
+
+    .s-notifications-item-icon {
+      background-color: var(--base-100);
+      border-color: var(--base-200);
+      color: var(--text-color);
+    }
+
+    .s-orders-table-head,
+    .s-wallet-table-head {
+      background-color: transparent;
+    }
+
+    .s-orders-table-tbody-tr,
+    .s-wallet-table-tbody-tr {
+      background-color: var(--base-50);
+      border: 2px solid var(--bc);
+      border-radius: var(--br);
+    }
+
+    /* Settings sections form one stacked card (vendor styles round only the
+       first/last section and use a gray bottom border between them). */
+    .s-user-settings-section {
+      background-color: var(--base-50);
+      border: 2px solid var(--bc);
+      border-radius: 0;
+
+      &:first-child {
+        border-start-start-radius: var(--br);
+        border-start-end-radius: var(--br);
+      }
+
+      &:last-child {
+        border-end-start-radius: var(--br);
+        border-end-end-radius: var(--br);
+      }
+
+      & + .s-user-settings-section {
+        border-top-width: 0;
+      }
+    }
+
+    /* Shipping rows + product rows share one bordered order-items surface. */
+    .shipping-orders {
+      overflow: hidden;
+      border: 2px solid var(--bc);
+      border-radius: var(--br);
+      background-color: var(--base-50);
+
+      > [class~='bg-white'],
+      > .order-item {
+        border: 0;
+        border-bottom: 1px solid var(--base-200);
+        border-radius: 0;
+        background-color: transparent;
+
+        &:last-child {
+          border-bottom-width: 0;
+        }
+      }
+    }
+
+    /* Single-order status table (engine renders a rounded overflow table). */
+    table[class~='rounded-md'][class~='overflow-hidden'] {
+      border: 2px solid var(--bc);
+      border-radius: var(--br);
+      border-collapse: separate;
+      border-spacing: 0;
+      background-color: var(--base-50);
+      overflow: hidden;
+    }
+
+    [class~='min-w-full'][class~='rounded-md'][class~='overflow-hidden'] {
+      border-radius: var(--br);
+    }
+  }
 }
 
 /* Digital-content / tracking links on the order-details page — raw legacy
@@ -85,7 +205,7 @@ body:has(.profile-header) {
        in product.scss target that utility in a compound selector, and Tailwind's
        `@apply` carries such rules over onto anything else applying the same
        utility, silently zeroing this pill's radius/padding. Plain CSS avoids it. */
-    @apply rounded-neo border-2 border-bc px-4 py-2 text-sm text-my-gray transition-colors hover:border-primary hover:text-text-color;
+    @apply rounded-neo border-2 border-bc px-4 py-2 text-sm text-text-color transition-colors hover:border-primary hover:text-text-color;
     background-color: var(--base-50);
 
     &-active {
@@ -119,16 +239,21 @@ body:has(.profile-header) {
       @apply mt-2.5;
     }
 
-    a {
-      @apply text-primary-reverse hover:opacity-80;
-    }
-
-    span {
-      @apply text-primary-reverse opacity-80;
-    }
-
+    /* Old Twig `.dots-bg.profile-header` backed each crumb so labels stay
+       legible on the light dot-pattern banner. */
+    .s-breadcrumb-item,
+    .s-breadcrumb-arrow svg,
+    a,
+    span,
     .arrow {
-      @apply text-primary-reverse opacity-70;
+      background-color: var(--base-100);
+      color: var(--text-color);
+      fill: var(--bc);
+      opacity: 1;
+    }
+
+    a:hover {
+      opacity: 0.8;
     }
   }
 }
@@ -158,7 +283,7 @@ body:has(.profile-header) {
       &-icon {
         @apply mb-1;
         i {
-          color: var(--my-gray);
+          color: var(--text-color);
           @apply text-xl;
         }
       }
@@ -210,6 +335,15 @@ body:has(.profile-header) {
    account/wishlist/WishlistShare.tsx. */
 .s-wishlist-actions-menu {
   @apply border-2 border-bc;
+  background-color: var(--base-50);
+
+  .s-wishlist-actions-item {
+    color: var(--text-color);
+
+    &:hover {
+      background-color: var(--base-200);
+    }
+  }
 }
 
 /* The SDK auto-renders its own `<salla-wishlist-actions>` widget into the wishlist

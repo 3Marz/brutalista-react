@@ -59,7 +59,7 @@
 }
 
 .account-sheet__list-icon {
-  @apply flex h-6 w-6 shrink-0 items-center justify-center text-my-gray;
+  @apply flex h-6 w-6 shrink-0 items-center justify-center text-text-color;
 
   svg {
     @apply h-6 w-6;
@@ -78,12 +78,12 @@
 }
 
 .account-sheet__list-value {
-  @apply shrink-0 truncate text-my-gray;
+  @apply shrink-0 truncate text-text-color;
   max-width: 40%;
 }
 
 .account-sheet__list-chevron {
-  @apply h-4 w-4 shrink-0 text-my-gray;
+  @apply h-4 w-4 shrink-0 text-text-color;
 
   [dir='ltr'] & {
     transform: scaleX(-1);
@@ -132,11 +132,11 @@
 /* `.unicode` (common.scss) on the element itself handles LTR content like
    phone numbers and emails reading correctly within RTL flow. */
 .account-sheet__contact-value {
-  @apply truncate text-sm text-my-gray;
+  @apply truncate text-sm text-text-color;
 }
 
 .account-sheet__contact-item i {
-  @apply shrink-0 text-xl text-my-gray;
+  @apply shrink-0 text-xl text-text-color;
 }
 
 /* The footer widgets under the menu: bleed to the sheet edges (the sheet body
@@ -210,7 +210,7 @@
    to the tax / SBC labels; footer.scss turns the menu links white. All of it
    is put back to the light footer's colours here. */
 body.footer-is-dark .store-footer--sheet {
-  @apply text-my-gray;
+  @apply text-text-color;
 
   .store-footer__inner {
     @apply bg-transparent;
@@ -219,12 +219,12 @@ body.footer-is-dark .store-footer--sheet {
   .store-footer__brand,
   .store-footer__centered,
   .store-footer__apps {
-    @apply text-my-gray;
+    @apply text-text-color;
 
     /* An attribute selector, not `.text-white`: Tailwind folds any `.text-white`
        rule into that utility, which breaks every `@apply text-white`. */
     [class~='text-white'] {
-      @apply text-my-gray;
+      @apply text-text-color;
     }
 
     h3 {
@@ -233,11 +233,11 @@ body.footer-is-dark .store-footer--sheet {
   }
 
   .store-footer__menu--stacked .s-menu-footer-item {
-    @apply text-my-gray;
+    @apply text-text-color;
   }
 
   .store-footer__menu--inline .s-menu-footer-item {
-    @apply border-bc text-my-gray;
+    @apply border-bc text-text-color;
   }
 
   .copyright-text {
@@ -373,7 +373,7 @@ body.footer-is-dark .store-footer--sheet {
   /* Icon -- an inline SVG the component renders itself (`innerHTML`), sized
      to match the 24px icons elsewhere in this sheet. */
   .s-user-menu-dropdown-item-prefix {
-    @apply flex h-6 w-6 shrink-0 items-center justify-center text-my-gray;
+    @apply flex h-6 w-6 shrink-0 items-center justify-center text-text-color;
 
     svg {
       @apply h-6 w-6;
@@ -391,7 +391,7 @@ body.footer-is-dark .store-footer--sheet {
   &::after {
     font-family: 'sallaicons';
     content: '\ea65';
-    @apply shrink-0 text-base leading-none text-my-gray;
+    @apply shrink-0 text-base leading-none text-text-color;
 
     [dir='ltr'] & {
       transform: scaleX(-1);
@@ -463,7 +463,7 @@ body.footer-is-dark .store-footer--sheet {
   &::after {
     font-family: 'sallaicons';
     content: '\ea65';
-    @apply shrink-0 text-base leading-none text-my-gray;
+    @apply shrink-0 text-base leading-none text-text-color;
 
     [dir='ltr'] & {
       transform: scaleX(-1);

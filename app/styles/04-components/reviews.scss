@@ -19,7 +19,7 @@
   --rev-accent: var(--color-primary);
   --rev-accent-d: var(--color-primary-dark);
   --rev-line: var(--base-300);
-  --rev-muted: var(--my-gray);
+  --rev-muted: var(--text-color);
   --rev-ink: var(--text-color);
 
   /* ---- section heading + comment form (full-width band) ---------------- */
@@ -320,7 +320,7 @@
      doesn't reserve a blank line */
   .s-comments-item-content-container p {
     @apply mb-0 text-sm leading-7;
-    color: #4b5563;
+    color: var(--text-color);
 
     &:empty {
       @apply hidden;

@@ -230,7 +230,7 @@ salla-slider{
   .swiper-pagination-bullet {
     width: 20px;
     @apply rounded;
-    background: #fff;
+    background: var(--base-50);
     opacity: 0.3;
 
     &-active {

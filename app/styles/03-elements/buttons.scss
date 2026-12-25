@@ -68,7 +68,7 @@ salla-button {
   }
 
   &--quantity {
-    @apply text-my-gray w-11 hover:text-primary transition-colors duration-300;
+    @apply text-text-color w-11 hover:text-primary transition-colors duration-300;
   }
 
   &__text {
@@ -96,7 +96,7 @@ salla-button {
   }
 
   &--icon {
-    @apply flex items-center justify-center transition bg-base-50 text-my-gray border-bc hover:border-bc hover:text-text-color mx-1 border-2 rounded w-10 h-10 font-medium flex-shrink-0;
+    @apply flex items-center justify-center transition bg-base-50 text-text-color border-bc hover:border-bc hover:text-text-color mx-1 border-2 rounded w-10 h-10 font-medium flex-shrink-0;
 
     i {
       @apply pointer-events-none;
@@ -125,7 +125,7 @@ salla-button {
 
   /* Disabled state */
   &.btn:disabled {
-    @apply text-base-300 bg-transparent hover:bg-transparent border-2 border-base-300 cursor-default;
+    @apply text-text-color bg-transparent hover:bg-transparent border-2 border-base-300 cursor-default;
   }
 
   &:disabled {

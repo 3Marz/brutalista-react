@@ -313,7 +313,7 @@
 }
 
 .site-header__intro-text {
-  @apply max-w-xl text-base leading-6 text-my-gray;
+  @apply max-w-xl text-base leading-6 text-text-color;
 }
 
 /* Loaded height, reserved from SSR: the social skeleton is 40px and the element is
@@ -569,7 +569,7 @@
    square with the page's icon, so the row still has a thumbnail and its title
    lines up with its siblings that have an image. See NavLabel in HeaderNav.tsx. */
 .site-nav-drawer__link-img-placeholder {
-  @apply flex h-10 w-10 max-w-none shrink-0 items-center justify-center rounded-neo border-2 border-bc bg-base-200 text-my-gray;
+  @apply flex h-10 w-10 max-w-none shrink-0 items-center justify-center rounded-neo border-2 border-bc bg-base-200 text-text-color;
 }
 
 .site-nav-drawer__link-img-icon {
@@ -577,7 +577,7 @@
 }
 
 .site-nav-drawer__chevron {
-  @apply h-4 w-4 shrink-0 text-my-gray;
+  @apply h-4 w-4 shrink-0 text-text-color;
 
   [dir='rtl'] & {
     transform: scaleX(-1);
@@ -588,7 +588,7 @@
    child column is opened: collapsed to zero width at the root, expands with
    `.is-visible`. */
 .site-nav-drawer__back {
-  @apply -ms-1 inline-flex h-9 shrink-0 items-center justify-center overflow-hidden rounded-neo border-2 border-bc bg-base-50 text-my-gray transition-colors hover:bg-base-200 hover:text-text-color;
+  @apply -ms-1 inline-flex h-9 shrink-0 items-center justify-center overflow-hidden rounded-neo border-2 border-bc bg-base-50 text-text-color transition-colors hover:bg-base-200 hover:text-text-color;
   width: 0;
   margin-inline-end: 0;
   opacity: 0;
@@ -645,11 +645,11 @@
 }
 
 .site-nav-drawer__loc-icon {
-  @apply h-[18px] w-[18px] shrink-0 text-my-gray;
+  @apply h-[18px] w-[18px] shrink-0 text-text-color;
 }
 
 .site-nav-drawer__loc-caret {
-  @apply h-4 w-4 shrink-0 text-my-gray;
+  @apply h-4 w-4 shrink-0 text-text-color;
 }
 
 .site-nav-drawer__foot-sep {
@@ -690,7 +690,7 @@
 
 /* --- top bar ----------------------------------------------------------- */
 .site-header__topnav {
-  @apply hidden border-b-2 border-bc bg-base-50 text-xs text-my-gray lg:block;
+  @apply hidden border-b-2 border-bc bg-base-50 text-xs text-text-color lg:block;
 }
 
 .site-header__topnav-inner {
@@ -706,7 +706,7 @@
   }
 
   a {
-    @apply whitespace-nowrap text-my-gray transition-colors hover:text-primary;
+    @apply whitespace-nowrap text-text-color transition-colors hover:text-primary;
   }
 
   .s-menu-topnav-item{
@@ -737,11 +737,11 @@
 }
 
 .site-header__topnav-icon {
-  @apply h-4 w-4 shrink-0 text-my-gray;
+  @apply h-4 w-4 shrink-0 text-text-color;
 }
 
 .site-header__topnav-caret {
-  @apply h-3 w-3 shrink-0 text-my-gray;
+  @apply h-3 w-3 shrink-0 text-text-color;
 }
 
 /* `topnav_is_dark` setting: the engine adds `topnav-is-dark` to <body>. */

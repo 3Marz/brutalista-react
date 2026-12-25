@@ -271,14 +271,16 @@ export function Header({ navOpen: navOpenProp, onNavOpenChange }: HeaderProps = 
             )}
 
             <div className="site-header__actions">
-              <SallaUserMenu avatarOnly showHeader relativeDropdown className="header-action" />
+              <SearchButton label={searchLabel} />
+
+              <SallaUserMenu avatarOnly showHeader relativeDropdown className="header-action !transform-none" />
               {store?.scope && (
                 <ScopeButton label={store.scope.name || t('blocks.header.branches', 'Branches')} />
               )}
+
               <SallaCartSummary className="header-action">
                 <ShoppingBagIcon className='fill-current' viewBox='0 0 1024 1024' slot="icon" aria-hidden="true" />
               </SallaCartSummary>
-              <SearchButton label={searchLabel} />
             </div>
           </div>
         </div>

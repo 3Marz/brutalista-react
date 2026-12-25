@@ -22,7 +22,7 @@
   border: 1px solid var(--base-300);
   border-radius: 9999px;
   background-color: var(--base-100);
-  color: var(--base-300);
+  color: var(--text-color);
   box-shadow: none;
   transition:
     color 0.2s ease,
@@ -47,7 +47,7 @@
   &:disabled:hover,
   &.swiper-button-disabled:hover {
     border-color: var(--base-300);
-    color: var(--base-300);
+    color: var(--text-color);
   }
 }
 

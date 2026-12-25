@@ -183,8 +183,8 @@
   }
 
   .mobile-menu.mobile-menu--light {
-    color: #000;
-    background: #ffffff;
+    color: var(--text-color);
+    background: var(--base-50);
   }
 
   .mobile-menu {
@@ -219,7 +219,7 @@
 	  }
 
 	  img{
-		@apply w-12 h-12 object-cover bg-[#f5f7f9] pointer-events-none;
+		@apply w-12 h-12 object-cover bg-base-50 pointer-events-none;
 	  }
 
       a span{
@@ -243,7 +243,7 @@
 
       &:after {
         width: 100%;
-        border-color: var(--infinte-color);
+        border-color: var(--base-200);
       }
     }
   }

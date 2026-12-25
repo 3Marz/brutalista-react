@@ -221,7 +221,7 @@
 
 /* Full banner block */
 .full-banner-entry {
-  @apply row-span-2 bg-stone-200 transition-opacity hover:opacity-95 bg-center bg-cover text-white text-center p-5 overflow-hidden relative bg-fixed;
+  @apply row-span-2 bg-base-100 transition-opacity hover:opacity-95 bg-center bg-cover text-white text-center p-5 overflow-hidden relative bg-fixed;
   aspect-ratio: 12 / 5;
   min-height: 320px;
 
@@ -242,7 +242,7 @@
   }
 
   &::before {
-    background: #fff;
+    background: var(--base-50);
     right: auto;
     transform: rotate(220deg) translateY(-40%) translateX(0);
 
@@ -478,7 +478,7 @@
   Main Links Block
 */
 .slide--cat-entry {
-  @apply bg-base-50 rounded-neo shadow-neo h-36 p-3 text-center flex flex-col items-center justify-center transition duration-500 hover:text-my-gray border-2 border-bc;
+  @apply bg-base-50 rounded-neo shadow-neo h-36 p-3 text-center flex flex-col items-center justify-center transition duration-500 hover:text-text-color border-2 border-bc;
 
   i {
     @apply inline-block text-primary text-icon-lg mb-4;
@@ -493,7 +493,7 @@
   offers slider
 */
 .slide--offer-entry {
-  @apply bg-base-50 rounded-neo shadow-neo h-36 text-center flex flex-col items-center justify-between text-my-gray transition duration-500 border-2 border-bc;
+  @apply bg-base-50 rounded-neo shadow-neo h-36 text-center flex flex-col items-center justify-between text-text-color transition duration-500 border-2 border-bc;
 }
 
 /*
@@ -658,7 +658,7 @@
       }
 
       p {
-        @apply text-sm text-my-gray;
+        @apply text-sm text-text-color;
       }
 
       &:hover {

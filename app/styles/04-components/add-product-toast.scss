@@ -66,7 +66,7 @@
     @apply flex-shrink-0 w-6 h-6 flex items-center justify-center cursor-pointer border-0 bg-transparent p-0;
 
     i {
-      @apply text-lg text-my-gray transition-colors;
+      @apply text-lg text-text-color transition-colors;
     }
 
     &:hover i {
@@ -110,7 +110,7 @@
     @apply flex flex-col gap-0.5 mt-1;
 
     span {
-      @apply text-xs text-my-gray leading-relaxed;
+      @apply text-xs text-text-color leading-relaxed;
 
       @media (min-width: 768px) {
         @apply text-sm;
@@ -143,7 +143,7 @@
   }
 
   &__price-original {
-    @apply text-xs text-my-gray line-through font-normal;
+    @apply text-xs text-text-color line-through font-normal;
 
     @media (min-width: 768px) {
       @apply text-sm;

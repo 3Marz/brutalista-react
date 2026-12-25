@@ -2,7 +2,7 @@
   @apply flex flex-wrap justify-center rtl:space-x-reverse space-x-2 space-y-2;
 
   &__item {
-    @apply flex items-center justify-center rounded-neo border-2 border-bc focus:border-primary text-sm w-10 h-10 bg-base-50 text-my-gray p-1 transition;
+    @apply flex items-center justify-center rounded-neo border-2 border-bc focus:border-primary text-sm w-10 h-10 bg-base-50 text-text-color p-1 transition;
 
     &.is-selected{
       @apply bg-primary text-primary-reverse #{!important};

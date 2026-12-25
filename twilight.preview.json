@@ -133,7 +133,7 @@
         "key": "a899e36e-fa56-4cef-8eb8-3a011d5679ae",
         "url": "https://demostore.salla.sa/ar/dev-vvfitwcsji22oqlk/طاحونة-قهوة-إلكترونية/p461660495",
         "doted_bg": true,
-        "text": "منورين في بروتال, استمتع بعروض وخصومات في المتجر الي يوفر لك كل احتياجاتك من انواع متنوعة من الحلويات الى محاصيل القهوة الفاخرة وأيضا أهم أدوات القهوة.",
+        "text": "منورين في بروتال, استمتع بعروض وخصومات في المتجر الي يوفر لك كل احتياجاتك من انواع متنوعة من الحلويات.",
         "title": "حياكم الله في بروتال",
         "button_title": "",
         "channel_visibility": {
@@ -150,52 +150,6 @@
       "path": "featured-products",
       "fields": {
         "items": [
-          {
-            "products": [
-              {
-                "id": 461660495,
-                "name": "طاحونة قهوة إلكترونية",
-                "price": 120
-              },
-              {
-                "id": 948996917,
-                "name": "طاحونة قهوة يدوية",
-                "price": 55
-              },
-              {
-                "id": 444889663,
-                "name": "فلتر قهوة V60 - مية قطعة",
-                "price": 15
-              },
-              {
-                "id": 949445131,
-                "name": "قهوة أوغاندية - 250 جم",
-                "price": 50
-              },
-              {
-                "id": 170089730,
-                "name": "قهوة كولومبيا - 225 جم",
-                "price": 65
-              },
-              {
-                "id": 401237802,
-                "name": "قهوة إثيوبية - 225 جم",
-                "price": 59
-              },
-              {
-                "id": 767829886,
-                "name": "3 ألواح سنكرس كبيرة",
-                "price": 15
-              },
-              {
-                "id": 660873317,
-                "name": "فستق مغطى بالشوكولاتة - 250 جم",
-                "price": 15
-              }
-            ],
-            "label": "أحدث المنتجات",
-            "name": "أحدث المنتجات"
-          },
           {
             "products": {
               "0": {
@@ -242,6 +196,13 @@
             "label": "الاكثر مبيعا",
             "name": "الأكثر بيعا",
             "type": "most_sales"
+          },
+          {
+            "name": "أحدث المنتجات",
+            "type": "latest_products",
+            "chosen_products": [],
+            "category": [],
+            "special_product": []
           }
         ],
         "is_slider": false,
@@ -268,47 +229,6 @@
         "key": "4db147de-aef1-4d88-b601-1d552cafc841",
         "categories": [
           {
-            "name": "أدوات القهوة",
-            "id": 1806860057,
-            "sub_categories": [
-              {
-                "name": "أدوات يدوية",
-                "id": 1549600988,
-                "sub_categories": null,
-                "url": "https://demostore.salla.sa/ar/dev-vvfitwcsji22oqlk/أدوات-يدوية/c1549600988",
-                "icon": "sicon-store",
-                "image": null
-              },
-              {
-                "name": "أدوات كهربائية",
-                "id": 182992422,
-                "sub_categories": null,
-                "url": "https://demostore.salla.sa/ar/dev-vvfitwcsji22oqlk/أدوات-كهربائية/c182992422",
-                "icon": "sicon-store",
-                "image": null
-              }
-            ],
-            "url": "https://demostore.salla.sa/ar/dev-vvfitwcsji22oqlk/أدوات-القهوة/c1806860057",
-            "icon": "sicon-store",
-            "image": "https://cdn.salla.sa/PdgEYq/Ncyisd98GmMn6eyeBB0whznJA8XDxv9I97s4au0C.png"
-          },
-          {
-            "name": "القهوة",
-            "id": 270722448,
-            "sub_categories": null,
-            "url": "https://demostore.salla.sa/ar/dev-vvfitwcsji22oqlk/القهوة/c270722448",
-            "icon": "sicon-store",
-            "image": "https://cdn.salla.sa/PdgEYq/hDigSy1eil6HWdWU0kV50PuIMDnb6ZP5TyYvuW8G.png"
-          },
-          {
-            "name": "الشوكولاتة",
-            "id": 1912170106,
-            "sub_categories": null,
-            "url": "https://demostore.salla.sa/ar/dev-vvfitwcsji22oqlk/الشوكولاتة/c1912170106",
-            "icon": "sicon-store",
-            "image": "https://cdn.salla.sa/PdgEYq/6SzapL3NUPqZ8SDo9zTHOH1Us4dyFwMLPFYw0QDv.png"
-          },
-          {
             "name": "المغلفة",
             "id": 1361920373,
             "sub_categories": null,
@@ -325,46 +245,32 @@
             "image": "https://cdn.salla.sa/PdgEYq/4BICJMnUVvwnXshU6D6KW7J9soQWGehcKo8FyIX1.png"
           },
           {
-            "name": "أدوات",
-            "id": 541520669,
-            "sub_categories": [
-              {
-                "name": "أدوات الحلوة",
-                "id": 1210262632,
-                "sub_categories": null,
-                "url": "https://demostore.salla.sa/ar/dev-vvfitwcsji22oqlk/أدوات-الحلوة/c1210262632",
-                "icon": "sicon-store",
-                "image": null
-              },
-              {
-                "name": "أدوات القهوة",
-                "id": 1806860057,
-                "sub_categories": [
-                  {
-                    "name": "أدوات يدوية",
-                    "id": 1549600988,
-                    "sub_categories": null,
-                    "url": "https://demostore.salla.sa/ar/dev-vvfitwcsji22oqlk/أدوات-يدوية/c1549600988",
-                    "icon": "sicon-store",
-                    "image": null
-                  },
-                  {
-                    "name": "أدوات كهربائية",
-                    "id": 182992422,
-                    "sub_categories": null,
-                    "url": "https://demostore.salla.sa/ar/dev-vvfitwcsji22oqlk/أدوات-كهربائية/c182992422",
-                    "icon": "sicon-store",
-                    "image": null
-                  }
-                ],
-                "url": "https://demostore.salla.sa/ar/dev-vvfitwcsji22oqlk/أدوات-القهوة/c1806860057",
-                "icon": "sicon-store",
-                "image": "https://cdn.salla.sa/PdgEYq/Ncyisd98GmMn6eyeBB0whznJA8XDxv9I97s4au0C.png"
-              }
-            ],
-            "url": "https://demostore.salla.sa/ar/dev-vvfitwcsji22oqlk/أدوات/c541520669",
-            "icon": "sicon-store",
-            "image": "https://cdn.salla.sa/PdgEYq/E2sCZgeFUVTwyyqM8ycSwjZmPLa5tSKpelDyuzNT.png"
+            "id": "yeWrqx",
+            "name": "حلويات يابانية",
+            "url": "https://demostore.salla.sa/ar/dev-vvfitwcsji22oqlk/حلويات-يابانية/c481871691",
+            "image": "https://cdn.files.salla.network/other/99798265/bda3a7db-a9e1-4dfd-9bc5-200deecf9c32-standard.webp",
+            "icon": null
+          },
+          {
+            "id": "qZvKVb",
+            "name": "حلويات عربية",
+            "url": "https://demostore.salla.sa/ar/dev-vvfitwcsji22oqlk/حلويات-عربية/c1290532420",
+            "image": "https://cdn.files.salla.network/other/99798265/e98b9d04-2233-4a65-85e0-44fa1ddd5e17-standard.webp",
+            "icon": null
+          },
+          {
+            "id": "gVxveW",
+            "name": "الشوكولاتة",
+            "url": "https://demostore.salla.sa/ar/dev-vvfitwcsji22oqlk/الشوكولاتة/c1912170106",
+            "image": "https://cdn.salla.sa/PdgEYq/6SzapL3NUPqZ8SDo9zTHOH1Us4dyFwMLPFYw0QDv.png",
+            "icon": null
+          },
+          {
+            "id": "lnAgYB",
+            "name": "الحلويات",
+            "url": "https://demostore.salla.sa/ar/dev-vvfitwcsji22oqlk/الحلويات/c1350682222",
+            "image": "https://cdn.salla.sa/PdgEYq/cJrtpaEbSilcKVMxRM8REPsN6H9EQBoekYFqD7ib.jpg",
+            "icon": "sicon-art-palette"
           }
         ],
         "title": "تسوق حسب الأقسام",
@@ -417,10 +323,10 @@
             "title": "عرض الصيف",
             "product": [
               {
-                "id": 401237802,
-                "name": "قهوة إثيوبية - 225 جم",
-                "url": "https://demostore.salla.sa/ar/dev-vvfitwcsji22oqlk/قهوة-إثيوبية-225-جم/p401237802",
-                "image": "https://cdn.salla.sa/PdgEYq/f7b94663-2731-4db8-9791-dc43bbb34580-500x500-gRxhkQUHSPhPaq4ml42DFvuZT9qxJweOPeJW51Rp.png"
+                "id": 1004409869,
+                "name": "موتشي فراولة",
+                "url": "https://demostore.salla.sa/ar/dev-vvfitwcsji22oqlk/موتشي-فراولة/p1004409869",
+                "image": "https://cdn.files.salla.network/products/99798265/4ff8cef3-bcf8-431f-9d1d-371274d5724c-thumbnail.webp"
               }
             ]
           },
@@ -474,9 +380,9 @@
             "en": {
               "name": "Coffee crops"
             },
-            "url": "https://demostore.salla.sa/ar/dev-vvfitwcsji22oqlk/-/c270722448",
-            "image": "https://cdn.salla.sa/form-builder/2e7Ukv3n1vMZlbo7suhUtLIG26oHKbIk1efPHXW3.png",
-            "name": "محاصيل القهوة"
+            "url": "https://demostore.salla.sa/ar/dev-vvfitwcsji22oqlk/حلويات-عربية/c1290532420",
+            "image": "/__twilight/preview/image/0004b6d7e46ffc7f.png",
+            "name": "حلويات عربية"
           },
           {
             "ar": {
@@ -485,9 +391,9 @@
             "en": {
               "name": "Coffee tools"
             },
-            "url": "https://demostore.salla.sa/ar/dev-vvfitwcsji22oqlk/-/c1806860057",
-            "image": "https://cdn.salla.sa/form-builder/TCAHDfpjzQV6pMLmkGzDQalv5gcrde3fe1cDVnQa.png",
-            "name": "أدوات القهوة"
+            "url": "https://demostore.salla.sa/ar/dev-vvfitwcsji22oqlk/حلويات-يابانية/c481871691",
+            "image": "/__twilight/preview/image/71742b1322528421.png",
+            "name": "حلويات يابانية"
           },
           {
             "ar": {
@@ -793,9 +699,9 @@
             "en": {
               "title": "Browse coffee tools"
             },
-            "url": "https://demostore.salla.sa/ar/dev-vvfitwcsji22oqlk/-/c1806860057",
-            "image": "https://cdn.salla.sa/form-builder/4V777w8CahMKLPjByjmpVlgdT7xF7MthcRn3wetN.png",
-            "title": "تصفَّح أدوات القهوة"
+            "url": "https://demostore.salla.sa/ar/dev-vvfitwcsji22oqlk/حلويات-عربية/c1290532420",
+            "image": "/__twilight/preview/image/80e38e7928224c45.png",
+            "title": "تصفَّح الحلويات العربية"
           },
           {
             "ar": {
@@ -837,9 +743,9 @@
             "en": {
               "title": "Browse coffee crops"
             },
-            "url": "https://demostore.salla.sa/ar/dev-vvfitwcsji22oqlk/-/c270722448",
-            "image": "https://cdn.salla.sa/form-builder/bNIJzCNjaHExmH5ZEVUmXrVFHp91c7m0tndLsZEo.png",
-            "title": "تصفَّح محاصيل القهوة"
+            "url": "https://demostore.salla.sa/ar/dev-vvfitwcsji22oqlk/حلويات-يابانية/c481871691",
+            "image": "/__twilight/preview/image/4e4660f2d41b1f82.png",
+            "title": "تصفَّح الحلويات اليابانية"
           },
           {
             "ar": {
@@ -898,81 +804,6 @@
         "show_cats": true,
         "categories": [
           {
-            "name": "أدوات القهوة",
-            "id": 1806860057,
-            "sub_categories": [
-              {
-                "name": "أدوات يدوية",
-                "id": 1549600988,
-                "sub_categories": null,
-                "url": "https://demostore.salla.sa/ar/dev-vvfitwcsji22oqlk/أدوات-يدوية/c1549600988",
-                "icon": "sicon-store",
-                "image": null
-              },
-              {
-                "name": "أدوات كهربائية",
-                "id": 182992422,
-                "sub_categories": null,
-                "url": "https://demostore.salla.sa/ar/dev-vvfitwcsji22oqlk/أدوات-كهربائية/c182992422",
-                "icon": "sicon-store",
-                "image": null
-              }
-            ],
-            "url": "https://demostore.salla.sa/ar/dev-vvfitwcsji22oqlk/أدوات-القهوة/c1806860057",
-            "icon": "sicon-store",
-            "image": "https://cdn.salla.sa/PdgEYq/Ncyisd98GmMn6eyeBB0whznJA8XDxv9I97s4au0C.png"
-          },
-          {
-            "name": "أدوات",
-            "id": 541520669,
-            "sub_categories": [
-              {
-                "name": "أدوات الحلوة",
-                "id": 1210262632,
-                "sub_categories": null,
-                "url": "https://demostore.salla.sa/ar/dev-vvfitwcsji22oqlk/أدوات-الحلوة/c1210262632",
-                "icon": "sicon-store",
-                "image": null
-              },
-              {
-                "name": "أدوات القهوة",
-                "id": 1806860057,
-                "sub_categories": [
-                  {
-                    "name": "أدوات يدوية",
-                    "id": 1549600988,
-                    "sub_categories": null,
-                    "url": "https://demostore.salla.sa/ar/dev-vvfitwcsji22oqlk/أدوات-يدوية/c1549600988",
-                    "icon": "sicon-store",
-                    "image": null
-                  },
-                  {
-                    "name": "أدوات كهربائية",
-                    "id": 182992422,
-                    "sub_categories": null,
-                    "url": "https://demostore.salla.sa/ar/dev-vvfitwcsji22oqlk/أدوات-كهربائية/c182992422",
-                    "icon": "sicon-store",
-                    "image": null
-                  }
-                ],
-                "url": "https://demostore.salla.sa/ar/dev-vvfitwcsji22oqlk/أدوات-القهوة/c1806860057",
-                "icon": "sicon-store",
-                "image": "https://cdn.salla.sa/PdgEYq/Ncyisd98GmMn6eyeBB0whznJA8XDxv9I97s4au0C.png"
-              }
-            ],
-            "url": "https://demostore.salla.sa/ar/dev-vvfitwcsji22oqlk/أدوات/c541520669",
-            "icon": "sicon-store",
-            "image": "https://cdn.salla.sa/PdgEYq/E2sCZgeFUVTwyyqM8ycSwjZmPLa5tSKpelDyuzNT.png"
-          },
-          {
-            "name": "القهوة",
-            "id": 270722448,
-            "sub_categories": null,
-            "url": "https://demostore.salla.sa/ar/dev-vvfitwcsji22oqlk/القهوة/c270722448",
-            "icon": "sicon-store",
-            "image": "https://cdn.salla.sa/PdgEYq/hDigSy1eil6HWdWU0kV50PuIMDnb6ZP5TyYvuW8G.png"
-          },
-          {
             "name": "الشوكولاتة",
             "id": 1912170106,
             "sub_categories": null,
@@ -1028,6 +859,27 @@
             "url": "https://demostore.salla.sa/ar/dev-vvfitwcsji22oqlk/الحلويات/c1350682222",
             "icon": "sicon-art-palette",
             "image": "https://cdn.salla.sa/PdgEYq/cJrtpaEbSilcKVMxRM8REPsN6H9EQBoekYFqD7ib.jpg"
+          },
+          {
+            "id": "yeWrqx",
+            "name": "حلويات يابانية",
+            "url": "https://demostore.salla.sa/ar/dev-vvfitwcsji22oqlk/حلويات-يابانية/c481871691",
+            "image": "https://cdn.files.salla.network/other/99798265/bda3a7db-a9e1-4dfd-9bc5-200deecf9c32-standard.webp",
+            "icon": null
+          },
+          {
+            "id": "qZvKVb",
+            "name": "حلويات عربية",
+            "url": "https://demostore.salla.sa/ar/dev-vvfitwcsji22oqlk/حلويات-عربية/c1290532420",
+            "image": "https://cdn.files.salla.network/other/99798265/e98b9d04-2233-4a65-85e0-44fa1ddd5e17-standard.webp",
+            "icon": null
+          },
+          {
+            "id": "offers",
+            "name": "تخفيضات",
+            "url": "https://demostore.salla.sa/ar/dev-vvfitwcsji22oqlk/offers",
+            "image": null,
+            "icon": null
           }
         ],
         "show_controls": true,

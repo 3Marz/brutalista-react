@@ -51,7 +51,7 @@
 }
 
 .bottom-sheet__close {
-  @apply inline-flex h-9 w-9 items-center justify-center rounded-neo border-2 border-bc bg-base-50 text-my-gray transition-colors hover:bg-base-200 hover:text-text-color;
+  @apply inline-flex h-9 w-9 items-center justify-center rounded-neo border-2 border-bc bg-base-50 text-text-color transition-colors hover:bg-base-200 hover:text-text-color;
 
   svg {
     @apply h-5 w-5;

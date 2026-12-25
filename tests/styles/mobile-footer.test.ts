@@ -97,10 +97,10 @@ describe('account sheet footer under footer_is_dark', () => {
     const sheet = 'body.footer-is-dark .store-footer--sheet';
 
     const [stacked] = rulesFor(root, `${sheet} .store-footer__menu--stacked .s-menu-footer-item`);
-    expect(decl(stacked, 'color')).toBe('var(--my-gray)');
+    expect(decl(stacked, 'color')).toBe('var(--text-color)');
 
     const [inline] = rulesFor(root, `${sheet} .store-footer__menu--inline .s-menu-footer-item`);
-    expect(decl(inline, 'color')).toBe('var(--my-gray)');
+    expect(decl(inline, 'color')).toBe('var(--text-color)');
     expect(decl(inline, 'border-color')).toBe('var(--bc)');
 
     const [copyright] = rulesFor(root, `${sheet} .copyright-text`);

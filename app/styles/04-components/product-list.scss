@@ -20,14 +20,14 @@
   }
 
   &__count {
-    @apply whitespace-nowrap px-4 text-sm text-my-gray;
+    @apply whitespace-nowrap px-4 text-sm text-text-color;
   }
 
   &__views {
     @apply flex items-center gap-1 px-3;
 
     button {
-      @apply inline-flex h-8 w-8 items-center justify-center rounded text-my-gray transition-colors hover:text-text-color;
+      @apply inline-flex h-8 w-8 items-center justify-center rounded text-text-color transition-colors hover:text-text-color;
 
       svg {
         @apply h-[18px] w-[18px];
@@ -47,7 +47,7 @@
     cursor: pointer;
 
     svg {
-      @apply h-4 w-4 shrink-0 text-my-gray;
+      @apply h-4 w-4 shrink-0 text-text-color;
     }
 
     select {
@@ -61,12 +61,12 @@
     @apply h-9 items-center gap-2 rounded px-3 text-sm font-medium text-text-color transition-colors hover:bg-base-200;
 
     svg {
-      @apply h-[18px] w-[18px] text-my-gray;
+      @apply h-[18px] w-[18px] text-text-color;
     }
   }
 
   &__filters-trigger {
-    @apply inline-flex h-9 w-9 items-center justify-center rounded text-my-gray transition-colors hover:bg-base-200;
+    @apply inline-flex h-9 w-9 items-center justify-center rounded text-text-color transition-colors hover:bg-base-200;
 
     svg {
       @apply h-5 w-5;
@@ -284,7 +284,7 @@
     font-size: 0.875rem;
 
     &::placeholder {
-      color: var(--my-gray);
+      color: var(--text-color);
     }
 
     &:focus {
@@ -314,7 +314,7 @@
 
   .s-filters-widget-empty-state {
     padding: 0.5rem;
-    color: var(--my-gray);
+    color: var(--text-color);
     font-size: 0.875rem;
     text-align: center;
   }
@@ -337,7 +337,7 @@
     font-weight: 600;
 
     &::placeholder {
-      color: var(--my-gray);
+      color: var(--text-color);
     }
 
     &:focus {
@@ -349,7 +349,7 @@
 
   .s-price-range-currency,
   .s-price-range-gray-text {
-    color: var(--my-gray);
+    color: var(--text-color);
     font-size: 0.75rem;
     font-weight: 600;
   }
