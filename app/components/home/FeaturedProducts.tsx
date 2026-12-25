@@ -219,7 +219,7 @@ export function FeaturedProducts({ data }: { data: FeaturedProductsData }) {
     mainTitle ||
     (showMethod === 'special_offer_with_products' ? data.main_product_title : '') ||
     data.title;
-  const perTab = hasSpecial ? 4 : 8;
+  const perTab = hasSpecial ? 4 : 10;
 
   const titleBlock = heading ? (
     <div className="s-block__title">
