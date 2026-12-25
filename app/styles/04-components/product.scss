@@ -403,15 +403,15 @@ salla-gifting {
     display: none;
   }
 
-  .s-product-options-wrapper {
-    @apply rounded-neo bg-base-50;
-  }
-
   > section,
   .s-product-options-wrapper {
     margin-bottom: 0;
   }
 
+}
+
+.product-page-prod .s-product-options-wrapper {
+  @apply rounded-neo bg-base-50;
 }
 
 /* The option content is `overflow: auto` by default, which clips the border
