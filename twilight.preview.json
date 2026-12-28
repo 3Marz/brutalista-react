@@ -25,7 +25,7 @@
     "important_links": true,
     "footer_layout": "columns",
     "footer_is_dark": true,
-    "sub_logo": "",
+    "sub_logo": "/__twilight/preview/image/c149a38049e839a8.png",
     "show_store_name_footer": false,
     "lang_button_bottom": true,
     "product_show_breadcrumbs": true,
@@ -143,77 +143,6 @@
         "use_custom_colors": false,
         "custom_background_color": "#ece9d9",
         "custom_text_color": "#770406"
-      }
-    },
-    {
-      "id": "b-220e64afcd5f",
-      "path": "featured-products",
-      "fields": {
-        "items": [
-          {
-            "products": {
-              "0": {
-                "id": 2110482294,
-                "name": "قطع الليمون الحامضة - 1 كجم",
-                "price": 30
-              },
-              "1": {
-                "id": 25128624,
-                "name": "حلوة جولي - 250 جم",
-                "price": 20
-              },
-              "2": {
-                "id": 732828039,
-                "name": "حلوة القلب الحامضة - 150 جم",
-                "price": 10
-              },
-              "3": {
-                "id": 2071192214,
-                "name": "الدبب الحامصة - 250 جم",
-                "price": 10
-              },
-              "4": {
-                "id": 721472323,
-                "name": "حلاوة بقر",
-                "price": 29
-              },
-              "5": {
-                "id": 767829886,
-                "name": "3 ألواح سنكرس كبيرة",
-                "price": 15
-              },
-              "6": {
-                "id": 401237802,
-                "name": "قهوة إثيوبية - 225 جم",
-                "price": 59
-              },
-              "7": {
-                "id": 949445131,
-                "name": "قهوة أوغاندية - 250 جم",
-                "price": 50
-              }
-            },
-            "label": "الاكثر مبيعا",
-            "name": "الأكثر بيعا",
-            "type": "most_sales"
-          },
-          {
-            "name": "أحدث المنتجات",
-            "type": "latest_products",
-            "chosen_products": [],
-            "category": [],
-            "special_product": []
-          }
-        ],
-        "is_slider": false,
-        "position": null,
-        "is_repeated": false,
-        "view_style": "products_without_special_product",
-        "key": null,
-        "channel_visibility": {
-          "desktop": true,
-          "mobile": true
-        }
       }
     },
     {
