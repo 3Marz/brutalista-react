@@ -77,9 +77,11 @@ export function SliderProductsWithHeader({ data }: SliderProductsWithHeaderProps
         style={{ backgroundImage: background ? `url('${background}')` : undefined }}
       >
         <div className="container pt-8 sm:pt-20 relative">
-          <div>
-            {title && <h3 className="text-lg font-bold leading-12">{title}</h3>}
-            {description && <p className="text-sm mb-8 line-clamp-2 max-w-lg">{description}</p>}
+          <div className="s-block__title">
+            <div className="right-side">
+              {title && <h2>{title}</h2>}
+              {description && <p className="max-w-lg">{description}</p>}
+            </div>
           </div>
         </div>
       </div>

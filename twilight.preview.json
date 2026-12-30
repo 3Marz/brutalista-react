@@ -989,6 +989,37 @@
           "mobile": true
         }
       }
+    },
+    {
+      "id": "b-4d9ab0212a4b",
+      "path": "slider-products-with-header",
+      "fields": {
+        "key": "9a758d20-2ce4-4782-91fe-c04466464588",
+        "background": "https://cdn.salla.sa/form-builder/D7bG3pgSit43TheOejBOZV7LIfG1y1Cj0hWLmgIh.jpg",
+        "title": "asdij oasidj",
+        "description": "aosdijamosidjaosdjo",
+        "products": [
+          {
+            "id": 1722885157,
+            "name": "دورياكي ياباني",
+            "url": "https://demostore.salla.sa/ar/dev-vvfitwcsji22oqlk/دورياكي-ياباني/p1722885157",
+            "image": "https://cdn.files.salla.network/products/99798265/d7a58d08-06a1-4e52-b062-1b518ebc46c7-thumbnail.webp"
+          },
+          {
+            "id": 1748251115,
+            "name": "كنافة نوتيلا",
+            "url": "https://demostore.salla.sa/ar/dev-vvfitwcsji22oqlk/كنافة-نوتيلا/p1748251115",
+            "image": "https://cdn.files.salla.network/products/99798265/268d571c-4ac0-4d44-b6db-10e2a25df2f0-thumbnail.webp"
+          },
+          {
+            "id": 380335631,
+            "name": "شوكولاتة بالبستاشيو",
+            "url": "https://demostore.salla.sa/ar/dev-vvfitwcsji22oqlk/شوكولاتة-بالبستاشيو/p380335631",
+            "image": "https://cdn.salla.sa/PdgEYq/e308ca0f-2608-4f42-9916-9d4b8867fe32-498.5x500-Ae1jeDzhZKWQLY8t0DV1E3BzyRgtLX8AhCu9iE32.png"
+          }
+        ],
+        "display_all_url": ""
+      }
     }
   ]
 }

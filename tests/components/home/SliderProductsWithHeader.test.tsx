@@ -64,13 +64,13 @@ describe('SliderProductsWithHeader', () => {
 
   it('renders title', () => {
     const { container } = render(<SliderProductsWithHeader data={mockData} />);
-    const title = container.querySelector('h3');
+    const title = container.querySelector('.s-block__title h2');
     expect(title?.textContent).toBe('Featured Products');
   });
 
   it('renders description', () => {
     const { container } = render(<SliderProductsWithHeader data={mockData} />);
-    const desc = container.querySelector('.line-clamp-2');
+    const desc = container.querySelector('.s-block__title p');
     expect(desc?.textContent).toBe('Check out our best products');
   });
 

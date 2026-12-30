@@ -741,14 +741,14 @@
             },
             "icon": "sicon-image-carousel",
             "path": "home.enhanced-slider",
-            "image": "https://cdn.salla.network/images/themes/raed/preview-images/images-slider-enhancement.png?v=1.1",
+            "image": "https://e.top4top.io/p_40164j8451.png",
             "is_default": true,
             "fields": [
                 {
                     "type": "static",
                     "format": "description",
                     "id": "static-desc",
-                    "value": "<div ><img class='w-full' src='https://cdn.salla.network/images/themes/raed/preview-images/images-slider-enhancement.png?v=1.1'></div>"
+                    "value": "<div ><img class='w-full' src='https://e.top4top.io/p_40164j8451.png'></div>"
                 },
                 {
                     "type": "static",
@@ -999,7 +999,7 @@
             },
             "icon": "sicon-layout-grid-rearrange",
             "path": "home.main-links",
-            "image": "https://cdn.salla.network/images/themes/raed/main-links-with-bg.jpg?v=1.1",
+            "image": "https://f.top4top.io/p_4016sel1e2.png",
             "is_default": true,
             "fields": [
                 {
@@ -1178,7 +1178,7 @@
                     "type": "static",
                     "format": "description",
                     "id": "without-bg",
-                    "value": "<div ><h6 >معاينة العنصر</h6><img class='w-full' src='https://cdn.salla.network/images/themes/raed/preview-images/main-links.png?v=1.1'></div>",
+                    "value": "<div ><h6 >معاينة العنصر</h6><img class='w-full' src='https://f.top4top.io/p_4016sel1e2.png'></div>",
                     "conditions": [
                         {
                             "id": "merge_with_top_component",
@@ -2069,7 +2069,7 @@
             },
             "icon": "sicon-award-ribbon",
             "path": "home.brands",
-            "image": "https://cdn.salla.network/images/themes/raed/preview-images/brands.png?v=1.1",
+            "image": "https://g.top4top.io/p_4016yu11j3.png",
             "fields": [
                 {
                     "id": "use_custom_colors",
@@ -2234,7 +2234,7 @@
                     "type": "static",
                     "format": "description",
                     "id": "with-bg",
-                    "value": "<div ><img class='w-full' src='https://cdn.salla.network/images/themes/raed/preview-images/brands.png?v=1.1'></div>"
+                    "value": "<div ><img class='w-full' src='https://g.top4top.io/p_4016yu11j3.png'></div>"
                 },
                 {
                     "type": "string",
@@ -2274,14 +2274,14 @@
             },
             "icon": "sicon-chat-bubbles",
             "path": "home.custom-testimonials",
-            "image": "https://cdn.salla.network/images/themes/raed/preview-images/custom-testimonials.png?v=1.1",
+            "image": "https://h.top4top.io/p_4016bbqgy4.png",
             "is_default": true,
             "fields": [
                 {
                     "type": "static",
                     "format": "description",
                     "id": "static-desc",
-                    "value": "<div ><img class='w-full' src='https://cdn.salla.network/images/themes/raed/preview-images/custom-testimonials.png?v=1.1'></div>"
+                    "value": "<div ><img class='w-full' src='https://h.top4top.io/p_4016bbqgy4.png'></div>"
                 },
                 {
                     "id": "items",
